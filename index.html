@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hiantra: custom software and AI for business</title>
+<meta name="claude:search" content="The website of Hiantra, a Calgary software studio offering custom software, AI automation, AI phone and chat agents. Bright, welcoming design with a floating phone showing an AI agent, a moving strip of capabilities, bento service cards, steps, work, pricing and a lime contact band. Like a modern agency or product landing page.">
+<meta name="description" content="Hiantra builds custom software, AI automation and AI phone and chat agents for businesses in Calgary and across Canada.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:title" content="Hiantra: custom software and AI for business"><meta property="og:description" content="Hiantra builds custom software, AI automation and AI phone and chat agents for businesses in Calgary and across Canada."><meta property="og:type" content="website">
+<meta name="theme-color" content="#f2f3ee">
+<link rel="icon" type="image/png" href="hiantra-mark.png">
+<link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Space Grotesk";src:url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--bg:#f2f3ee;--card:#fff;--ink:#0d1310;--ink2:#46504b;--ink3:#626b66;--line:#dde1d9;--line2:#c9cfc6;--brand:#0f5a2a;--lime:#c5f05c;--lime2:#e7f8c4;--night:#0d1310;--warn:#9a5b00;--display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;--sh:0 1px 2px rgba(13,19,16,.05),0 12px 32px -12px rgba(13,19,16,.16)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.025em;margin:0;line-height:1.05}
+h2{font-size:clamp(32px,4.4vw,52px)}h3{font-size:21px;letter-spacing:-.015em;line-height:1.2}
+p{margin:0 0 1em}a{color:var(--ink)}a:hover{color:var(--brand)}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:2.5px solid var(--brand);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(56px,7vw,112px)}
+.lead{color:var(--ink2);font-size:18.5px;max-width:58ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:1.5px solid var(--ink);font:600 15.5px/1 ui-sans-serif,system-ui,sans-serif;text-decoration:none;color:var(--ink);background:transparent}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.go{background:var(--ink);color:#fff}.btn.go:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.lime{background:var(--lime);border-color:var(--lime);color:var(--ink)}.btn.lime:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.skip{position:absolute;left:16px;top:-60px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;z-index:9;font-weight:600}.skip:focus{top:12px}
+.muted{color:var(--ink3)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:7px 14px 7px 10px;border-radius:999px;background:var(--card);box-shadow:var(--sh)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--brand)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+header.top{position:sticky;top:0;z-index:5;padding:calc(12px + env(safe-area-inset-top,0px)) 0 0}
+header.top .wrap{display:flex}
+header.top .bar{flex:1;display:flex;align-items:center;gap:18px;height:62px;padding:0 10px 0 20px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:var(--sh)}
+@supports (backdrop-filter:blur(10px)){header.top .bar{background:rgba(255,255,255,.8);backdrop-filter:blur(10px)}}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 19px var(--display);letter-spacing:-.01em;color:var(--ink)}
+.brand img{width:36px;height:auto}
+nav.main{display:flex;gap:2px;margin-left:auto}
+nav.main a{text-decoration:none;color:var(--ink2);font-size:15px;font-weight:500;padding:10px 14px;border-radius:999px}nav.main a:hover{color:var(--ink);background:var(--bg)}
+header.top .btn{min-height:44px;padding:0 18px;font-size:14.5px}
+@media (max-width:880px){nav.main{display:none}header.top .btn{margin-left:auto}}
+
+footer.site{padding-block:56px calc(40px + env(safe-area-inset-bottom,0px));font-size:15px;color:var(--ink2)}
+footer.site .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+footer.site h3{font-size:14px;font-family:inherit;font-weight:600;color:var(--ink);margin:0 0 10px;letter-spacing:0}
+footer.site ul{list-style:none;margin:0;padding:0}footer.site li{margin:6px 0}footer.site a{color:var(--ink2)}footer.site a:hover{color:var(--ink)}
+footer.site .fine{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink3);font-size:14px}
+@media (max-width:720px){footer.site .cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><div class="bar">
+<a class="brand" href="index.html"><img src="hiantra-mark.png" alt="" width="36" height="19">Hiantra</a>
+<nav class="main" aria-label="Main"><a href="index.html#services">Services</a><a href="index.html#work">Work</a><a href="index.html#pricing">Pricing</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+<a class="btn go" href="mailto:nahiantra@gmail.com?subject=Free%20call%20with%20Hiantra">Book a free call</a>
+</div></div></header>
+<main id="main"><style>
+.hero{padding-block:clamp(28px,5vw,64px) clamp(40px,6vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(42px,6.4vw,80px);line-height:.98;letter-spacing:-.04em;margin:22px 0 0}
+.hero .lead{margin:24px 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.where{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14.5px;color:var(--ink2)}
+.where span{display:inline-flex;align-items:center;gap:8px}.where svg{width:17px;height:17px;stroke:var(--brand);fill:none;stroke-width:2.2}
+/* stage: soft lime disc, tilted phone, floating chips */
+.stage{position:relative;min-height:620px;display:grid;place-items:center;perspective:1400px;padding-bottom:28px}
+.stage::before{content:"";position:absolute;width:min(92%,520px);aspect-ratio:1;border-radius:50%;background:var(--lime2);border:1.5px solid #d6efa0}
+.stage::after{content:"";position:absolute;bottom:24px;width:58%;height:34px;border-radius:50%;background:rgba(13,19,16,.16);filter:blur(16px)}
+.phone{position:relative;z-index:1;width:270px;border-radius:46px;padding:11px;background:linear-gradient(160deg,#2a312d,#0b0f0d);box-shadow:0 50px 80px -30px rgba(13,19,16,.45),inset 0 0 0 1.5px #3b4440;transform:rotateY(-16deg) rotateX(7deg) rotateZ(2deg)}
+.screen{border-radius:36px;overflow:hidden;background:#fff;height:540px;display:flex;flex-direction:column}
+.screen .notch{width:96px;height:26px;border-radius:0 0 16px 16px;background:#0b0f0d;margin:0 auto}
+.screen .app{display:flex;align-items:center;gap:10px;padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+.screen .app .av{width:34px;height:34px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font:700 14px var(--display)}
+.screen .app b{display:block;font-size:14px;line-height:1.2}.screen .app small{font-size:12px;color:var(--ink3)}
+.screen .app .live{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--brand);display:flex;gap:5px;align-items:center}
+.screen .app .live i{width:7px;height:7px;border-radius:50%;background:#18a04a;animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.wave{display:block;width:100%;height:64px;background:#f7f8f4;border-bottom:1px solid var(--line)}
+.wave path{fill:none;stroke:var(--brand);stroke-width:2;stroke-linecap:round}.wave .ghost{stroke:var(--line2);stroke-width:1}
+.chat{padding:14px 12px;display:grid;gap:9px;align-content:start;flex:1}
+.say{max-width:86%;padding:9px 12px;border-radius:16px;font-size:13.5px;line-height:1.4}
+.say small{display:block;font-size:11px;font-weight:600;color:var(--ink3);margin-bottom:1px}
+.say.ai{background:#eef1ea;border-bottom-left-radius:5px}
+.say.you{justify-self:end;background:var(--ink);color:#fff;border-bottom-right-radius:5px}.say.you small{color:#b9c2bd}
+.screen .done{margin:0 12px 14px;padding:10px 12px;border-radius:14px;background:var(--lime2);font-size:12.5px;line-height:1.35;color:var(--ink)}
+.chip{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:10px 14px 10px 10px;max-width:205px;box-shadow:var(--sh);font-size:14px;line-height:1.3;animation:float 6s ease-in-out infinite}
+.chip .ic{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--lime)}
+.chip .ic svg{width:17px;height:17px;stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.chip b{display:block;font-size:14px}.chip small{color:var(--ink3);font-size:12.5px}
+.chip.c1{top:13%;left:-4%}.chip.c2{top:47%;right:-5%;animation-delay:-2s}.chip.c3{bottom:15%;left:-4%;animation-delay:-4s}.chip.c3 .ic{background:#ffe7b8}
+@keyframes float{50%{transform:translateY(-8px)}}
+.sample{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:12.5px;color:var(--ink3);margin:0}
+@media (max-width:980px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{min-height:560px}}
+@media (max-width:560px){.stage{min-height:auto;padding:20px 0 36px;display:flex;flex-direction:column;align-items:center;gap:10px}.stage::before{top:10px;width:100%}.phone{transform:none;width:min(300px,86vw)}.chip{position:relative;inset:auto!important;animation:none;width:100%;max-width:340px}.chip.c1{order:-1}.sample{position:static;text-align:left}.stage::after{display:none}}
+</style><section class="hero"><div class="wrap">
+<div>
+<span class="pill"><i></i>Custom software and AI, Calgary</span>
+<h1>Software and AI that take work off your plate.</h1>
+<p class="lead">Hiantra builds custom software, AI automation and AI phone and chat agents for small and growing businesses. Tell us what eats your time. We build the tool that handles it, and you approve anything important before it goes out.</p>
+<div class="cta"><a class="btn go" href="mailto:nahiantra@gmail.com?subject=Free%20call%20with%20Hiantra">Book a free call <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn" href="https://hiantra.tailc9e8a1.ts.net:8443/demo">Try our AI receptionist</a></div>
+<p class="where"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Free first call</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Fixed quotes</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Month to month</span></p>
+</div>
+<figure class="stage" aria-labelledby="stageCap" style="margin:0">
+<div class="phone"><div class="screen">
+<div class="notch"></div>
+<div class="app"><span class="av">B</span><div><b>Bow River Plumbing</b><small>AI agent</small></div><span class="live"><i></i>Live</span></div>
+<svg class="wave" viewBox="0 0 600 64" preserveAspectRatio="none" aria-hidden="true"><path class="ghost" d="M0 32H600"/><path id="wavePath" d="M0 32H600"/></svg>
+<div class="chat">
+<div class="say you"><small>Customer</small>Hi, my water heater is leaking. Are you open?</div>
+<div class="say ai"><small>AI agent</small>We're closed until 7 tomorrow, but I've marked this urgent. What's the best number to reach you?</div>
+<div class="say you"><small>Customer</small>Mike, 403-555-0182.</div>
+<div class="say ai"><small>AI agent</small>Thanks, Mike. Someone will call you first thing in the morning.</div>
+</div>
+</div></div>
+<div class="chip c1"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><div><b>Message sent to owner</b><small>11:42 PM</small></div></div>
+<div class="chip c2"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><b>Call-back list</b><small>Mike, 7:00 AM</small></div></div>
+<div class="chip c3"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg></span><div><b>Quote drafted</b><small>Waiting for your OK</small></div></div>
+<figcaption class="sample" id="stageCap">Sample conversation. Bow River Plumbing is made up.</figcaption>
+</figure>
+</div></section>
+<style>
+.tickwrap{overflow:hidden;padding:14px 0}
+.ticker{background:var(--night);color:#fff;overflow:hidden;padding:18px 0;transform:rotate(-1.2deg);width:104%;margin-left:-2%}
+.ticker .row{display:flex;gap:0;width:max-content;animation:slide 38s linear infinite}
+.ticker span{font:700 clamp(18px,2.2vw,24px)/1 var(--display);letter-spacing:-.01em;padding:0 26px;display:inline-flex;align-items:center;gap:26px;white-space:nowrap}
+.ticker span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--lime)}
+@keyframes slide{to{transform:translateX(-50%)}}
+</style><div class="tickwrap"><div class="ticker" role="img" aria-label="Things we build: AI receptionists, Call-back lists, Email drafting, Quotes and invoices, Client portals, Online booking, Dashboards, Follow-up reminders, Internal tools"><div class="row" aria-hidden="true"><span>AI receptionists</span><span>Call-back lists</span><span>Email drafting</span><span>Quotes and invoices</span><span>Client portals</span><span>Online booking</span><span>Dashboards</span><span>Follow-up reminders</span><span>Internal tools</span><span>AI receptionists</span><span>Call-back lists</span><span>Email drafting</span><span>Quotes and invoices</span><span>Client portals</span><span>Online booking</span><span>Dashboards</span><span>Follow-up reminders</span><span>Internal tools</span></div></div></div><style>
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:44px}
+.bento article{border-radius:28px;padding:clamp(24px,3vw,36px);background:var(--card);box-shadow:var(--sh);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.bento .a{grid-column:span 4;background:var(--night);color:#fff}.bento .a p,.bento .a li{color:#c3ccc7}
+.bento .b{grid-column:span 2;background:var(--lime)}.bento .b p,.bento .b li{color:#243022}
+.bento .c{grid-column:span 6}
+.bento h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:12px}
+.bento p{color:var(--ink2);margin-bottom:18px;max-width:52ch}
+.bento ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+.bento li{display:flex;gap:10px;align-items:flex-start;color:var(--ink2)}
+.bento li svg{flex:none;width:18px;height:18px;margin-top:3px;stroke:var(--brand);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.bento .a li svg{stroke:var(--lime)}.bento .b li svg{stroke:var(--ink)}
+.bento .vis{margin-top:auto;padding-top:24px}
+/* mini visuals */
+.bars{display:flex;align-items:flex-end;gap:5px;height:70px}.bars i{flex:1;border-radius:4px;background:var(--lime);opacity:.9}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.flow span{background:#fff;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}.flow b{font-weight:400}
+.code{background:#f3f5f0;border-radius:16px;padding:14px 16px;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink2);overflow-x:auto;white-space:pre}
+.code em{font-style:normal;color:var(--brand);font-weight:600}
+.inv{background:#f3f5f0;border-radius:16px;padding:14px 16px;font-size:14px;display:grid;gap:8px}
+.inv div{display:flex;justify-content:space-between;gap:12px}.inv .tot{border-top:1px solid var(--line2);padding-top:8px;font-weight:700}
+.inv .paid{justify-self:start;font-size:12.5px;font-weight:600;background:var(--lime);border-radius:999px;padding:3px 10px}
+@media (max-width:900px){.bento .a,.bento .b,.bento .c,.bento .d{grid-column:span 6}}
+</style><section class="band" id="services" aria-labelledby="svcH"><div class="wrap">
+<h2 id="svcH">What we build</h2>
+<p class="lead" style="margin-top:16px">Three kinds of work, one goal: fewer missed customers and fewer hours on admin.</p>
+<div class="bento">
+<article class="a"><h3>AI phone and chat agents</h3><p>An assistant that answers customers when you can't. It answers from what you tell it, takes messages, adds call-backs to your list and sends urgent ones straight to you.</p>
+<ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Answers from your own information only</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Takes messages and builds your call-back list</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tells you right away when a person is needed</span></li></ul>
+<div class="vis"><div class="bars" aria-hidden="true"><i style="height:30%"></i><i style="height:55%"></i><i style="height:42%"></i><i style="height:70%"></i><i style="height:38%"></i><i style="height:85%"></i><i style="height:60%"></i><i style="height:48%"></i><i style="height:92%"></i><i style="height:66%"></i><i style="height:40%"></i><i style="height:74%"></i><i style="height:58%"></i><i style="height:88%"></i><i style="height:50%"></i><i style="height:35%"></i><i style="height:62%"></i><i style="height:80%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:56%"></i><i style="height:90%"></i><i style="height:64%"></i><i style="height:40%"></i></div></div></article>
+<article class="b"><h3>AI automation</h3><p>The repetitive parts of your week, handled: sorting email, drafting replies and follow-ups, chasing unpaid invoices.</p>
+<div class="vis"><div class="flow" aria-hidden="true"><span>New email</span><b>to</b><span>Draft reply</span><b>to</b><span>Your OK</span></div></div></article>
+<article class="c"><h3>Custom software</h3><p>Dashboards, client portals, booking and quoting systems, and internal tools built around how your business actually works.</p>
+<ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Works on any phone or computer</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Your data and your code, no lock-in</span></li></ul>
+<div class="vis"><div class="code" aria-hidden="true"><em>today</em>  12 jobs · 3 quotes waiting
+<em>next</em>   Call Mike back at 7:00 AM
+<em>unpaid</em> 2 invoices, reminder drafted</div></div></article>
+
+</div>
+<p class="muted" style="font-size:13.5px;margin-top:14px">Screens in the cards are made-up examples.</p>
+</div></section>
+<style>
+.steps{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.steps li{background:var(--card);border-radius:24px;padding:26px;box-shadow:var(--sh)}
+.steps .n{font:700 56px/1 var(--display);letter-spacing:-.04em;color:var(--brand);display:block;margin-bottom:22px}
+.steps li:first-child{background:var(--lime)}
+.steps h3{margin:0 0 8px}.steps p{color:var(--ink2);font-size:15.5px;margin:0}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style><section class="band" id="how" aria-labelledby="howH" style="padding-top:0"><div class="wrap">
+<h2 id="howH">How a project works</h2><ol class="steps"><li><span class="n" aria-hidden="true">1</span><h3>Free call</h3><p>Thirty minutes on what takes up your time and what a good result looks like. No charge, no obligation.</p></li><li><span class="n" aria-hidden="true">2</span><h3>Plan and fixed quote</h3><p>A short written plan in plain language with a price before any work starts.</p></li><li><span class="n" aria-hidden="true">3</span><h3>Build in small steps</h3><p>You try each part as it is built and tell us what to change.</p></li><li><span class="n" aria-hidden="true">4</span><h3>Hand over and support</h3><p>You get the logins, the data and a short guide. We stay available for changes.</p></li></ol></div></section>
+<style>
+.trust{background:var(--night);color:#fff;border-radius:36px;padding:clamp(32px,5vw,64px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px)}
+.trust .lead{color:#c3ccc7;margin-top:16px}
+.trust dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.trust .r{background:#18201c;border-radius:20px;padding:20px 22px}
+.trust dt{font:700 18px/1.3 var(--display);margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.trust dt::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--lime)}
+.trust dd{margin:0;color:#c3ccc7;font-size:15.5px}
+@media (max-width:900px){.trust{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.trust dl{grid-template-columns:minmax(0,1fr)}}
+</style><section class="band" aria-labelledby="ruleH" style="padding-top:0"><div class="wrap"><div class="trust">
+<div><h2 id="ruleH">AI you can trust with your customers</h2><p class="lead">AI is useful when it is careful. These rules go into everything we make.</p></div>
+<dl><div class="r"><dt>You approve what matters</dt><dd>AI drafts the email, invoice or quote. Nothing important goes to a customer until you say so.</dd></div><div class="r"><dt>It never makes things up</dt><dd>Our agents answer from your information. If they don&#x27;t know, they take a message instead of guessing a price or a promise.</dd></div><div class="r"><dt>Your data stays yours</dt><dd>We collect only what the job needs, keep passwords and keys out of code and give you a copy of your data whenever you ask.</dd></div><div class="r"><dt>Plain prices, no lock-in</dt><dd>Fixed quotes, month-to-month service and code you own once it is paid for.</dd></div></dl></div></div></section>
+<style>
+.work{margin-top:44px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.work article{background:var(--card);border-radius:28px;box-shadow:var(--sh);padding:28px;display:flex;flex-direction:column}
+.work .kind{display:inline-block;align-self:flex-start;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--bg);color:var(--ink2);margin-bottom:18px}
+.work article:first-child .kind{background:var(--lime);color:var(--ink)}
+.work h3{margin-bottom:10px}.work p{color:var(--ink2);margin:0 0 18px;font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 22px;padding:0}.tags li{font-size:13px;color:var(--ink2);border:1px solid var(--line2);border-radius:999px;padding:3px 10px}
+.work .btn{margin-top:auto;align-self:flex-start;min-height:44px;font-size:14.5px}
+@media (max-width:980px){.work{grid-template-columns:minmax(0,1fr)}}
+</style><section class="band" id="work" aria-labelledby="workH" style="padding-top:0"><div class="wrap">
+<h2 id="workH">Work</h2><p class="lead" style="margin-top:16px">What we've built so far. Client projects will be listed here with their permission.</p>
+<div class="work"><article><span class="kind">Product, live</span><h3>Hiantra Receptionist</h3><p>An AI receptionist for local businesses. It answers from the business&#x27;s own information, knows its opening hours, takes messages, flags urgent requests to staff and keeps working if the AI service goes down.</p><ul class="tags" aria-label="Built with"><li>Node.js</li><li>Claude</li><li>Web voice</li></ul><a class="btn" href="https://hiantra.tailc9e8a1.ts.net:8443/demo">Try the live demo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article><article><span class="kind">Internal tool</span><h3>Hiantra Command Center</h3><p>Our own operations dashboard and Telegram assistant: invoicing in CAD, lead tracking with consent checks, receipts read automatically into the books and tax-year totals, running on a Raspberry Pi in Calgary.</p><ul class="tags" aria-label="Built with"><li>Node.js</li><li>Raspberry Pi</li><li>Telegram</li></ul></article><article><span class="kind">University capstone, team project</span><h3>Offline English and ASL translator</h3><p>A portable two-way English and American Sign Language translator on a Raspberry Pi 5 that works without internet: speech to animated signing, and live sign recognition back to English.</p><ul class="tags" aria-label="Built with"><li>Python</li><li>MediaPipe</li><li>Vosk</li></ul><a class="btn" href="https://github.com/HananProjects/English-to-ASL-Translator">View the code <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article></div></div></section>
+<style>
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px;align-items:stretch}
+.prices article{border-radius:28px;padding:30px;background:var(--card);box-shadow:var(--sh);display:flex;flex-direction:column}
+.prices article.main{background:var(--night);color:#fff}.prices article.main .plus,.prices article.main li,.prices article.main .amt small{color:#c3ccc7}
+.prices .amt{font:700 clamp(40px,4.6vw,56px)/1 var(--display);letter-spacing:-.04em;margin:20px 0 6px}
+.prices .amt small{font:500 16px ui-sans-serif,system-ui,sans-serif;color:var(--ink2);letter-spacing:0}
+.prices .plus{color:var(--ink2);font-size:15px;margin:0 0 20px}
+.prices ul{margin:0 0 24px;padding:0;list-style:none;display:grid;gap:9px;font-size:15px}
+.prices li{display:flex;gap:10px;color:var(--ink2)}.prices li svg{flex:none;width:18px;height:18px;margin-top:3px;stroke:var(--brand);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.prices .main li svg{stroke:var(--lime)}
+.prices .btn{margin-top:auto;align-self:flex-start}
+.prices .main .btn{border-color:var(--lime)}
+.taxnote{margin-top:18px;font-size:14px;color:var(--ink3)}
+@media (max-width:980px){.prices{grid-template-columns:minmax(0,1fr)}}
+</style><section class="band" id="pricing" aria-labelledby="priceH" style="padding-top:0"><div class="wrap">
+<h2 id="priceH">Pricing</h2><p class="lead" style="margin-top:16px">Every business is different, so every price is quoted. Start with a free call and you get a written quote in Canadian dollars before any work begins.</p>
+<div class="prices">
+<article class="main"><h3>AI receptionist</h3><p class="amt">Quoted</p><p class="plus">a monthly price and setup fee, based on your business</p>
+<ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Set up with your services, hours and answers</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Messages and urgent alerts to your email</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>An app for you and your staff</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Small updates included, cancel any month</span></li></ul>
+<a class="btn lime" href="https://hiantra.tailc9e8a1.ts.net:8443/demo">Try the demo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+<article><h3>Custom software and automation</h3><p class="amt">Quoted</p><p class="plus">a fixed price after a free call</p>
+<ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Written plan and price up front</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Built in steps you can try</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>You own the code once it is paid for</span></li></ul>
+<a class="btn" href="mailto:nahiantra@gmail.com?subject=Quote%20request">Ask for a quote</a></article>
+<article><h3>Changes and extra work</h3><p class="amt">Quoted</p><p class="plus">for work outside a plan, agreed before we start</p>
+<ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>New features and integrations</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Website and booking changes</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Price agreed with you first</span></li></ul>
+<a class="btn" href="mailto:nahiantra@gmail.com?subject=Help%20with%20a%20change">Get in touch</a></article>
+</div>
+<p class="taxnote">Hiantra is not yet registered for GST, so no GST is charged today. If that changes, invoices will show it separately. See <a href="terms.html#payment">payment and refunds</a>.</p>
+</div></section>
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.about .lead{margin-top:16px}
+.who{display:flex;gap:16px;align-items:center;background:var(--card);border-radius:24px;padding:22px;box-shadow:var(--sh)}
+.who img{flex:none;width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--lime)}
+.who b{display:block;font-size:17px}.who span{color:var(--ink2);font-size:15px}
+.cta-band{background:var(--lime);border-radius:36px;padding:clamp(32px,6vw,72px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end;margin-top:clamp(56px,7vw,112px)}
+.cta-band h2{font-size:clamp(36px,5.4vw,68px);letter-spacing:-.04em}
+.cta-band p{color:#243022;margin:16px 0 0;max-width:46ch}
+.cta-band dl{margin:0 0 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;font-size:16px}
+.cta-band dt{color:#3c4a37}.cta-band dd{margin:0;font-weight:600}
+.cta-band .cta .btn{border-color:var(--ink)}
+.cta-band .fine{font-size:13.5px;color:#3c4a37;margin-top:16px}
+@media (max-width:900px){.about,.cta-band{grid-template-columns:minmax(0,1fr)}}
+</style><section class="band" id="about" aria-labelledby="aboutH" style="padding-top:0"><div class="wrap">
+<div class="about"><div><h2 id="aboutH">A small studio that picks up the phone</h2>
+<p class="lead">Hiantra is a software studio in Calgary run by Nahian Sajid. You work directly with the person building your software, from the first call to every change after.</p></div>
+<div class="who"><img src="nahian.jpg" alt="Nahian Sajid, founder of Hiantra" width="96" height="96"><div><b>Nahian Sajid</b><span>Founder. Computer engineering graduate and software engineer.</span></div></div></div>
+<div class="cta-band" id="contact"><div><h2>Let's take work off your plate.</h2><p>Tell us what takes up your time. We'll tell you honestly whether software or AI can help, and what it would cost. The first call is free.</p></div>
+<div><dl><dt>Email</dt><dd><a href="mailto:nahiantra@gmail.com">nahiantra@gmail.com</a></dd><dt>Phone</dt><dd><a href="tel:+14038353618">(403) 835-3618</a></dd><dt>Based in</dt><dd>Calgary, Alberta</dd></dl>
+<div class="cta"><a class="btn go" href="mailto:nahiantra@gmail.com?subject=Free%20call%20with%20Hiantra">Email us <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn" href="tel:+14038353618">Call us</a></div>
+<p class="fine">There's no form on this site, so nothing you type here is stored.</p></div></div>
+</div></section>
+</main><footer class="site"><div class="wrap">
+<div class="cols">
+<div><a class="brand" href="index.html"><img src="hiantra-mark.png" alt="" width="38" height="20">Hiantra</a>
+<p style="margin-top:14px;max-width:44ch">Custom software, AI automation and AI phone and chat agents for businesses in Calgary and across Canada.</p></div>
+<div><h3>Contact</h3><ul><li><a href="mailto:nahiantra@gmail.com">nahiantra@gmail.com</a></li><li><a href="tel:+14038353618">(403) 835-3618</a></li><li>Calgary, Alberta, Canada</li></ul></div>
+<div><h3>Legal</h3><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms and refunds</a></li><li><a href="accessibility.html">Accessibility</a></li></ul></div>
+</div>
+<p class="fine">© 2026 Hiantra, a sole proprietorship owned by Nahian Sajid, Calgary, Alberta. This site uses no cookies, no analytics and no third-party trackers.</p>
+</div></footer>
+<script>{
+const p=document.getElementById('wavePath');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t=0;
+function draw(){let d='M0 32';for(let x=0;x<=600;x+=6){const env=Math.sin(x/600*Math.PI);const y=32+env*(Math.sin(x/19+t)*11+Math.sin(x/7-t*1.7)*5+Math.sin(x/43+t*.6)*7)*(0.55+0.45*Math.sin(t*.9));d+=' L'+x+' '+y.toFixed(1)}p.setAttribute('d',d)}
+function loop(){t+=.045;draw();if(!document.hidden)requestAnimationFrame(loop);else setTimeout(()=>requestAnimationFrame(loop),500)}
+draw();if(!still)requestAnimationFrame(loop);
+}</script></body></html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Accessibility | Hiantra</title>
+<meta name="claude:search" content="Accessibility statement for the Hiantra website: aims for WCAG 2.1 AA, lists keyboard, contrast, screen reader and reduced-motion support, known limits and how to ask for help.">
+<meta name="description" content="Hiantra&#x27;s accessibility statement.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:title" content="Accessibility | Hiantra"><meta property="og:description" content="Hiantra&#x27;s accessibility statement."><meta property="og:type" content="website">
+<meta name="theme-color" content="#f2f3ee">
+<link rel="icon" type="image/png" href="hiantra-mark.png">
+<link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Space Grotesk";src:url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--bg:#f2f3ee;--card:#fff;--ink:#0d1310;--ink2:#46504b;--ink3:#626b66;--line:#dde1d9;--line2:#c9cfc6;--brand:#0f5a2a;--lime:#c5f05c;--lime2:#e7f8c4;--night:#0d1310;--warn:#9a5b00;--display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;--sh:0 1px 2px rgba(13,19,16,.05),0 12px 32px -12px rgba(13,19,16,.16)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.025em;margin:0;line-height:1.05}
+h2{font-size:clamp(32px,4.4vw,52px)}h3{font-size:21px;letter-spacing:-.015em;line-height:1.2}
+p{margin:0 0 1em}a{color:var(--ink)}a:hover{color:var(--brand)}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:2.5px solid var(--brand);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(56px,7vw,112px)}
+.lead{color:var(--ink2);font-size:18.5px;max-width:58ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:1.5px solid var(--ink);font:600 15.5px/1 ui-sans-serif,system-ui,sans-serif;text-decoration:none;color:var(--ink);background:transparent}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.go{background:var(--ink);color:#fff}.btn.go:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.lime{background:var(--lime);border-color:var(--lime);color:var(--ink)}.btn.lime:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.skip{position:absolute;left:16px;top:-60px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:8px;z-index:9;font-weight:600}.skip:focus{top:12px}
+.muted{color:var(--ink3)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:7px 14px 7px 10px;border-radius:999px;background:var(--card);box-shadow:var(--sh)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--brand)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+header.top{position:sticky;top:0;z-index:5;padding:calc(12px + env(safe-area-inset-top,0px)) 0 0}
+header.top .wrap{display:flex}
+header.top .bar{flex:1;display:flex;align-items:center;gap:18px;height:62px;padding:0 10px 0 20px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:var(--sh)}
+@supports (backdrop-filter:blur(10px)){header.top .bar{background:rgba(255,255,255,.8);backdrop-filter:blur(10px)}}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 19px var(--display);letter-spacing:-.01em;color:var(--ink)}
+.brand img{width:36px;height:auto}
+nav.main{display:flex;gap:2px;margin-left:auto}
+nav.main a{text-decoration:none;color:var(--ink2);font-size:15px;font-weight:500;padding:10px 14px;border-radius:999px}nav.main a:hover{color:var(--ink);background:var(--bg)}
+header.top .btn{min-height:44px;padding:0 18px;font-size:14.5px}
+@media (max-width:880px){nav.main{display:none}header.top .btn{margin-left:auto}}
+
+footer.site{padding-block:56px calc(40px + env(safe-area-inset-bottom,0px));font-size:15px;color:var(--ink2)}
+footer.site .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+footer.site h3{font-size:14px;font-family:inherit;font-weight:600;color:var(--ink);margin:0 0 10px;letter-spacing:0}
+footer.site ul{list-style:none;margin:0;padding:0}footer.site li{margin:6px 0}footer.site a{color:var(--ink2)}footer.site a:hover{color:var(--ink)}
+footer.site .fine{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink3);font-size:14px}
+@media (max-width:720px){footer.site .cols{grid-template-columns:minmax(0,1fr)}}
+
+.legal{padding-block:clamp(40px,6vw,80px)}
+.legal .wrap{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.legal h1{font-size:clamp(34px,4.6vw,48px);margin-bottom:12px}
+.legal .upd{color:var(--ink3);font-size:14.5px;margin-bottom:28px}
+.legal article{max-width:72ch}
+.legal h2{font-size:22px;margin:38px 0 12px;letter-spacing:-.01em;line-height:1.25}
+.legal ul{padding-left:20px}.legal li{margin:6px 0}
+.legal p,.legal li{color:var(--ink2)}.legal strong{color:var(--ink);font-weight:600}
+.legal .toc{position:sticky;top:104px;font-size:14.5px;background:var(--card);border-radius:20px;padding:18px 20px;box-shadow:var(--sh)}
+.legal .toc p{color:var(--ink);font-weight:600;margin-bottom:8px}
+.legal .toc ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}.legal .toc a{color:var(--ink2);text-decoration:none;display:block;padding:5px 0}.legal .toc a:hover{color:var(--ink)}
+.legal .box{border-radius:20px;padding:20px 22px;background:var(--lime2);margin:0 0 8px}.legal .box p{color:var(--ink)}
+.legal .box p{margin:0}
+@media (max-width:860px){.legal .wrap{grid-template-columns:minmax(0,1fr)}.legal .toc{position:static}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><div class="bar">
+<a class="brand" href="index.html"><img src="hiantra-mark.png" alt="" width="36" height="19">Hiantra</a>
+<nav class="main" aria-label="Main"><a href="index.html#services">Services</a><a href="index.html#work">Work</a><a href="index.html#pricing">Pricing</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+<a class="btn go" href="mailto:nahiantra@gmail.com?subject=Free%20call%20with%20Hiantra">Book a free call</a>
+</div></div></header>
+<main id="main" class="legal"><div class="wrap"><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#goal">Our goal</a></li><li><a href="#features">What we have done</a></li><li><a href="#limits">Known limits</a></li><li><a href="#help">Ask for help</a></li></ol></nav><article><h1>Accessibility</h1><p class="upd">Last updated December 12, 2026</p><h2 id="goal">Our goal</h2><p>We want everyone to be able to use this website. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA, and we build our client software toward the same standard.</p><h2 id="features">What we have done</h2><ul>
+<li>Text and buttons have strong colour contrast against the background.</li>
+<li>Every part of the site works with a keyboard, with a visible focus outline and a "Skip to content" link.</li>
+<li>Pages use proper headings, landmarks and labels for screen readers.</li>
+<li>Images that carry meaning have text alternatives; decorative ones are hidden from screen readers.</li>
+<li>Text can be zoomed to 200% without losing content, and the layout works on phones.</li>
+<li>Moving graphics stop if your device is set to reduce motion.</li>
+</ul><h2 id="limits">Known limits</h2><p>Our live AI receptionist demo uses your browser's built-in voices for speaking, which vary between devices. Everything it says is also shown as text.</p><h2 id="help">Ask for help</h2><p>If anything on this site is hard to use, tell us and we'll fix it or send you the information another way: <a href="mailto:nahiantra@gmail.com">nahiantra@gmail.com</a> or <a href="tel:+14038353618">(403) 835-3618</a>.</p></article></div></main><footer class="site"><div class="wrap">
+<div class="cols">
+<div><a class="brand" href="index.html"><img src="hiantra-mark.png" alt="" width="38" height="20">Hiantra</a>
+<p style="margin-top:14px;max-width:44ch">Custom software, AI automation and AI phone and chat agents for businesses in Calgary and across Canada.</p></div>
+<div><h3>Contact</h3><ul><li><a href="mailto:nahiantra@gmail.com">nahiantra@gmail.com</a></li><li><a href="tel:+14038353618">(403) 835-3618</a></li><li>Calgary, Alberta, Canada</li></ul></div>
+<div><h3>Legal</h3><ul><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms and refunds</a></li><li><a href="accessibility.html">Accessibility</a></li></ul></div>
+</div>
+<p class="fine">© 2026 Hiantra, a sole proprietorship owned by Nahian Sajid, Calgary, Alberta. This site uses no cookies, no analytics and no third-party trackers.</p>
+</div></footer>
+</body></html>
