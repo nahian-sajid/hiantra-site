@@ -140,7 +140,10 @@ footer.site .fine{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
 .bento article{border-radius:28px;padding:clamp(24px,3vw,36px);background:var(--card);box-shadow:var(--sh);display:flex;flex-direction:column;overflow:hidden;position:relative}
 .bento .a{grid-column:span 4;background:var(--night);color:#fff}.bento .a p,.bento .a li{color:#c3ccc7}
 .bento .b{grid-column:span 2;background:var(--lime)}.bento .b p,.bento .b li{color:#243022}
-.bento .c{grid-column:span 6}
+.bento .c{grid-column:span 6}.bento .d{grid-column:span 3}
+.bento .tag{font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--brand);margin:-4px 0 12px}
+.bento .a .tag{color:var(--lime)}.bento .b .tag{color:#2d4a14}
+.chk{display:grid;gap:8px;font-size:14px}.chk div{background:#f3f5f0;border-radius:12px;padding:9px 12px;display:flex;justify-content:space-between;gap:10px}.chk b{font-weight:600;color:var(--brand)}.chk .f b{color:#8a5a00}
 .bento h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:12px}
 .bento p{color:var(--ink2);margin-bottom:18px;max-width:52ch}
 .bento ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
@@ -159,14 +162,18 @@ footer.site .fine{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
 @media (max-width:900px){.bento .a,.bento .b,.bento .c,.bento .d{grid-column:span 6}}
 </style><section class="band" id="services" aria-labelledby="svcH"><div class="wrap">
 <h2 id="svcH">What we build</h2>
-<p class="lead" style="margin-top:16px">Three kinds of work, one goal: fewer missed customers and fewer hours on admin.</p>
+<p class="lead" style="margin-top:16px">Plain outcomes on top, the technical name underneath, so you know exactly what you're getting.</p>
 <div class="bento">
-<article class="a"><h3>AI phone and chat agents</h3><p>An assistant that answers customers when you can't. It answers from what you tell it, takes messages, adds call-backs to your list and sends urgent ones straight to you.</p>
+<article class="a"><h3>AI phone and chat agents</h3><p class="tag">Voice agents · real-time speech</p><p>An assistant that answers customers when you can't. It answers from what you tell it, takes messages, adds call-backs to your list and sends urgent ones straight to you.</p>
 <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Answers from your own information only</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Takes messages and builds your call-back list</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tells you right away when a person is needed</span></li></ul>
 <div class="vis"><div class="bars" aria-hidden="true"><i style="height:30%"></i><i style="height:55%"></i><i style="height:42%"></i><i style="height:70%"></i><i style="height:38%"></i><i style="height:85%"></i><i style="height:60%"></i><i style="height:48%"></i><i style="height:92%"></i><i style="height:66%"></i><i style="height:40%"></i><i style="height:74%"></i><i style="height:58%"></i><i style="height:88%"></i><i style="height:50%"></i><i style="height:35%"></i><i style="height:62%"></i><i style="height:80%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:56%"></i><i style="height:90%"></i><i style="height:64%"></i><i style="height:40%"></i></div></div></article>
-<article class="b"><h3>AI automation</h3><p>The repetitive parts of your week, handled: sorting email, drafting replies and follow-ups, chasing unpaid invoices.</p>
+<article class="b"><h3>Automation for repetitive work</h3><p class="tag">Workflow automation · integrations</p><p>The repetitive parts of your week, handled: sorting email, drafting replies and follow-ups, chasing unpaid invoices.</p>
 <div class="vis"><div class="flow" aria-hidden="true"><span>New email</span><b>to</b><span>Draft reply</span><b>to</b><span>Your OK</span></div></div></article>
-<article class="c"><h3>Custom software</h3><p>Dashboards, client portals, booking and quoting systems, and internal tools built around how your business actually works.</p>
+<article class="d"><h3>Answers from your own documents and data</h3><p class="tag">RAG pipelines · document processing</p><p>AI that reads your price lists, policies, manuals and files, and answers from them instead of guessing.</p>
+<ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Works with the documents you already have</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Stays current when your info changes</span></li></ul></article>
+<article class="d"><h3>Built-in checks so the AI doesn't make things up</h3><p class="tag">Evaluation · grounding checks · monitoring</p><p>Every answer is checked against your information. Anything it can't back up is held and flagged for you instead of sent.</p>
+<div class="vis"><div class="chk" aria-hidden="true"><div><span>Hours this Saturday</span><b>Checked</b></div><div class="f"><span>Price for a new boiler</span><b>Flagged for you</b></div></div></div></article>
+<article class="c"><h3>Custom software and web apps</h3><p class="tag">Full-stack builds · dashboards · APIs</p><p>Dashboards, client portals, booking and quoting systems, and internal tools built around how your business actually works.</p>
 <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Works on any phone or computer</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Your data and your code, no lock-in</span></li></ul>
 <div class="vis"><div class="code" aria-hidden="true"><em>today</em>  12 jobs · 3 quotes waiting
 <em>next</em>   Call Mike back at 7:00 AM
@@ -176,15 +183,27 @@ footer.site .fine{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
 <p class="muted" style="font-size:13.5px;margin-top:14px">Screens in the cards are made-up examples.</p>
 </div></section>
 <style>
-.steps{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.steps li{background:var(--card);border-radius:24px;padding:26px;box-shadow:var(--sh)}
-.steps .n{font:700 56px/1 var(--display);letter-spacing:-.04em;color:var(--brand);display:block;margin-bottom:22px}
-.steps li:first-child{background:var(--lime)}
-.steps h3{margin:0 0 8px}.steps p{color:var(--ink2);font-size:15.5px;margin:0}
-@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
-</style><section class="band" id="how" aria-labelledby="howH" style="padding-top:0"><div class="wrap">
-<h2 id="howH">How a project works</h2><ol class="steps"><li><span class="n" aria-hidden="true">1</span><h3>Free call</h3><p>Thirty minutes on what takes up your time and what a good result looks like. No charge, no obligation.</p></li><li><span class="n" aria-hidden="true">2</span><h3>Plan and fixed quote</h3><p>A short written plan in plain language with a price before any work starts.</p></li><li><span class="n" aria-hidden="true">3</span><h3>Build in small steps</h3><p>You try each part as it is built and tell us what to change.</p></li><li><span class="n" aria-hidden="true">4</span><h3>Hand over and support</h3><p>You get the logins, the data and a short guide. We stay available for changes.</p></li></ol></div></section>
+.proc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
+.deliver{background:var(--card);border-radius:28px;padding:clamp(24px,3vw,34px);box-shadow:var(--sh);margin-top:32px}
+.deliver h3{font-size:18px;margin:0 0 18px}
+.deliver ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.deliver li{display:flex;gap:12px;align-items:flex-start}
+.deliver .bx{flex:none;width:30px;height:30px;border-radius:9px;background:var(--brand);display:grid;place-items:center}
+.deliver .bx svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.deliver strong{display:block;font-weight:600;line-height:1.35}.deliver small{color:var(--muted);font-size:13.5px}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:18px;position:relative}
+.tl:before{content:"";position:absolute;left:23px;top:24px;bottom:24px;width:2px;background:linear-gradient(var(--brand),var(--line2))}
+.tl li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:22px;align-items:center}
+.tl .n{position:relative;width:48px;height:48px;border-radius:14px;background:var(--brand);color:#fff;display:grid;place-items:center;font:700 19px/1 var(--display)}
+.tl li:first-child .n{background:var(--lime);color:var(--ink)}
+.tl .card{background:var(--card);border-radius:22px;padding:22px 26px;box-shadow:var(--sh)}
+.tl h3{margin:0 0 6px;font-size:20px}.tl p{color:var(--ink2);font-size:15.5px;margin:0}
+@media (max-width:900px){.proc{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.tl li{grid-template-columns:40px minmax(0,1fr);gap:14px}.tl .n{width:40px;height:40px}.tl:before{left:19px}}
+</style><section class="band" id="how" aria-labelledby="howH" style="padding-top:0"><div class="wrap"><div class="proc">
+<div><h2 id="howH">How a project works</h2><p class="lead" style="margin-top:16px">Everything is built around your business, your information and the way you already work. Four steps, with a fixed price before anything is built.</p>
+<div class="deliver"><h3>What we deliver</h3><ul><li><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><strong>AI phone and chat agents</strong><small>voice agents, real-time speech</small></span></li><li><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><strong>Answers from your documents and data</strong><small>RAG pipelines, document processing</small></span></li><li><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><strong>Prompts tuned to your business</strong><small>prompt engineering</small></span></li><li><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><strong>Automation and connections between your tools</strong><small>workflow automation, integrations</small></span></li><li><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><strong>Checks that catch wrong answers</strong><small>evaluation, quality monitoring</small></span></li><li><span class="bx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><strong>Custom software and web apps</strong><small>full-stack builds, APIs</small></span></li></ul></div></div>
+<ol class="tl"><li><span class="n" aria-hidden="true">1</span><div class="card"><h3>Free call</h3><p>Thirty minutes on what takes up your time, what data you have and what a good result looks like. No charge.</p></div></li><li><span class="n" aria-hidden="true">2</span><div class="card"><h3>Plan and fixed quote</h3><p>What&#x27;s possible, what&#x27;s practical and what&#x27;s worth paying for, written in plain language with a price before any work starts.</p></div></li><li><span class="n" aria-hidden="true">3</span><div class="card"><h3>Build and test</h3><p>Built in small steps on your real information. You try each part, and we check its answers against your own examples.</p></div></li><li><span class="n" aria-hidden="true">4</span><div class="card"><h3>Launch and monitor</h3><p>It goes live with checks running. We watch for problems, fix them and keep improving it. You keep the data and the code.</p></div></li></ol></div></div></section>
 <style>
 .trust{background:var(--night);color:#fff;border-radius:36px;padding:clamp(32px,5vw,64px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px)}
 .trust .lead{color:#c3ccc7;margin-top:16px}
