@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3efe8">
+<title>Rowland Custom Furniture &amp; Upholstery — concept</title>
+<meta name="description" content="Calgary upholstery since 100+ years. Turn the ring, pick a piece, try a fabric.">
+<style>
+@font-face{font-family:Work;src:url(fonts/work-sans-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{
+  --stage:#f3efe8;--panel:#fbf9f5;--ink:#1d211c;--muted:#6b675f;--line:#d9d2c5;
+  --green:#1f4a36;--brass:#b8893b;
+  --ease:cubic-bezier(.16,1,.3,1);--ease-out:cubic-bezier(.23,1,.32,1);--silk:cubic-bezier(.65,0,.35,1);--spring:cubic-bezier(.34,1.56,.64,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--stage);color:var(--ink);font-family:Work,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+button,input{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* concept strip + header */
+.concept{font-size:12px;text-align:center;padding:8px 16px;background:var(--green);color:#e9e3d6;letter-spacing:.01em}
+.concept b{font-weight:600;color:#fff}
+header{height:64px;display:flex;align-items:center;gap:28px;padding:0 32px;border-bottom:1px solid var(--line);background:var(--stage);position:relative;z-index:10}
+.brand{margin-right:auto;display:flex;align-items:baseline;gap:10px}
+.brand b{font-family:Fraunces;font-weight:560;font-size:22px;letter-spacing:-.01em}
+.brand span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+nav{display:flex;gap:24px;font-size:14px}
+nav a{padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease)}
+nav a:hover{background-size:100% 1px}
+.call{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:20px;background:var(--ink);color:#fff;font-size:14px;font-weight:500;transition:transform .16s var(--ease-out)}
+.call:active{transform:scale(.97)}
+
+/* section frame */
+.rw{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:calc(100svh - 64px - 33px);min-height:560px}
+.left{position:relative;display:flex;flex-direction:column;overflow:hidden}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:40px 48px 0;position:relative;z-index:5}
+h1{margin:0;font-family:Fraunces;font-weight:420;font-size:clamp(34px,4vw,54px);line-height:1;letter-spacing:-.025em}
+h1 em{font-style:italic;color:var(--green)}
+.sub{margin:12px 0 0;font-size:14px;line-height:1.55;color:var(--muted);max-width:44ch}
+.since{text-align:right;font-family:Fraunces;line-height:.9}
+.since b{display:block;font-size:64px;font-weight:300;color:var(--brass);letter-spacing:-.04em}
+.since span{font-family:Work;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+.stage{position:relative;flex:1 1 auto;min-height:0;touch-action:pan-y;user-select:none;cursor:grab;outline:none}
+.stage.dragging{cursor:grabbing}
+.stage:focus-visible{box-shadow:inset 0 0 0 2px var(--green)}
+.floor{position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(to bottom,rgba(31,74,54,0),rgba(31,74,54,.05));pointer-events:none}
+.body{position:absolute;left:0;bottom:0;transform-origin:50% 100%;will-change:transform,opacity;opacity:0}
+.body svg{display:block;width:var(--mw,300px);height:auto;overflow:visible}
+.body .hit{position:absolute;inset:0;border:0;background:none;cursor:pointer;border-radius:24px}
+.shadow{position:absolute;left:50%;bottom:0;width:110%;height:24px;transform:translate(-50%,50%);background:radial-gradient(closest-side,rgba(30,24,16,.28),rgba(30,24,16,.1) 55%,rgba(30,24,16,0));filter:blur(2px)}
+.f{fill:var(--fab);transition:fill .55s var(--ease)}
+.p{fill:var(--pat,none);pointer-events:none}
+.w{fill:#6e4b2e}.m{fill:#8d969a}.s{fill:rgba(20,16,10,.16)}.h{fill:rgba(255,255,255,.14)}
+
+.sweep{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;overflow:hidden;z-index:1600}
+.sweep::before{content:"";position:absolute;top:-20%;bottom:-20%;width:42%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3) 42%,rgba(255,255,255,.65) 50%,rgba(255,255,255,.3) 58%,transparent);transform:translateX(-130%) skewX(-12deg);opacity:0}
+.stage.is-sweep .sweep::before{animation:sweep 1.5s var(--silk)}
+@keyframes sweep{0%{transform:translateX(-130%) skewX(-12deg);opacity:0}18%{opacity:1}100%{transform:translateX(330%) skewX(-12deg);opacity:0}}
+
+.cursor{position:absolute;left:0;top:0;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none;z-index:1700;transform:translate(var(--cx,0),var(--cy,0)) scale(0);transition:transform .35s var(--ease)}
+.stage.hovering .cursor{transform:translate(var(--cx),var(--cy)) scale(1)}
+.stage.dragging .cursor{transform:translate(var(--cx),var(--cy)) scale(.8)}
+@media (hover:none){.cursor{display:none}}
+
+/* controls */
+.controls{display:flex;align-items:center;gap:16px;padding:6px 40px 26px;position:relative;z-index:5}
+.icon{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;position:relative;cursor:pointer}
+.icon::before{content:"";position:absolute;inset:2px;border-radius:50%;border:1px solid currentColor;opacity:0;transform:scale(.55);transition:transform .7s var(--ease),opacity .4s}
+.icon:hover::before{opacity:.22;transform:scale(1)}
+.icon svg{transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
+.prev:hover svg{transform:translateX(-4px)}.next:hover svg{transform:translateX(4px)}
+.icon:active svg{transform:scale(.88)}
+.auto .pa{display:none}.auto.playing .pa{display:block}.auto.playing .pl{display:none}
+.ticks{display:flex;gap:6px;flex:1;min-width:0}
+.tick{flex:0 1 44px;min-width:14px;height:44px;display:flex;flex-direction:column;justify-content:center;gap:9px;border:0;background:none;padding:0;cursor:pointer;color:var(--muted);text-align:left;transition:flex-basis .8s cubic-bezier(.2,1.25,.3,1),color .3s}
+.tick[aria-current=true]{flex:0 0 190px;color:var(--ink)}
+.tick:hover{color:var(--ink)}
+.bar{display:block;height:2px;width:100%;overflow:hidden;background:rgba(29,33,28,.14);transition:transform .5s var(--ease)}
+.tick:hover .bar{transform:scaleY(1.5)}
+.bar::after{content:"";display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease),opacity .4s}
+.tick.past .bar::after{transform:scaleX(1);opacity:.35}
+.tick[aria-current=true] .bar::after{transform:scaleX(1);background:var(--green)}
+.playing-mode .tick[aria-current=true] .bar::after{transform:scaleX(0);animation:fill 5s linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+.lab{font-size:10px;letter-spacing:.12em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;text-transform:uppercase}
+.lab i{font-style:normal;display:none}
+.tick[aria-current=true] .lab i{display:inline;animation:namein 1.1s var(--ease) .1s backwards}
+@keyframes namein{from{opacity:0;letter-spacing:.34em}}
+
+/* panel */
+.panel{background:var(--panel);border-left:1px solid var(--line);position:relative}
+.pin{position:absolute;inset:0;display:flex;flex-direction:column;padding:40px 32px 28px;overflow-y:auto}
+.kick{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-variant-numeric:tabular-nums}
+.pname{font-family:Fraunces;font-weight:420;font-size:30px;line-height:1.05;letter-spacing:-.015em;margin:10px 0 12px}
+.pcopy{font-size:14px;line-height:1.6;color:#45423c;margin:0}
+.swap{animation:fadeup .8s var(--ease)}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}}
+.fab-h{display:flex;justify-content:space-between;align-items:baseline;margin:28px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+.fab-h b{font-weight:500;font-size:14px}
+.fab-h span{font-size:11px;color:var(--muted)}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border:0;margin:0;padding:0}
+.sw{position:relative;cursor:pointer}
+.sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip{display:block;aspect-ratio:1;border-radius:10px;background:var(--c);background-image:var(--bg,none);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:transform .25s var(--ease-out),box-shadow .25s}
+.sw:hover .chip{transform:translateY(-2px)}
+.sw input:checked+.chip{box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),0 0 0 2px var(--panel),0 0 0 4px var(--ink)}
+.sw input:focus-visible+.chip{outline:2px solid var(--green);outline-offset:6px}
+.sw small{display:block;margin-top:7px;font-size:11px;line-height:1.3;color:var(--muted)}
+.sw small b{display:block;color:var(--ink);font-weight:500}
+.note{font-size:11px;color:var(--muted);margin:12px 0 0;line-height:1.5}
+.cta{margin-top:auto;padding-top:24px;display:grid;gap:10px}
+.btn{height:52px;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--green);color:#fff;font-weight:500;font-size:15px;border-radius:26px;transition:transform .16s var(--ease-out),background .2s}
+.btn:hover{background:#173a2a}.btn:active{transform:scale(.97)}
+.btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.ghost:hover{background:rgba(0,0,0,.03)}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:48px;padding:80px 48px;border-top:1px solid var(--line);background:var(--panel)}
+.visit h2{font-family:Fraunces;font-weight:420;font-size:40px;line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
+.visit p,.visit dd,.visit li{font-size:15px;line-height:1.6;color:#45423c}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding:6px 12px;border-radius:16px;background:#e7efe9;color:var(--green)}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.status.closed{background:#f1e9e3;color:#8a4b2b}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 20px}
+dt{font-size:13px;color:var(--muted);padding-top:2px}dd{margin:0}
+.k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+ul.plain{list-style:none;margin:0;padding:0}
+ul.plain li{padding:8px 0;border-bottom:1px solid var(--line)}
+footer{padding:28px 48px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* intro */
+.js .head>*,.js .controls,.js .pin{opacity:0;transform:translateY(18px);filter:blur(6px)}
+.js.revealed .head>*,.js.revealed .controls,.js.revealed .pin{opacity:1;transform:none;filter:none;transition:opacity 1.1s var(--ease),transform 1.4s var(--ease),filter 1.1s var(--ease)}
+.js.revealed .since{transition-delay:.15s}.js.revealed .pin{transition-delay:.3s}.js.revealed .controls{transition-delay:.5s}
+
+@media (max-width:999px){
+  header{padding:0 18px;gap:16px}nav{display:none}
+  .rw{grid-template-columns:1fr;height:auto}
+  .left{height:72svh;min-height:480px}
+  .head{padding:26px 20px 0}.since b{font-size:44px}
+  .controls{padding:4px 12px 16px;gap:6px}
+  .tick[aria-current=true]{flex-basis:130px}
+  .tick:not([aria-current=true]) .lab{visibility:hidden}
+  .panel{border-left:0;border-top:1px solid var(--line)}
+  .pin{position:static;padding:28px 20px}
+  .visit{grid-template-columns:1fr;gap:32px;padding:56px 20px}
+  footer{padding:24px 20px}
+}
+@media (max-width:420px){.brand span{display:none}.call span{display:none}.sub{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="concept"><b>Concept redesign</b> by Hiantra for Rowland Upholstery. Not the official site.</div>
+<header>
+  <a class="brand" href="#top" aria-label="Rowland home"><b>Rowland</b><span>Custom furniture &amp; upholstery</span></a>
+  <nav aria-label="Main"><a href="#ring">Pieces</a><a href="#visit">Visit</a><a href="#supplies">Supplies</a></nav>
+  <a class="call" href="tel:+14032436996"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>403-243-6996</span></a>
+</header>
+
+<main id="top">
+<section class="rw" id="ring" aria-label="Pieces we work on">
+  <div class="left">
+    <div class="head">
+      <div>
+        <h1>Same frame. <em>New life.</em></h1>
+        <p class="sub">Turn the ring, pick a piece, try a fabric on it. Then bring yours in to Macleod Trail.</p>
+      </div>
+      <div class="since" aria-label="Over 100 years"><b>100+</b><span>years in the trade</span></div>
+    </div>
+    <div class="stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Furniture pieces. Use arrow keys or drag to turn.">
+      <div class="floor"></div>
+      <div class="actors"></div>
+      <span class="sweep"></span>
+      <span class="cursor" aria-hidden="true">Drag</span>
+      <span class="sr" aria-live="polite" id="live"></span>
+    </div>
+    <div class="controls">
+      <button class="icon prev" aria-label="Previous piece"><svg width="26" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M25 7H1M7 1L1 7l6 6"/></svg></button>
+      <div class="ticks"></div>
+      <button class="icon auto" aria-pressed="false" aria-label="Autoplay"><svg class="pl" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg><svg class="pa" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 4.5h3.5v15H6.5zM14 4.5h3.5v15H14z"/></svg></button>
+      <button class="icon next" aria-label="Next piece"><svg width="26" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h24M19 1l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <aside class="panel">
+    <div class="pin">
+      <div class="info">
+        <div class="kick" id="kick"></div>
+        <h2 class="pname" id="pname"></h2>
+        <p class="pcopy" id="pcopy"></p>
+      </div>
+      <div class="fab-h"><b>Try a fabric</b><span id="fabname"></span></div>
+      <fieldset class="swatches" id="swatches"><legend class="sr">Fabric</legend></fieldset>
+      <p class="note">Example colours from brands the shop carries. See the real swatch books in store.</p>
+      <div class="cta">
+        <a class="btn" href="tel:+14032436996">Call about this piece</a>
+        <a class="btn ghost" href="#visit">Bring it to the shop</a>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<section class="visit" id="visit">
+  <div>
+    <h2>Come by the shop.</h2>
+    <p>112-5211 Macleod Trail SW, in the 4 Corners Mall at 50 Ave. Free parking out back.</p>
+    <p><span class="status" id="status">Checking hours</span></p>
+  </div>
+  <div>
+    <p class="k">Hours</p>
+    <dl><dt>Mon–Fri</dt><dd>9:00 – 6:00</dd><dt>Saturday</dt><dd>9:00 – 5:30</dd><dt>Sunday</dt><dd>By appointment</dd></dl>
+  </div>
+  <div id="supplies">
+    <p class="k">Doing it yourself?</p>
+    <ul class="plain"><li>Foams, cut to size</li><li>Fabrics by the metre</li><li>Glues</li><li>Dressing tacks</li></ul>
+  </div>
+</section>
+</main>
+<footer><span>Rowland Custom Furniture &amp; Upholstery Ltd · Calgary</span><span>Concept by Hiantra</span></footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="p-stripe" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="3" height="14" fill="rgba(255,255,255,.55)"/><rect x="7" width="1" height="14" fill="rgba(255,255,255,.35)"/></pattern>
+    <pattern id="p-check" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="9" height="18" fill="rgba(0,0,0,.13)"/><rect width="18" height="9" fill="rgba(0,0,0,.13)"/></pattern>
+    <pattern id="p-herr" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10L5 0M5 10L10 0" stroke="rgba(0,0,0,.12)" stroke-width="1.4"/></pattern>
+    <linearGradient id="p-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.22)"/><stop offset=".5" stop-color="rgba(255,255,255,0)"/><stop offset="1" stop-color="rgba(0,0,0,.14)"/></linearGradient>
+    <linearGradient id="p-velvet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.18)"/><stop offset=".35" stop-color="rgba(0,0,0,0)"/><stop offset="1" stop-color="rgba(0,0,0,.2)"/></linearGradient>
+  </defs>
+</svg>
+
+<script>
+(()=>{
+const FAB=[
+ {id:'sun',brand:'Sunbrella',name:'Canvas navy',c:'#2c3f5c',pat:'url(#p-herr)',bg:'repeating-linear-gradient(60deg,rgba(0,0,0,.12) 0 1px,transparent 1px 5px)'},
+ {id:'kra',brand:'Kravet',name:'Velvet moss',c:'#4f6b3a',pat:'url(#p-velvet)',bg:'linear-gradient(160deg,rgba(255,255,255,.22),rgba(0,0,0,.18))'},
+ {id:'pin',brand:'Pindler',name:'Ticking stripe',c:'#8a5a3c',pat:'url(#p-stripe)',bg:'repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 3px,transparent 3px 7px,rgba(255,255,255,.35) 7px 8px,transparent 8px 14px)'},
+ {id:'enn',brand:'J. Ennis',name:'Leather cognac',c:'#9a5a2a',pat:'url(#p-sheen)',bg:'linear-gradient(135deg,rgba(255,255,255,.25),rgba(0,0,0,.2))'},
+ {id:'wes',brand:'West Textiles',name:'Oat weave',c:'#cdbb9c',pat:'url(#p-herr)',bg:'repeating-linear-gradient(60deg,rgba(0,0,0,.1) 0 1px,transparent 1px 5px)'},
+ {id:'exc',brand:'Exclusive Fabrics',name:'Rust check',c:'#a8472c',pat:'url(#p-check)',bg:'linear-gradient(90deg,rgba(0,0,0,.13) 50%,transparent 0) 0 0/18px 18px,linear-gradient(rgba(0,0,0,.13) 50%,transparent 0) 0 0/18px 18px'}
+];
+const P=[
+ {name:'Antique wingback',kind:'Antiques',def:'kra',copy:'Old frames are usually better built than new ones. Keep the chair your grandparents had, and change everything you sit on.',
+  d:[['f','M80 60Q150 30 220 60L225 210L75 210Z'],['f','M60 95Q55 70 82 70L90 200L62 210Z'],['f','M240 95Q245 70 218 70L210 200L238 210Z'],['f','M50 170Q50 150 72 150L95 150L95 270L55 270Z'],['f','M250 170Q250 150 228 150L205 150L205 270L245 270Z'],['f','M90 205Q150 192 210 205L212 240L88 240Z'],['f','M55 240L245 240L245 285L55 285Z'],['s','M55 278H245V285H55Z'],['s','M95 150H105V270H95Z'],['s','M195 150H205V270H195Z'],['h','M86 70Q150 46 214 70L214 78Q150 56 86 78Z'],['w','M65 285H80L76 330H68Z'],['w','M220 285H235L232 330H224Z']]},
+ {name:'Three-seat sofa',kind:'Reupholstering',def:'wes',copy:'New foam, new fabric, same sofa. Often a better result than buying new, and it stays out of the landfill.',
+  d:[['f','M30 110Q30 90 50 90L250 90Q270 90 270 110L270 220L30 220Z'],['s','M108 96H112V214H108Z'],['s','M188 96H192V214H188Z'],['f','M10 160Q10 135 35 135L55 135L55 275L10 275Z'],['f','M290 160Q290 135 265 135L245 135L245 275L290 275Z'],['f','M55 212L245 212L245 248L55 248Z'],['s','M115 212H118V248H115Z'],['s','M182 212H185V248H182Z'],['f','M10 248L290 248L290 288L10 288Z'],['s','M10 282H290V288H10Z'],['s','M50 135H56V275H50Z'],['s','M244 135H250V275H244Z'],['w','M22 288H34L32 330H24Z'],['w','M266 288H278L276 330H268Z']]},
+ {name:'Dining chairs',kind:'Sets of any size',def:'pin',copy:'Worn seats on good chairs. Bring one in to choose a fabric, then do the whole set to match.',
+  d:[['w','M92 40H104L110 330H98Z'],['w','M196 40H208L202 330H190Z'],['w','M92 40Q150 25 208 40L208 52Q150 38 92 52Z'],['f','M108 58Q150 48 192 58L190 150Q150 158 110 150Z'],['s','M110 144Q150 152 190 144L190 150Q150 158 110 150Z'],['f','M82 200Q150 190 218 200L220 228L80 228Z'],['h','M86 200Q150 191 214 200L214 205Q150 196 86 205Z'],['w','M84 228H216V240H84Z'],['w','M98 240H110V330H98Z'],['w','M190 240H202V330H190Z']]},
+ {name:'Restaurant booth',kind:'Restaurant seating',def:'enn',copy:'Booths, banquettes and bar stools for Calgary restaurants. Scheduled so you are not closed longer than you need to be.',
+  d:[['f','M40 50Q40 30 60 30L240 30Q260 30 260 50L260 220L40 220Z'],['s','M84 40H87V212H84Z'],['s','M128 40H131V212H128Z'],['s','M172 40H175V212H172Z'],['s','M216 40H219V212H216Z'],['h','M44 40H256V48H44Z'],['f','M30 215L270 215Q273 240 270 252L30 252Q27 240 30 215Z'],['w','M35 252L265 252L265 330L35 330Z'],['s','M35 252H265V260H35Z'],['s','M35 318H265V330H35Z']]},
+ {name:'Patio lounger',kind:'Patio & cushions',def:'sun',copy:'Cushions, umbrellas and outdoor pieces in fabric made for sun and rain. Get them done before summer.',
+  d:[['m','M30 290L62 115L72 117L42 292Z'],['f','M42 262L72 122Q77 106 94 112L122 120Q132 124 128 137L104 262Z'],['s','M100 250L124 140L128 141L104 262Z'],['f','M40 255L265 255Q271 272 265 292L40 292Q34 272 40 255Z'],['h','M44 257H262V263H44Z'],['m','M32 292H268V302H32Z'],['m','M40 302H50V330H40Z'],['m','M250 302H260V330H250Z']]},
+ {name:'Custom ottoman',kind:'Custom furniture',def:'exc',copy:'Rowland builds pieces from scratch too. Tell them the size and the room, and pick the fabric.',
+  d:[['f','M50 190Q50 168 80 168L220 168Q250 168 250 190L250 212L50 212Z'],['h','M60 172Q150 162 240 172L240 178Q150 168 60 178Z'],['f','M52 210L248 210L246 282L54 282Z'],['s','M52 210H248V216H52Z'],['s','M98 236a4 4 0 1 0 8 0a4 4 0 1 0-8 0Z'],['s','M146 248a4 4 0 1 0 8 0a4 4 0 1 0-8 0Z'],['s','M194 236a4 4 0 1 0 8 0a4 4 0 1 0-8 0Z'],['s','M122 264a4 4 0 1 0 8 0a4 4 0 1 0-8 0Z'],['s','M170 264a4 4 0 1 0 8 0a4 4 0 1 0-8 0Z'],['s','M54 276H246V282H54Z'],['w','M66 282H80L77 330H69Z'],['w','M220 282H234L231 330H223Z']]}
+];
+const n=P.length,N=12,STEP=2*Math.PI/N,K=95,C=2*Math.sqrt(K);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root=document.documentElement;root.classList.add('js');
+const stage=document.querySelector('.stage'),actors=stage.querySelector('.actors');
+const chosen=P.map(p=>p.def);
+const svgFor=p=>'<svg viewBox="0 0 300 340" aria-hidden="true">'+p.d.map(([k,d])=>k==='f'?`<path class="f" d="${d}"/><path class="p" d="${d}"/>`:`<path class="${k}" d="${d}"/>`).join('')+'</svg>';
+const bodies=[];
+for(let a=0;a<N;a++){
+  const p=P[a%n],el=document.createElement('div');el.className='body';el.dataset.piece=a%n;
+  el.innerHTML='<span class="shadow"></span>'+svgFor(p)+`<button class="hit" tabindex="-1" aria-label="${p.name}"></button>`;
+  el.querySelector('.hit').addEventListener('click',()=>{if(!moved)goNearest(a)});
+  actors.appendChild(el);bodies.push({el,a,blur:-1});
+}
+function paint(i){const f=FAB.find(x=>x.id===chosen[i]);bodies.forEach(b=>{if(b.a%n===i){b.el.style.setProperty('--fab',f.c);b.el.style.setProperty('--pat',f.pat)}})}
+P.forEach((_,i)=>paint(i));
+
+// ticks
+const ticks=document.querySelector('.ticks');
+P.forEach((p,i)=>{const b=document.createElement('button');b.className='tick';b.setAttribute('aria-label',`${i+1}: ${p.name}`);b.innerHTML=`<span class="bar"></span><span class="lab">0${i+1}<i>&nbsp;&nbsp;${p.name}</i></span>`;b.onclick=()=>goTo(i);ticks.appendChild(b)});
+
+// swatches
+const sws=document.getElementById('swatches');
+FAB.forEach(f=>{const l=document.createElement('label');l.className='sw';l.innerHTML=`<input type="radio" name="fab" value="${f.id}"><span class="chip" style="--c:${f.c};--bg:${f.bg}"></span><small><b>${f.brand}</b>${f.name}</small>`;sws.appendChild(l)});
+sws.addEventListener('change',e=>{chosen[index]=e.target.value;paint(index);setFabName();sweep();restartAuto()});
+function setFabName(){const f=FAB.find(x=>x.id===chosen[index]);document.getElementById('fabname').textContent=f.brand+' · '+f.name;sws.querySelector(`[value="${f.id}"]`).checked=true}
+
+let W=0,H=0,mH=300,mw=260,mobile=false,cur=reduce?0:-1.15,vel=0,target=0,index=-1,raf=0,last=0,visible=true;
+const mod=(a,m)=>((a%m)+m)%m;
+function measure(){
+  W=stage.clientWidth;H=stage.clientHeight;mobile=innerWidth<750;
+  mw=Math.round(Math.max(150,Math.min((H-60)/1.08*0.88*.9,W*(mobile?.5:.29))));
+  stage.style.setProperty('--mw',mw+'px');kick();
+}
+function render(){
+  const cx=W/2,R=W*(mobile?.72:.62),Pp=W*(mobile?1.9:1.65),floor=H-30,hor=H*.42,still=Math.abs(cur-target)<.002;
+  for(const b of bodies){
+    let phi=mod((b.a-cur)*STEP+Math.PI,2*Math.PI)-Math.PI;
+    const z=R*(1-Math.cos(phi)),persp=Pp/(Pp+z),sl=Math.abs(phi)/STEP;
+    const sc=persp*(1+.08*Math.max(0,Math.min(1,1-sl)));
+    const x=cx+R*Math.sin(phi)*persp,feet=hor+(floor-hor)*persp,bottom=H-feet;
+    let blur=sl<=1?1.6*sl:Math.min(1.6+(sl-1)*2,6);
+    let op=Math.max(0,Math.min(1,(Math.cos(phi)+.55)/.3));
+    const w=mw*sc;if(x+w/2<-4||x-w/2>W+4)op=0;
+    const s=b.el.style;
+    s.transform=`translate3d(${x.toFixed(1)}px,${(-bottom).toFixed(1)}px,0) translateX(-50%) scale(${sc.toFixed(4)})`;
+    s.opacity=op.toFixed(3);s.zIndex=Math.round(sc*1000);s.visibility=op<.01?'hidden':'visible';s.pointerEvents=op<.5?'none':'auto';
+    const bl=Math.round(blur*10)/10;if(bl!==b.blur){b.blur=bl;s.filter=bl>.05?`blur(${bl}px)`:''}
+  }
+}
+function loop(t){
+  const dt=Math.min(.034,last?(t-last)/1000:1/60);last=t;
+  const h=dt/3;for(let i=0;i<3;i++){const acc=-K*(cur-target)-C*vel;vel+=acc*h;cur+=vel*h}
+  const done=Math.abs(cur-target)<=.0005&&Math.abs(vel)<=.0005&&!dragging;
+  if(done){cur=target;vel=0}
+  render();
+  raf=(!done&&visible)?requestAnimationFrame(loop):0;if(!raf)last=0;
+}
+function kick(){if(!raf&&visible){raf=requestAnimationFrame(loop)}}
+function sweep(){if(reduce)return;stage.classList.remove('is-sweep');void stage.offsetWidth;stage.classList.add('is-sweep')}
+function setIndex(i,silent){
+  if(i===index)return;const first=index<0;index=i;
+  [...ticks.children].forEach((t,k)=>{t.setAttribute('aria-current',k===i);t.classList.toggle('past',k<i)});
+  const info=document.querySelector('.info');info.classList.remove('swap');void info.offsetWidth;if(!first)info.classList.add('swap');
+  document.getElementById('kick').textContent=`0${i+1} / 0${n} · ${P[i].kind}`;
+  document.getElementById('pname').textContent=P[i].name;
+  document.getElementById('pcopy').textContent=P[i].copy;
+  document.getElementById('live').textContent=`${i+1} of ${n}: ${P[i].name}`;
+  setFabName();if(!first&&!silent)sweep();
+  if(playing){ticks.parentElement.classList.remove('playing-mode');void ticks.offsetWidth;ticks.parentElement.classList.add('playing-mode')}
+}
+function goTo(i){let d=mod(i-mod(Math.round(target),n),n);if(d>n/2)d-=n;target=Math.round(target)+d;setIndex(i);kick();restartAuto()}
+function step(d){target=Math.round(target)+d;setIndex(mod(target,n));kick();restartAuto()}
+function goNearest(a){let d=mod(a-cur+N/2,N)-N/2;step(Math.round(d))}
+document.querySelector('.prev').onclick=()=>step(-1);
+document.querySelector('.next').onclick=()=>step(1);
+stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){step(1);e.preventDefault()}if(e.key==='ArrowLeft'){step(-1);e.preventDefault()}});
+
+// drag
+let dragging=false,moved=false,x0=0,t0=0;
+stage.addEventListener('pointerdown',e=>{dragging=true;moved=false;x0=e.clientX;t0=target;stage.classList.add('dragging');stage.setPointerCapture(e.pointerId);stopAuto()});
+stage.addEventListener('pointermove',e=>{
+  const r=stage.getBoundingClientRect();stage.style.setProperty('--cx',(e.clientX-r.left)+'px');stage.style.setProperty('--cy',(e.clientY-r.top)+'px');
+  if(!dragging)return;const dx=e.clientX-x0;if(Math.abs(dx)>4)moved=true;target=t0-dx/Math.max(120,W*.3);kick()});
+const end=()=>{if(!dragging)return;dragging=false;stage.classList.remove('dragging');target=Math.round(target);setIndex(mod(target,n));kick()};
+stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+stage.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')stage.classList.add('hovering')});
+stage.addEventListener('pointerleave',()=>stage.classList.remove('hovering'));
+
+// autoplay
+const autoBtn=document.querySelector('.auto');let playing=false,timer=0;
+function setPlaying(p){playing=p;autoBtn.classList.toggle('playing',p);autoBtn.setAttribute('aria-pressed',p);autoBtn.setAttribute('aria-label',p?'Pause':'Play');ticks.parentElement.classList.toggle('playing-mode',p);restartAuto()}
+function restartAuto(){clearTimeout(timer);if(playing&&visible){timer=setTimeout(()=>step(1),5000);ticks.parentElement.classList.remove('playing-mode');void ticks.offsetWidth;ticks.parentElement.classList.add('playing-mode')}}
+function stopAuto(){if(playing)setPlaying(false)}
+autoBtn.onclick=()=>setPlaying(!playing);
+
+new IntersectionObserver(es=>{visible=es[0].isIntersecting&&!document.hidden;if(visible){kick();restartAuto()}else clearTimeout(timer)}).observe(stage);
+addEventListener('resize',()=>{clearTimeout(window.__r);window.__r=setTimeout(measure,120)});
+new ResizeObserver(measure).observe(stage);
+
+setIndex(0,true);measure();
+requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('revealed')));
+if(!reduce)setPlaying(true);
+
+// open/closed (Calgary time)
+const now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Edmonton'}));
+const d=now.getDay(),m=now.getHours()*60+now.getMinutes();
+const open=(d>=1&&d<=5&&m>=540&&m<1080)||(d===6&&m>=540&&m<1050);
+const st=document.getElementById('status');st.textContent=open?'Open now':(d===0?'Sundays by appointment':'Closed now');st.classList.toggle('closed',!open);
+})();
+</script>
+</body>
+</html>
