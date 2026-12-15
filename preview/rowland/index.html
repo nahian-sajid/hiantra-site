@@ -124,6 +124,14 @@ h1 em{font-style:italic;color:var(--green)}
 .btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .btn.ghost:hover{background:rgba(0,0,0,.03)}
 
+/* gallery */
+.gallery{display:grid;grid-template-columns:1.25fr 1.25fr .7fr;gap:14px;padding:14px;background:var(--panel);border-top:1px solid var(--line)}
+.gallery figure{position:relative;margin:0;border-radius:18px;overflow:hidden;height:clamp(240px,30vw,400px)}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
+.gallery figure:hover img{transform:scale(1.04)}
+.gallery figcaption{position:absolute;left:14px;bottom:14px;padding:7px 12px;border-radius:12px;background:rgb(29 33 28/.72);color:#fff;font-size:13px;font-weight:500}
+@media (max-width:999px){.gallery{grid-template-columns:1fr 1fr}.gallery .g3{display:none}}
+@media (max-width:560px){.gallery{grid-template-columns:1fr}}
 /* visit */
 .visit{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:48px;padding:80px 48px;border-top:1px solid var(--line);background:var(--panel)}
 .visit h2{font-family:Fraunces;font-weight:420;font-size:40px;line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
@@ -208,6 +216,12 @@ footer{padding:28px 48px;font-size:12px;color:var(--muted);display:flex;justify-
       </div>
     </div>
   </aside>
+</section>
+
+<section class="gallery" aria-label="From the Rowland photo gallery">
+  <figure class="g1"><img src="img/green-chair.webp" alt="A vintage green patterned armchair" loading="lazy"><figcaption>Old favourites</figcaption></figure>
+  <figure class="g2"><img src="img/teal-chairs.webp" alt="Three wooden dining chairs upholstered in teal velvet" loading="lazy"><figcaption>Dining chairs in a new fabric</figcaption></figure>
+  <figure class="g3"><img src="img/fabrics.webp" alt="Stacks of upholstery fabric samples" loading="lazy"><figcaption>Fabrics by the metre</figcaption></figure>
 </section>
 
 <section class="visit" id="visit">

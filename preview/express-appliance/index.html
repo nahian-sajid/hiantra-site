@@ -44,8 +44,10 @@ h1 em{font-style:normal;color:var(--red)}
 .tile svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tile:hover{background:#ebe6dc}.tile:active{transform:scale(.96)}
 .tile[aria-pressed=true]{background:var(--ink);color:#fff}
-.stage{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;margin-top:18px;padding:18px;border-radius:18px;background:var(--soft)}
-.art{position:relative;height:190px;display:grid;place-items:center}
+.stage{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;margin-top:18px;padding:18px;border-radius:18px;background:var(--soft)}
+.art{position:relative;height:200px;border-radius:14px;overflow:hidden;background:#fff}
+.art img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .2s var(--ease),transform .3s var(--ease),filter .2s}
+.art.swap img{opacity:0;transform:scale(1.04);filter:blur(4px)}
 .art svg{width:130px;height:auto;overflow:visible;transition:opacity .2s var(--ease),transform .25s var(--ease),filter .2s}
 .art.swap svg{opacity:0;transform:scale(.9);filter:blur(4px)}
 .sym h3{margin:0 0 4px;font-size:22px;letter-spacing:-.02em}
@@ -72,6 +74,10 @@ h1 em{font-style:normal;color:var(--red)}
 .frost{animation:tw 2s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}
 
 /* sections */
+figure.photo{margin:0 0 72px;position:relative;border-radius:28px;overflow:hidden;aspect-ratio:21/9}
+figure.photo img{width:100%;height:100%;object-fit:cover;display:block}
+figure.photo figcaption{position:absolute;left:24px;bottom:22px;max-width:28ch;padding:12px 16px;border-radius:14px;background:rgb(23 25 30/.78);color:#fff;font-weight:550;backdrop-filter:blur(6px)}
+@media (max-width:560px){figure.photo{aspect-ratio:4/3}}
 section.band{padding:72px 0;border-top:1px solid var(--line)}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .card{background:var(--card);border-radius:20px;padding:24px;box-shadow:0 1px 0 var(--line)}
@@ -95,7 +101,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
 .ru{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;margin-top:22px;padding:6px 10px;border-radius:8px;background:#ebe6dc}
 
 @media (max-width:960px){.hero,.area{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}nav{display:none}}
-@media (max-width:560px){.wrap{padding:0 18px}.tiles{grid-template-columns:repeat(3,1fr)}.stage{grid-template-columns:1fr}.art{height:150px}.end{padding:28px}header .btn span{display:none}}
+@media (max-width:560px){.wrap{padding:0 18px}.tiles{grid-template-columns:repeat(3,1fr)}.stage{grid-template-columns:1fr}.art{height:180px}.end{padding:28px}header .btn span{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.towns li{opacity:1;transform:none}}
 </style>
 </head>
@@ -141,6 +147,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
   </div>
 </section>
 
+<figure class="photo"><img src="img/kitchen.webp" alt="A kitchen with a fridge, dishwasher, range and microwave" loading="lazy"><figcaption>Fridges, ranges, dishwashers, washers and dryers, fixed in your home.</figcaption></figure>
 <section class="band" id="why">
   <h2 class="big">One visit, done right.</h2>
   <div class="grid3">
@@ -206,7 +213,7 @@ function pick(a,first){
   cur=a;picked=new Set([a.s[0]]);
   tiles.querySelectorAll('.tile').forEach(t=>t.setAttribute('aria-pressed',t.dataset.id===a.id));
   document.getElementById('symTitle').textContent=a.title;
-  const set=()=>{art.innerHTML=BIG[a.id];requestAnimationFrame(()=>art.classList.remove('swap'))};
+  const set=()=>{art.innerHTML=`<img src="img/${a.id}.webp" alt="${a.title}">`;requestAnimationFrame(()=>art.classList.remove('swap'))};
   if(first||reduce)set();else{art.classList.add('swap');setTimeout(set,150)}
   chips.innerHTML='';a.s.forEach(s=>{const c=document.createElement('button');c.type='button';c.className='chip';c.textContent=s;c.setAttribute('aria-pressed',picked.has(s));c.onclick=()=>{picked.has(s)?picked.delete(s):picked.add(s);c.setAttribute('aria-pressed',picked.has(s));write()};chips.appendChild(c)});
   write();

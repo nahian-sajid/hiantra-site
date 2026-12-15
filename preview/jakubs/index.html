@@ -18,14 +18,24 @@ header{display:flex;align-items:center;gap:20px;height:76px}
 .logo{margin-right:auto;text-decoration:none;line-height:1.05}.logo b{display:block;font:600 22px Fraunces}.logo span{font-size:12px;color:var(--muted);letter-spacing:.04em}
 .btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:14px;border:0;background:var(--saddle);color:#fff;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .16s var(--ease),background .2s}
 .btn:hover{background:var(--saddle-d)}.btn:active{transform:scale(.97)}.btn.dark{background:var(--esp)}.btn.line{background:transparent;color:var(--esp);box-shadow:inset 0 0 0 1.5px var(--esp)}
-.hero{padding:40px 0 20px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
+.hero{padding:40px 0 20px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
 h1{font:500 clamp(48px,7vw,100px)/.92 Fraunces;letter-spacing:-.035em;margin:0}
 h1 em{font-style:italic;color:var(--saddle)}
 .hero p{margin:18px 0 0;font-size:19px;max-width:44ch;color:#4d3d33}
-.badges{display:grid;gap:8px;justify-items:end}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .badges span{padding:8px 14px;border-radius:20px;background:var(--paper);font-size:14px;font-weight:700;box-shadow:0 1px 0 var(--line)}
 
 /* the sofa */
+.ba{position:relative;width:100%;max-width:480px;justify-self:end;aspect-ratio:1;border-radius:28px;overflow:hidden;background:#000;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .before{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.ba .handle::after{content:'\2194';position:absolute;top:50%;left:50%;translate:-50% -50%;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--esp);display:grid;place-items:center;font-weight:800;box-shadow:0 6px 18px rgb(0 0 0/.3)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .lb{position:absolute;top:14px;padding:6px 12px;border-radius:12px;background:rgb(43 29 22/.75);color:#fff;font-size:13px;font-weight:800;pointer-events:none}.ba .l{left:14px}.ba .r{right:14px}
+.ba .cap{position:absolute;left:0;right:0;bottom:0;margin:0;padding:28px 16px 14px;background:linear-gradient(transparent,rgb(0 0 0/.7));color:#fff;font-size:14px;pointer-events:none}
+.work{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.work figure{margin:0;border-radius:20px;overflow:hidden;background:var(--paper);box-shadow:0 1px 0 var(--line)}.work img{width:100%;display:block}.work figcaption{padding:12px 16px;font-weight:700}
+.fix .pic{width:100%;border-radius:14px;margin:0 0 14px;display:block}
 .doctor{margin-top:34px;display:grid;grid-template-columns:1.3fr .7fr;gap:22px;align-items:stretch}
 .room{position:relative;background:var(--paper);border-radius:28px;padding:26px 26px 18px;box-shadow:0 1px 0 var(--line)}
 .room .q{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
@@ -74,8 +84,8 @@ h2.sec{font:500 clamp(36px,4.4vw,60px)/1 Fraunces;letter-spacing:-.03em;margin:0
 .end{margin:96px 0 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding:44px;border-radius:28px;background:var(--saddle);color:#fff}
 .end h2{margin:0;font:500 clamp(32px,4vw,52px)/1 Fraunces}.end .btn{background:#fff;color:var(--esp)}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:28px 0 40px;font-size:13px;color:var(--muted)}
-@media (max-width:960px){.doctor,.area{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.badges{justify-items:start;grid-auto-flow:column;justify-content:start;overflow-x:auto}.steps{grid-template-columns:1fr}}
-@media (max-width:560px){.wrap{padding:0 18px}.room{padding:18px}.end{padding:28px}.badges{grid-auto-flow:row}header .btn span{display:none}}
+@media (max-width:960px){.work{grid-template-columns:1fr}.doctor,.area{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.ba{justify-self:center}.steps{grid-template-columns:1fr}}
+@media (max-width:560px){.wrap{padding:0 18px}.room{padding:18px}.end{padding:28px}header .btn span{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -91,9 +101,19 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
   <div>
     <h1>Don't replace the couch. <em>Fix it.</em></h1>
     <p>Mobile furniture and leather repair in Calgary since 2011. Jakub comes to your home and fixes it where it sits.</p>
+    <div class="badges"><span>Licensed &amp; fully insured</span><span>Free, no-obligation quotes</span><span>Calgary + 60 km</span></div>
   </div>
-  <div class="badges"><span>Licensed &amp; fully insured</span><span>Free, no-obligation quotes</span><span>Calgary + 60 km</span></div>
+  <div class="ba" id="ba" style="--p:50%">
+  <img src="img/after.webp" alt="After: the same corner sofa after the repair">
+  <img class="before" src="img/before.webp" alt="Before: a black leather corner sofa, worn and wrinkled">
+  <i class="handle"></i>
+  <input type="range" min="0" max="100" value="50" id="baR" aria-label="Drag to compare before and after">
+  <span class="lb l">Before</span><span class="lb r">After</span>
+  <p class="cap">A real job from Jakub's past work. Drag to compare.</p>
 </div>
+</div>
+
+
 
 <div class="doctor" id="fix">
   <div class="room">
@@ -125,6 +145,15 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
 </div>
 
 <section>
+  <h2 class="sec">Past work.</h2>
+  <div class="work">
+    <figure><img src="img/seam.webp" alt="Before and after: a torn seam on a grey leather chair" loading="lazy"><figcaption>Torn seam, closed</figcaption></figure>
+    <figure><img src="img/colour.webp" alt="Before and after: faded brown leather cushion re-dyed" loading="lazy"><figcaption>Faded leather, re-dyed</figcaption></figure>
+    <figure><img src="img/recliner.webp" alt="Before and after: a worn wingback recliner restored" loading="lazy"><figcaption>Recliner, restored</figcaption></figure>
+  </div>
+</section>
+
+<section>
   <h2 class="sec">From photo to fixed, without hauling anything.</h2>
   <div class="steps">
     <article><h3>Send a photo or call</h3><p>Show Jakub the damage. Clear photos get you a clear answer faster.</p></article>
@@ -149,13 +178,13 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;paddin
 <script>
 (()=>{
 const P=[
- {id:'torn',x:24,y:32,label:'Torn or cracked leather',text:'Tears, cracks, scuffs and worn patches are repaired and blended in, so the piece keeps its leather.',photos:['A close-up of the damage','The whole piece, front on','Something for scale, like a coin']},
- {id:'fade',x:50,y:33,label:'Faded or stained colour',text:'Faded or uneven leather is re-dyed back to one even colour.',photos:['The faded area in daylight','A part with the original colour']},
- {id:'flat',x:71,y:66,label:'Flat or lumpy cushions',text:'Seat cushions get new foam. Back and arm cushions are refilled with fibre so they hold their shape.',photos:['The cushion from the side','How many cushions need it']},
+ {id:'torn',pic:'seam',x:24,y:32,label:'Torn or cracked leather',text:'Tears, cracks, scuffs and worn patches are repaired and blended in, so the piece keeps its leather.',photos:['A close-up of the damage','The whole piece, front on','Something for scale, like a coin']},
+ {id:'fade',pic:'colour',x:50,y:33,label:'Faded or stained colour',text:'Faded or uneven leather is re-dyed back to one even colour.',photos:['The faded area in daylight','A part with the original colour']},
+ {id:'flat',pic:'after',x:71,y:66,label:'Flat or lumpy cushions',text:'Seat cushions get new foam. Back and arm cushions are refilled with fibre so they hold their shape.',photos:['The cushion from the side','How many cushions need it']},
  {id:'seam',x:86,y:50,label:'Seam coming apart',text:'Split seams are closed before they spread across the panel.',photos:['A close-up of the seam','The whole panel']},
  {id:'sag',x:30,y:70,label:'Seat sags through',text:'Sagging seats get new webbing underneath so they support you again.',photos:['The seat from the side','Underneath, if you can tip it']},
  {id:'frame',x:12,y:91,label:'Wobbly or broken frame',text:'Loose joints and broken frames are made solid again.',photos:['The wobbly joint or leg','The whole piece']},
- {id:'recl',x:94,y:66,label:'Recliner won’t recline',text:'Mechanisms and motion parts that stick, grind or stop working are repaired.',photos:['The handle or button','The mechanism underneath, if you can']}
+ {id:'recl',pic:'recliner',x:94,y:66,label:'Recliner won’t recline',text:'Mechanisms and motion parts that stick, grind or stop working are repaired.',photos:['The handle or button','The mechanism underneath, if you can']}
 ];
 const sofa=document.getElementById('sofa'),list=document.getElementById('list'),card=document.getElementById('card');
 P.forEach((p,i)=>{
@@ -167,9 +196,10 @@ function pick(i){
   document.querySelectorAll('.spot,.list button').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.i===i));
   document.querySelectorAll('.zone').forEach(z=>z.style.opacity=z.id==='z-'+p.id?1:0);
   const body=`Hi Jakub, I have a piece with this problem: ${p.label.toLowerCase()}. I'm in Calgary. Could you give me a quote? Photos attached.`;
-  card.innerHTML=`<div class="fade" style="display:flex;flex-direction:column;height:100%"><span class="tag">How it gets fixed</span><h2>${p.label}</h2><p>${p.text}</p><h3>Photos to send</h3><ul>${p.photos.map(x=>`<li>${x}</li>`).join('')}</ul><div class="go"><a class="btn" href="mailto:Kuba1@live.ca?subject=${encodeURIComponent('Quote: '+p.label)}&body=${encodeURIComponent(body)}">Email Jakub about this</a><a class="btn line" style="color:#fff;box-shadow:inset 0 0 0 1.5px #6b5547" href="tel:+14034793182">Call (403) 479-3182</a></div></div>`;
+  card.innerHTML=`<div class="fade" style="display:flex;flex-direction:column;height:100%">${p.pic?`<img class="pic" src="img/${p.pic}.webp" alt="">`:''}<span class="tag">How it gets fixed</span><h2>${p.label}</h2><p>${p.text}</p><h3>Photos to send</h3><ul>${p.photos.map(x=>`<li>${x}</li>`).join('')}</ul><div class="go"><a class="btn" href="mailto:Kuba1@live.ca?subject=${encodeURIComponent('Quote: '+p.label)}&body=${encodeURIComponent(body)}">Email Jakub about this</a><a class="btn line" style="color:#fff;box-shadow:inset 0 0 0 1.5px #6b5547" href="tel:+14034793182">Call (403) 479-3182</a></div></div>`;
 }
 pick(0);
+const ba=document.getElementById('ba'),bar=document.getElementById('baR');bar.oninput=()=>ba.style.setProperty('--p',bar.value+'%');
 const now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Edmonton'})),d=now.getDay(),h=now.getHours();
 const open=d>=1&&d<=5&&h>=9&&h<20,st=document.getElementById('status');st.textContent=open?'Open now, until 8pm':'Closed now · email a photo anytime';st.classList.toggle('closed',!open);
 })();
