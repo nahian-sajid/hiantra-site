@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f1ea">
+<title>A Sewing Sensation — concept</title>
+<style>
+@font-face{font-family:'Young Serif';src:url(fonts/young-serif-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}
+:root{--bg:#f7f1ea;--card:#fffdf9;--ink:#2a1f2b;--muted:#75687a;--line:#eadfd3;--plum:#7a2e5c;--plum-d:#5b1f44;--thread:#7a2e5c;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--plum);outline-offset:3px}img{display:block;max-width:100%}
+.concept{background:var(--ink);color:#d3c6d4;font-size:12px;text-align:center;padding:8px 16px}.concept b{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{display:flex;align-items:center;gap:22px;height:78px}
+.logo{margin-right:auto;text-decoration:none;font:400 24px 'Young Serif';letter-spacing:-.01em}.logo span{color:var(--plum)}
+nav{display:flex;gap:24px;font-size:15px;font-weight:600;color:var(--muted)}nav a{text-decoration:none}nav a:hover{color:var(--ink)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--plum);color:#fff;font:700 15px Figtree;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 var(--plum-d);transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--plum-d)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:30px 0 60px}
+.since{font-weight:700;font-size:14px;color:var(--plum);letter-spacing:.06em;text-transform:uppercase}
+h1{font:400 clamp(44px,5.8vw,82px)/.98 'Young Serif';letter-spacing:-.025em;margin:12px 0 0}
+.hero p{font-size:19px;color:#4e4250;max-width:44ch;margin:20px 0 26px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.photo{position:relative}
+.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 24px 24px}
+.stamp{position:absolute;left:-26px;bottom:34px;background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:0 3px 0 var(--line)}
+.stamp b{display:block;font:400 30px/1 'Young Serif';color:var(--plum)}.stamp span{font-size:13px;color:var(--muted)}
+
+/* stores */
+.stores{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+.store{background:var(--card);border-radius:24px;padding:26px;box-shadow:0 2px 0 var(--line)}
+.store h3{font:400 26px 'Young Serif';margin:0}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;margin:10px 0 14px;padding:6px 12px;border-radius:999px;background:#f1ebe4}
+.status i{width:8px;height:8px;border-radius:50%;background:#a99ba9}.status.on{background:#e3f4e8;color:#1f6b3a}.status.on i{background:#22a050}
+.store p{margin:0 0 4px;color:#4e4250}.store .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.store .row a{font-weight:700;text-decoration:none;padding:9px 14px;border-radius:999px;background:var(--bg)}
+
+section{padding:76px 0}
+h2{font:400 clamp(36px,4.6vw,60px)/1 'Young Serif';letter-spacing:-.02em;margin:0 0 14px}
+.sub{color:var(--muted);font-size:19px;max-width:54ch;margin:0 0 34px}
+
+/* service picker */
+.svc{display:grid;grid-template-columns:.95fr 1.05fr;gap:28px;background:var(--card);border-radius:28px;padding:34px;box-shadow:0 2px 0 var(--line);align-items:center}
+.brands{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.brand{height:42px;padding:0 16px;border-radius:999px;border:0;background:var(--bg);cursor:pointer;font-weight:700;font-size:15px;transition:transform .14s var(--ease),background .15s,color .15s}
+.brand:active{transform:scale(.96)}.brand[aria-pressed=true]{background:var(--thread);color:#fff}
+.verdict{min-height:120px}
+.verdict small{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--thread)}
+.verdict h3{font:400 26px/1.15 'Young Serif';margin:4px 0 6px}.verdict p{margin:0;color:#4e4250}
+.spool{width:100%;height:auto;max-height:300px}
+.spool .thread{fill:var(--thread);transition:fill .35s}
+.spool .stitch{stroke:var(--thread);stroke-dasharray:14 10;transition:stroke .35s;animation:sew 1.4s linear infinite}
+@keyframes sew{to{stroke-dashoffset:-48}}
+@keyframes turn{to{transform:rotate(-360deg)}}
+.spool .rim{transform-origin:150px 130px;animation:turn 6s linear infinite}
+.paused .stitch,.paused .rim{animation-play-state:paused}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.fact{background:var(--card);border-radius:22px;padding:24px;box-shadow:0 2px 0 var(--line)}
+.fact b{display:block;font:400 36px/1 'Young Serif';color:var(--plum);margin-bottom:10px}.fact p{margin:0;color:#4e4250;font-size:16px}
+
+.fabric{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
+.fabric img{border-radius:24px;width:100%;aspect-ratio:1;object-fit:cover}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.chips span{padding:8px 14px;border-radius:999px;background:var(--card);box-shadow:0 1px 0 var(--line);font-weight:600;font-size:15px}
+.shop{background:var(--plum);color:#fff;border-radius:28px;padding:44px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.shop h2{color:#fff;margin:0}.shop p{margin:8px 0 0;color:#ecd6e4;max-width:52ch}
+.shop .btn{background:#fff;color:var(--plum);box-shadow:0 3px 0 #d5b5c9}
+footer{padding:30px 0 46px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pause{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px;padding:0}
+@media (max-width:900px){
+ .wrap{padding:0 16px}nav{display:none}
+ .hero,.svc,.fabric,.stores{grid-template-columns:1fr}.facts{grid-template-columns:1fr}
+ .stamp{left:12px}.svc{padding:22px}.shop{padding:28px 22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="concept"><b>Concept redesign</b> by Hiantra for A *Sewing* Sensation. Not the official site.</div>
+<div class="wrap">
+<header>
+  <a class="logo" href="#">A <span>Sewing</span> Sensation</a>
+  <nav><a href="#stores">Stores</a><a href="#service">Service</a><a href="#fabric">Fabric</a></nav>
+  <a class="btn" href="https://www.asewingsensation.ca" target="_blank" rel="noopener">Shop online</a>
+</header>
+
+<div class="hero">
+  <div>
+    <div class="since">Calgary · Since November 1993</div>
+    <h1>Fabric, machines and repairs from people who sew.</h1>
+    <p>Two locally owned stores with thousands of bolts of cotton, the machines you've been reading about, and three full-time technicians in the back.</p>
+    <div class="ctas"><a class="btn" href="#stores">Find a store</a><a class="btn ghost" href="#service">Book a repair</a></div>
+  </div>
+  <div class="photo">
+    <img src="img/aisle.webp" alt="Long aisle of cotton fabric bolts on wooden shelves at A Sewing Sensation">
+    <div class="stamp"><b>15,000+</b><span>bolts of cotton at our South store</span></div>
+  </div>
+</div>
+
+<div class="stores" id="stores">
+  <div class="store" data-open="12" data-close="16">
+    <h3>North store</h3>
+    <div class="status"><i></i><span>Checking…</span></div>
+    <p>3832 19 Street NW, at Northmount Drive</p><p>Monday to Saturday, 12 to 4 pm</p>
+    <div class="row"><a href="tel:4032888288">403-288-8288</a><a href="https://www.google.com/maps/search/?api=1&amp;query=3832+19+St+NW+Calgary" target="_blank" rel="noopener">Directions</a></div>
+  </div>
+  <div class="store" data-open="10" data-close="17">
+    <h3>South store</h3>
+    <div class="status"><i></i><span>Checking…</span></div>
+    <p>136 71 Ave SE, a few blocks south of Chinook Centre</p><p>Monday to Saturday, 10 am to 5 pm</p>
+    <div class="row"><a href="tel:4032583377">403-258-3377</a><a href="https://www.google.com/maps/search/?api=1&amp;query=136+71+Ave+SE+Calgary" target="_blank" rel="noopener">Directions</a></div>
+  </div>
+</div>
+</div>
+
+<section id="service"><div class="wrap">
+  <h2>Can you fix my machine?</h2>
+  <p class="sub">Pick your brand. Our factory-trained technicians service sewing machines and sergers of every make.</p>
+  <div class="svc" id="svc">
+    <div>
+      <div class="brands" role="group" aria-label="Machine brand">
+        <button class="brand" data-t="a" data-c="#8a2a3c" aria-pressed="false">Husqvarna Viking</button>
+        <button class="brand" data-t="a" data-c="#9a3d18" aria-pressed="false">Pfaff</button>
+        <button class="brand" data-t="a" data-c="#b0272f" aria-pressed="false">Singer</button>
+        <button class="brand" data-t="b" data-c="#c0392b" aria-pressed="false">Bernina</button>
+        <button class="brand" data-t="b" data-c="#1f5f9e" aria-pressed="false">Babylock</button>
+        <button class="brand" data-t="b" data-c="#2c6e49" aria-pressed="false">Janome</button>
+        <button class="brand" data-t="c" data-c="#5c4a8a" aria-pressed="false">Another brand</button>
+      </div>
+      <div class="verdict" aria-live="polite" id="verdict"><small>All makes and models</small><h3>Yes. Pick a brand to see how.</h3><p>Repair times depend on how many machines are in. Call for an estimate.</p></div>
+    </div>
+    <svg class="spool" viewBox="0 0 300 300" role="img" aria-label="A spool of thread sewing a line of stitches">
+      <g class="rim"><circle cx="150" cy="130" r="92" fill="#efe5da"/><circle cx="150" cy="130" r="92" fill="none" stroke="#d9cbbb" stroke-width="2" stroke-dasharray="4 8"/></g>
+      <rect class="thread" x="96" y="70" width="108" height="120" rx="14"/>
+      <g stroke="rgba(255,255,255,.22)" stroke-width="3"><path d="M100 92 H200 M100 112 H200 M100 132 H200 M100 152 H200 M100 172 H200"/></g>
+      <rect x="86" y="58" width="128" height="16" rx="6" fill="#c9a77d"/><rect x="86" y="186" width="128" height="16" rx="6" fill="#c9a77d"/>
+      <path d="M204 150 C 240 170, 250 230, 280 250" fill="none" stroke="var(--thread)" stroke-width="3"/>
+      <path class="stitch" d="M20 262 H290" fill="none" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>3</b><p>full-time technicians, each with 15 to 30 years of experience</p></div>
+    <div class="fact"><b>6 months</b><p>warranty on labour with every tune-up</p></div>
+    <div class="fact"><b>$12</b><p>scissor sharpening up to 8 inches. Larger, pinking or Gingher shears are $15.</p></div>
+  </div>
+</div></section>
+
+<section id="fabric" style="padding-top:0"><div class="wrap fabric">
+  <img src="img/pins.webp" alt="Pins, thread and scissors on a sewing table" loading="lazy">
+  <div>
+    <h2>Quilting cotton, by the wall.</h2>
+    <p class="sub" style="margin-bottom:0">Our South store carries over 15,000 bolts of high-quality 100% cotton, including a wide selection of flannels. The North store keeps a smaller selection of cottons and interfacings.</p>
+    <div class="chips"><span>100% cotton</span><span>Flannel</span><span>Minky</span><span>Fireside</span><span>Canvas</span><span>Notions</span><span>Cabinets</span></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="shop">
+    <div><h2>Machines and notions, online.</h2><p>Husqvarna Viking, Bernina, Bernette, and the dealer-exclusive Singer Elite line. Free shipping on orders over $300 to most of Canada.</p></div>
+    <a class="btn" href="https://www.asewingsensation.ca" target="_blank" rel="noopener">Visit the online store</a>
+  </div>
+</div></section>
+<div class="wrap"><footer><span>A *Sewing* Sensation · Locally owned and operated · info@sewingsensation.ca</span><button class="pause" id="pause">Pause animation</button><span>Concept by Hiantra</span></footer></div>
+
+<script>
+(()=>{
+const V={a:['Authorized factory service centre',n=>`Yes. We're the Western Canadian factory service centre for ${n}.`,'We stock parts in house, and every tune-up comes with a 6 month warranty on labour.'],
+b:['Authorized service centre',n=>`Yes. We're an authorized service centre for ${n}.`,'Factory-trained technicians and parts in house. Every tune-up has a 6 month labour warranty.'],
+c:['All makes and models',n=>`Yes. We repair all makes and models.`,'Sewing machines and sergers of any brand. Call either store for an approximate repair time.']};
+const svc=document.getElementById('svc'),v=document.getElementById('verdict');
+document.querySelectorAll('.brand').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.brand').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ document.documentElement.style.setProperty('--thread',b.dataset.c);
+ const a=V[b.dataset.t];v.innerHTML=`<small>${a[0]}</small><h3>${a[1](b.textContent)}</h3><p>${a[2]}</p>`;
+}));
+// open now, Alberta time (UTC-6)
+const n=new Date(Date.now()-6*3600e3),d=n.getUTCDay(),h=n.getUTCHours()+n.getUTCMinutes()/60;
+document.querySelectorAll('.store').forEach(s=>{const o=d>=1&&d<=6&&h>=+s.dataset.open&&h<+s.dataset.close,st=s.querySelector('.status');
+ st.classList.toggle('on',o);st.querySelector('span').textContent=o?'Open now':'Closed now';});
+const p=document.getElementById('pause');p.addEventListener('click',()=>{const on=svc.classList.toggle('paused');p.textContent=on?'Play animation':'Pause animation'});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0c">
+<title>TK Electronic Services — concept</title>
+<style>
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--bg:#0b0b0c;--panel:#151517;--panel2:#1d1d20;--text:#f2efe8;--muted:#9c978d;--line:#2a2a2e;--gold:#d9a93a;--gold-d:#a77c1c;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}img{display:block;max-width:100%}
+.concept{background:#000;color:#a8a296;font-size:12px;text-align:center;padding:8px 16px;border-bottom:1px solid var(--line)}.concept b{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{display:flex;align-items:center;gap:20px;height:78px}
+.logo{margin-right:auto;display:flex;align-items:center;gap:12px;text-decoration:none}
+.tk{font:800 30px/1 Outfit;letter-spacing:-.06em;color:var(--text);position:relative;padding-bottom:4px}.tk::after{content:"";position:absolute;left:-2px;right:-6px;bottom:0;height:3px;border-radius:3px;background:var(--gold);transform:rotate(-4deg)}
+.logo span{font:600 15px Outfit;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+nav{display:flex;gap:24px;font-size:15px;color:var(--muted)}nav a{text-decoration:none}nav a:hover{color:var(--text)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--gold);color:#16120a;font:700 15px Inter;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 var(--gold-d);transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--gold-d)}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1.5px #3b3b40}
+
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;padding:40px 0 30px}
+h1{font:600 clamp(46px,6.4vw,92px)/.95 Outfit;letter-spacing:-.035em;margin:0}
+h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:#c9c4b9;font-size:19px;max-width:42ch;margin:20px 0 26px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.rating{display:flex;align-items:center;gap:12px;margin-top:28px;color:var(--muted);font-size:14px}
+.rating b{font:600 28px Outfit;color:var(--text)}.stars{color:var(--gold);letter-spacing:2px}
+
+/* the TV */
+.tvbox{background:var(--panel);border-radius:28px;padding:26px;border:1px solid var(--line)}
+.tv{position:relative;aspect-ratio:16/9;border-radius:14px;background:#050506;padding:10px;box-shadow:inset 0 0 0 1px #2c2c30}
+.screen{position:relative;height:100%;border-radius:6px;overflow:hidden;background:radial-gradient(120% 90% at 30% 20%,#2c4f86,#14233f 60%,#0a1222)}
+.screen .pic{position:absolute;inset:0}
+.pic .sun{position:absolute;width:22%;aspect-ratio:1;border-radius:50%;background:#f3c86b;left:62%;top:18%}
+.pic .hill{position:absolute;left:-10%;right:-10%;bottom:-30%;height:70%;border-radius:50%;background:#1c3a2c}
+.pic .hill.b{left:30%;bottom:-38%;background:#24503a}
+.fx{position:absolute;inset:0;opacity:0;transition:opacity .25s}
+.fx.lines{background:repeating-linear-gradient(90deg,transparent 0 37px,rgba(255,0,180,.85) 37px 39px,transparent 39px 83px,rgba(0,255,220,.8) 83px 84px)}
+.fx.black{background:#000}
+.fx.dark{background:#000}
+.fx.frozen{background:rgba(10,14,24,.55)}
+.fx.frozen::after{content:"";position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:#fff;animation:spin 1s linear infinite}
+.fx.hdmi{background:#0d47a1}
+.fx.hdmi::after{content:"No signal  ·  HDMI 2";position:absolute;inset:auto 0 46%;text-align:center;font:600 15px Inter;color:#fff;letter-spacing:.04em}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes flick{0%,100%{opacity:0}8%{opacity:.85}12%{opacity:.1}40%{opacity:0}43%{opacity:.7}47%{opacity:0}}
+.fx.flicker{background:#000;animation:flick 1.6s steps(1) infinite}
+.speaker{position:absolute;right:18px;bottom:16px;display:flex;gap:3px;align-items:flex-end;height:18px;opacity:0;transition:opacity .2s}
+.speaker i{width:4px;background:var(--gold);border-radius:2px;animation:eq .8s ease-in-out infinite alternate}
+.speaker i:nth-child(2){animation-delay:.2s}.speaker i:nth-child(3){animation-delay:.4s}
+@keyframes eq{from{height:4px}to{height:18px}}
+.mute{position:absolute;right:14px;top:12px;font:700 12px Inter;background:rgba(0,0,0,.6);padding:4px 8px;border-radius:6px;opacity:0;transition:opacity .2s}
+.stand{width:30%;height:10px;margin:8px auto 0;border-radius:0 0 8px 8px;background:#222226}
+.led{position:absolute;right:14px;bottom:-2px;width:6px;height:6px;border-radius:50%;background:#2fd36b}
+.tv.off .led{background:#d33}
+.paused *{animation-play-state:paused!important}
+.syms{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.sym{height:38px;padding:0 13px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;font-size:14px;font-weight:600;transition:transform .14s var(--ease),border-color .15s}
+.sym:active{transform:scale(.96)}.sym[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.ans{margin-top:16px;padding:16px 18px;border-radius:16px;background:var(--panel2);min-height:96px}
+.ans small{color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.ans h3{font:600 20px/1.2 Outfit;margin:4px 0 4px}.ans p{margin:0;color:#c9c4b9;font-size:15px}
+
+section{padding:78px 0}
+h2{font:600 clamp(36px,4.6vw,58px)/1 Outfit;letter-spacing:-.03em;margin:0 0 14px}
+.sub{color:var(--muted);font-size:18px;max-width:54ch;margin:0 0 34px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px}
+.card h3{font:600 22px Outfit;margin:0 0 8px}.card p{margin:0;color:#c9c4b9;font-size:15px}
+.card .n{display:block;font:600 13px Inter;letter-spacing:.1em;color:var(--gold);margin-bottom:16px}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:64px;width:max-content;animation:slide 26s linear infinite;font:600 30px Outfit;color:#5f5b53;letter-spacing:-.01em}
+@keyframes slide{to{transform:translateX(-50%)}}
+.types{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.types span{padding:10px 16px;border-radius:999px;border:1px solid var(--line);font-weight:600}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin:0;padding:0;list-style:none}
+.list li{padding:14px 0;border-top:1px solid var(--line);display:flex;gap:14px}.list li b{min-width:150px;color:var(--text)}.list li span{color:#c9c4b9}
+.visit{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+.vcard{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:30px}
+.vcard a.row{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-top:1px solid var(--line);text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+.vcard a.row span{color:var(--muted);font-weight:400}
+footer{padding:30px 0 46px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pause{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px;padding:0}
+@media (max-width:900px){
+ .wrap{padding:0 16px}nav,.logo span{display:none}
+ .hero,.visit{grid-template-columns:1fr}.three,.list{grid-template-columns:1fr}.tvbox{padding:16px}
+ .list li{flex-direction:column;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="concept"><b>Concept redesign</b> by Hiantra for TK Electronic Services. Not the official site.</div>
+<div class="wrap" id="top">
+<header>
+  <a class="logo" href="#"><b class="tk">TK</b><span>Electronic Services</span></a>
+  <nav><a href="#services">Services</a><a href="#issues">Common issues</a><a href="#visit">Visit</a></nav>
+  <a class="btn" href="tel:+15874436697">587-443-6697</a>
+</header>
+
+<div class="hero">
+  <div>
+    <h1>Before you replace it, <em>let us repair it.</em></h1>
+    <p>TV and electronics repair in northeast Calgary. Every brand, every panel type, honest diagnostics and a free quote first.</p>
+    <div class="ctas"><a class="btn" href="#visit">Get a free quote</a><a class="btn ghost" href="#issues">What we fix</a></div>
+    <div class="rating"><b>5.0</b><div><div class="stars" aria-hidden="true">★★★★★</div>Based on 80 Google reviews</div></div>
+  </div>
+  <div class="tvbox">
+    <div class="tv" id="tv">
+      <div class="screen">
+        <div class="pic"><div class="sun"></div><div class="hill"></div><div class="hill b"></div></div>
+        <div class="fx lines" data-k="lines"></div><div class="fx flicker" data-k="flicker"></div><div class="fx black" data-k="black"></div>
+        <div class="fx dark" data-k="power"></div><div class="fx frozen" data-k="smart"></div><div class="fx hdmi" data-k="hdmi"></div>
+        <div class="speaker" id="spk"><i></i><i></i><i></i></div><div class="mute" id="mute">Muted · no audio</div>
+      </div>
+      <span class="led"></span>
+    </div>
+    <div class="stand"></div>
+    <div class="syms" role="group" aria-label="What is your TV doing?">
+      <button class="sym" data-k="lines" aria-pressed="false">Lines on screen</button>
+      <button class="sym" data-k="black" aria-pressed="false">Sound, no picture</button>
+      <button class="sym" data-k="flicker" aria-pressed="false">Flickering</button>
+      <button class="sym" data-k="power" aria-pressed="false">Won't turn on</button>
+      <button class="sym" data-k="sound" aria-pressed="false">No sound</button>
+      <button class="sym" data-k="smart" aria-pressed="false">Frozen or apps fail</button>
+      <button class="sym" data-k="hdmi" aria-pressed="false">HDMI not working</button>
+    </div>
+    <div class="ans" aria-live="polite" id="ans"><small>What's your TV doing?</small><h3>Tap a symptom</h3><p>We'll show you which repair it falls under.</p></div>
+  </div>
+</div>
+</div>
+
+<div class="marquee" aria-label="Brands we repair"><div class="track" id="track"><span>Samsung</span><span>LG</span><span>Sony</span><span>TCL</span><span>Hisense</span><span>Vizio</span><span>and more</span><span>Samsung</span><span>LG</span><span>Sony</span><span>TCL</span><span>Hisense</span><span>Vizio</span><span>and more</span></div></div>
+
+<section id="services"><div class="wrap">
+  <h2>Three kinds of repair</h2>
+  <p class="sub">With over 10 years of hands-on experience, our technicians work on LED, OLED, QLED, LCD and plasma TVs.</p>
+  <div class="three">
+    <div class="card"><span class="n">SCREEN &amp; BACKLIGHT</span><h3>Picture problems</h3><p>Flickering screens, lines, colour problems, blackouts and full backlight replacement.</p></div>
+    <div class="card"><span class="n">POWER &amp; SOUND</span><h3>Power and audio</h3><p>Power failures, power cycling, distorted audio, sound with no picture, or no sound at all.</p></div>
+    <div class="card"><span class="n">SMART TV &amp; PLASMA</span><h3>Software and ports</h3><p>Frozen screens, software errors, connectivity problems and HDMI or audio ports that stop working.</p></div>
+  </div>
+  <div class="types"><span>4K QLED</span><span>OLED</span><span>LED</span><span>LCD</span><span>Plasma</span><span>Sound systems</span><span>Other electronics</span></div>
+</div></section>
+
+<section id="issues" style="padding-top:0"><div class="wrap">
+  <h2>Common issues we fix</h2>
+  <ul class="list">
+    <li><b>Screen</b><span>Lines, colour problems, blackouts</span></li>
+    <li><b>Backlight</b><span>Full backlight replacement</span></li>
+    <li><b>Audio</b><span>Sound but no picture, no sound, poor audio</span></li>
+    <li><b>Power</b><span>Won't turn on, power cycling, flickering power</span></li>
+    <li><b>Ports</b><span>HDMI and audio inputs not working or intermittent</span></li>
+    <li><b>Smart TV</b><span>Frozen screens and software errors</span></li>
+  </ul>
+</div></section>
+
+<section id="visit" style="padding-top:0"><div class="wrap visit">
+  <div class="vcard">
+    <h2>Tell us what it's doing</h2>
+    <p class="sub" style="margin-bottom:20px">We'll review it, explain the repair options and help you decide the next step, even if the answer is not to fix it.</p>
+    <a class="btn" id="quote" href="mailto:info@tkelectronicservices.com?subject=Repair%20request">Email a repair request</a>
+  </div>
+  <div class="vcard">
+    <a class="row" href="tel:+15874436697">587-443-6697 <span>Call</span></a>
+    <a class="row" href="mailto:info@tkelectronicservices.com">info@tkelectronicservices.com <span>Email</span></a>
+    <a class="row" href="https://www.google.com/maps/search/?api=1&amp;query=5700+Falsbridge+Dr+NE+Calgary" target="_blank" rel="noopener">5700 Falsbridge Dr NE, Unit 101 <span>Map</span></a>
+  </div>
+</div></section>
+<div class="wrap"><footer><span>TK Electronic Services · Calgary, Alberta</span><button class="pause" id="pause">Pause animation</button><span>Concept by Hiantra</span></footer></div>
+
+<script>
+(()=>{
+const A={lines:['Screen & backlight','Lines across the picture','Usually a panel or connection fault. Bring it in for a diagnosis before you buy a new TV.'],
+black:['Screen & backlight','Sound but no picture','Very often the backlight. We do full backlight replacements.'],
+flicker:['Screen & backlight','Flickering screen','Commonly a backlight or power issue. We test both.'],
+power:['Power & sound','Won\'t turn on, or keeps restarting','Power failures and power cycling are some of the most common repairs we see.'],
+sound:['Power & sound','Picture works, no sound','Distorted audio and no-sound problems, including sound systems.'],
+smart:['Smart TV','Frozen screen or apps that won\'t load','Software errors and connectivity problems on smart TVs.'],
+hdmi:['Ports','HDMI says no signal','HDMI and audio ports that don\'t work or cut in and out.']};
+const tv=document.getElementById('tv'),spk=document.getElementById('spk'),mute=document.getElementById('mute'),ans=document.getElementById('ans'),q=document.getElementById('quote');
+spk.style.opacity=1;
+document.querySelectorAll('.sym').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k,a=A[k];
+ document.querySelectorAll('.sym').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ document.querySelectorAll('.fx').forEach(f=>f.style.opacity=f.dataset.k===k?(k==='flicker'?'':1):0);
+ document.querySelector('.fx.flicker').style.animationName=k==='flicker'?'':'none';
+ tv.classList.toggle('off',k==='power');
+ spk.style.opacity=(k==='sound'||k==='power')?0:1;mute.style.opacity=k==='sound'?1:0;
+ ans.innerHTML=`<small>${a[0]}</small><h3>${a[1]}</h3><p>${a[2]} Free quote first.</p>`;
+ q.href='mailto:info@tkelectronicservices.com?subject='+encodeURIComponent('Repair request: '+a[1])+'&body='+encodeURIComponent('TV brand and size:\nModel number:\nWhat it\'s doing: '+a[1]+'\n');
+}));
+document.querySelector('.fx.flicker').style.animationName='none';
+const p=document.getElementById('pause');p.addEventListener('click',()=>{const on=document.body.classList.toggle('paused');p.textContent=on?'Play animation':'Pause animation'});
+})();
+</script>
+</body>
+</html>

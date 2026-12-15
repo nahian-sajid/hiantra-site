@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<title>A to Z Vacuum Repair Shop and Supplies — concept</title>
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-wdth-normal.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--ink:#111522;--muted:#5d6475;--line:#e6e8ef;--bg:#f5f6f9;--red:#e3262d;--red-d:#b51b21;--blue:#1638c9;--blue-l:#e8edff;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:#fff;color:var(--ink);font:400 16px/1.55 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--blue);outline-offset:3px}img{display:block;max-width:100%}
+.concept{background:var(--ink);color:#c5cad6;font-size:12px;text-align:center;padding:8px 16px}.concept b{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{display:flex;align-items:center;gap:22px;height:76px;border-bottom:1px solid var(--line)}
+.logo{margin-right:auto;display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font:800 22px/1 Archivo;font-stretch:112%;letter-spacing:-.01em}.logo b span{color:var(--red)}
+.logo small{font-size:12px;color:var(--muted);font-weight:600}
+.open{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:#9aa1b1}.dot.on{background:#1aa35a;box-shadow:0 0 0 4px #d8f3e4}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--red);color:#fff;font:700 15px Archivo;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 var(--red-d);transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--red-d)}
+.btn.blue{background:var(--blue);box-shadow:0 3px 0 #0f2895}
+
+.hero{padding:56px 0 30px;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:end}
+h1{font:800 clamp(52px,7.6vw,112px)/.86 Archivo;font-stretch:78%;letter-spacing:-.02em;margin:0;text-transform:uppercase}
+h1 span{color:var(--red)}
+.hero p{font-size:19px;color:#3b4252;margin:0 0 22px;max-width:44ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}.chips span{padding:7px 12px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:600}
+
+/* diagnoser */
+.doc{margin:40px 0 0;background:var(--bg);border-radius:28px;padding:34px;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+.doc h2{font:800 34px/1 Archivo;font-stretch:85%;text-transform:uppercase;margin:0 0 8px}.doc>div>p{margin:0 0 20px;color:var(--muted)}
+.syms{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sym{display:flex;align-items:center;gap:12px;text-align:left;padding:16px;border-radius:16px;border:0;background:#fff;cursor:pointer;font-weight:700;font-size:15px;box-shadow:0 2px 0 var(--line);transition:transform .16s var(--ease),box-shadow .2s}
+.sym:active{transform:scale(.97)}
+.sym[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--blue),0 2px 0 var(--line);color:var(--blue)}
+.sym i{font-style:normal;width:30px;height:30px;border-radius:9px;background:var(--blue-l);display:grid;place-items:center;font-size:13px;color:var(--blue);flex:none}
+.answer{margin-top:18px;background:#fff;border-radius:18px;padding:18px 20px;min-height:118px}
+.answer small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--red)}
+.answer h3{margin:4px 0 6px;font:800 22px/1.15 Archivo;font-stretch:90%}.answer p{margin:0;color:#3b4252;font-size:15px}
+svg.vac{width:100%;height:auto}
+.part{transition:fill .25s,stroke .25s}
+.part.hot{fill:var(--red)!important;stroke:var(--red)!important}
+.vac .base{fill:#fff;stroke:var(--ink);stroke-width:3}
+.lbl{font:700 13px Archivo;fill:var(--muted);transition:fill .25s}.lbl.hot{fill:var(--red)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.brush{transform-origin:110px 352px;animation:spin 1.2s linear infinite}
+.paused .brush{animation-play-state:paused}
+
+section{padding:76px 0}
+h2.big{font:800 clamp(38px,5vw,64px)/.9 Archivo;font-stretch:80%;text-transform:uppercase;margin:0 0 14px}
+.sub{color:var(--muted);font-size:18px;max-width:54ch;margin:0 0 34px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{border-radius:20px;padding:24px;background:var(--bg)}
+.card h3{font:800 20px/1.1 Archivo;font-stretch:90%;margin:0 0 8px}.card p{margin:0;color:#3b4252;font-size:15px}
+.card .k{font:800 40px/1 Archivo;font-stretch:75%;color:var(--blue);display:block;margin-bottom:14px}
+
+.shop{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tiles img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.quote{font:600 22px/1.4 Archivo;margin:0}.quote+p{color:var(--muted);margin:12px 0 0}
+
+.visit{background:var(--ink);color:#e7e9f0;border-radius:28px;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.visit h2{color:#fff}.visit .sub{color:#a6adbd}
+.hours{display:grid;gap:6px;align-content:start;font-size:16px}.hours div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #2a3042}
+.hours div.today{color:#fff;font-weight:700}
+.vlinks{display:grid;gap:10px;margin-top:22px}.vlinks a{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:12px;background:#1c2232;text-decoration:none;font-weight:600}.vlinks a span{color:#a6adbd;font-weight:400}
+footer{padding:34px 0 48px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+@media (max-width:900px){
+ header .btn{height:42px;padding:0 14px;font-size:14px}
+ .wrap{padding:0 18px}.open{display:none}
+ .hero,.doc,.shop,.visit{grid-template-columns:1fr}.doc{padding:22px}.visit{padding:28px 20px}
+ .grid4{grid-template-columns:1fr 1fr}.syms{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="concept"><b>Concept redesign</b> by Hiantra for A to Z Vacuum Repair Shop and Supplies. Not the official site.</div>
+<div class="wrap">
+<header>
+  <a class="logo" href="#"><b>A<span>·</span>TO<span>·</span>Z</b><small>Vacuum repair &amp; supplies</small></a>
+  <div class="open"><span class="dot" id="dot"></span><span id="openTxt">Checking hours…</span></div>
+  <a class="btn" href="tel:4032074882">403-207-4882</a>
+</header>
+
+<div class="hero">
+  <h1>Don't toss it. <span>Fix it.</span></h1>
+  <div>
+    <p>Family-owned vacuum shop in Calgary since 1987. We repair all makes and models, sell new and refurbished vacuums, and stock the bags and parts other stores don't.</p>
+    <div class="chips"><span>Free estimates</span><span>Same-day service on request</span><span>Trade-ins</span><span>Central vacs</span></div>
+    <a class="btn blue" href="#doc">What's it doing?</a>
+  </div>
+</div>
+
+<div class="doc" id="doc">
+  <div>
+    <h2>What's your vacuum doing?</h2>
+    <p>Tap the closest match. We'll show you where the problem usually is.</p>
+    <div class="syms" role="group" aria-label="Symptoms">
+      <button class="sym" data-k="suction" aria-pressed="false"><i>01</i>Lost suction</button>
+      <button class="sym" data-k="brush" aria-pressed="false"><i>02</i>Brush isn't spinning</button>
+      <button class="sym" data-k="smell" aria-pressed="false"><i>03</i>Burning smell</button>
+      <button class="sym" data-k="dead" aria-pressed="false"><i>04</i>Shuts off or won't start</button>
+    </div>
+    <div class="answer" aria-live="polite" id="ans"><small>Most common</small><h3>Airways, belts and filters</h3><p>Most vacuum problems come from a clogged airway, a worn belt or a plugged filter. Pick a symptom to see more.</p></div>
+  </div>
+  <svg class="vac" id="vac" viewBox="0 0 420 420" role="img" aria-label="Diagram of an upright vacuum with the problem area highlighted">
+    <rect class="base" x="150" y="40" width="22" height="200" rx="11"/>
+    <rect class="base" x="128" y="28" width="66" height="22" rx="11"/>
+    <rect class="base part" id="p-filter" x="176" y="120" width="96" height="130" rx="22" style="fill:#fff"/>
+    <rect x="196" y="140" width="56" height="12" rx="6" fill="#e6e8ef"/><rect x="196" y="160" width="56" height="12" rx="6" fill="#e6e8ef"/><rect x="196" y="180" width="56" height="12" rx="6" fill="#e6e8ef"/>
+    <path class="base part" id="p-air" d="M172 70 C 240 70, 300 90, 300 150 L 300 250" fill="none" style="fill:none;stroke-width:9"/>
+    <rect class="base part" id="p-motor" x="120" y="250" width="200" height="74" rx="20" style="fill:#fff"/>
+    <circle cx="160" cy="287" r="14" fill="#e6e8ef"/>
+    <rect class="base" x="58" y="322" width="300" height="56" rx="18"/>
+    <g class="brush"><circle cx="110" cy="352" r="18" fill="#fff" stroke="#111522" stroke-width="3"/><path d="M110 334 V370 M92 352 H128" stroke="#111522" stroke-width="3"/></g>
+    <path class="base part" id="p-belt" d="M110 334 C 140 320, 150 300, 160 287" fill="none" style="fill:none;stroke-width:6"/>
+    <circle cx="300" cy="386" r="14" fill="#111522"/><circle cx="90" cy="386" r="14" fill="#111522"/>
+    <text class="lbl" id="l-air" x="306" y="110">Hose / airway</text>
+    <text class="lbl" id="l-filter" x="312" y="222">Filter</text>
+    <text class="lbl" id="l-motor" x="330" y="292">Motor</text>
+    <text class="lbl" id="l-belt" x="18" y="300">Belt</text>
+  </svg>
+</div>
+</div>
+
+<section><div class="wrap">
+  <h2 class="big">One shop for all of it</h2>
+  <p class="sub">Bring it in, call, or ask about pickup for commercial machines.</p>
+  <div class="grid4">
+    <div class="card"><span class="k">Fix</span><h3>Repair &amp; service</h3><p>All makes and models, done on site. Free estimates before any work.</p></div>
+    <div class="card"><span class="k">Buy</span><h3>New &amp; refurbished</h3><p>Vacuums from trusted brands, and we can order one we don't have in stock.</p></div>
+    <div class="card"><span class="k">Parts</span><h3>Hard-to-find parts</h3><p>New and used, from bags to motors, including rare ones.</p></div>
+    <div class="card"><span class="k">Trade</span><h3>Trade-ins</h3><p>Bring your old vacuum in good condition and put it toward the next one.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap shop">
+  <div class="tiles">
+    <img src="img/uprights.webp" alt="Row of upright carpet cleaners in the store" loading="lazy">
+    <img src="img/wall.webp" alt="Canister vacuums along the blue wall" loading="lazy">
+    <img src="img/aisle.webp" alt="Vacuums and boxed parts in the aisle" loading="lazy">
+    <img src="img/bona.webp" alt="Floor cleaning products on a display rack" loading="lazy">
+    <img src="img/henry.webp" alt="A Hetty vacuum on a display stand" loading="lazy">
+    <img src="img/shampoo.webp" alt="Extraction shampoo bottles on a shelf" loading="lazy">
+  </div>
+  <div>
+    <h2 class="big">Run by a mother and son</h2>
+    <p class="quote">"Called and told us what's wrong, exact costs, timeframe of getting it back."</p>
+    <p>Mark P., after getting his 17-year-old vacuum serviced</p>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="visit">
+    <div>
+      <h2 class="big">Come by the shop</h2>
+      <p class="sub">TransCanada Centre, right next to Safeway. Lots of parking.</p>
+      <div class="vlinks">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=1440+52+St+NE+Calgary" target="_blank" rel="noopener">248-1440 52nd St NE <span>Map</span></a>
+        <a href="tel:4032074882">403-207-4882 <span>Call</span></a>
+        <a href="mailto:atozvac@telus.net">atozvac@telus.net <span>Email</span></a>
+      </div>
+    </div>
+    <div class="hours" id="hours">
+      <div data-d="1,2,3,4,5"><span>Monday to Friday</span><span>10 am to 6 pm</span></div>
+      <div data-d="6"><span>Saturday</span><span>10 am to 4 pm</span></div>
+      <div data-d="0"><span>Sunday and holidays</span><span>Closed</span></div>
+    </div>
+  </div>
+</div></section>
+<div class="wrap"><footer><span>A to Z Vacuum Repair Shop and Supplies · Calgary, Alberta</span><span>Concept by Hiantra</span></footer></div>
+
+<script>
+(()=>{
+const A={suction:{t:'Usually a blocked airway or a plugged filter',p:'Something stuck in the hose or a filter that needs cleaning or replacing. We check the whole airway, not just the bag.',on:['air','filter']},
+brush:{t:'Usually the belt',p:'A stretched or snapped belt stops the brush roll. It\'s one of the quickest fixes we do, and we stock belts for most brands.',on:['belt']},
+smell:{t:'Belt or motor running hot',p:'A slipping belt or an overheating motor. Turn it off and bring it in before it gets worse.',on:['belt','motor']},
+dead:{t:'Often the motor overheating',p:'Many vacuums cut out to protect a hot motor. Severe cases can burn the motor out, so it\'s worth a look early.',on:['motor']}};
+const ans=document.getElementById('ans');
+document.querySelectorAll('.sym').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.sym').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const a=A[b.dataset.k];ans.innerHTML=`<small>Where we'd look first</small><h3>${a.t}</h3><p>${a.p} Free estimate before we fix anything.</p>`;
+ ['air','filter','motor','belt'].forEach(k=>{document.getElementById('p-'+k).classList.toggle('hot',a.on.includes(k));document.getElementById('l-'+k).classList.toggle('hot',a.on.includes(k))});
+ document.getElementById('vac').classList.toggle('paused',b.dataset.k==='brush');
+}));
+// open now (Alberta, UTC-6)
+const n=new Date(Date.now()-6*3600e3),d=n.getUTCDay(),h=n.getUTCHours()+n.getUTCMinutes()/60;
+const close=d>=1&&d<=5?18:d===6?16:0,open=close&&h>=10&&h<close;
+document.getElementById('dot').classList.toggle('on',open);
+document.getElementById('openTxt').textContent=open?'Open now':'Closed now';
+document.querySelectorAll('#hours [data-d]').forEach(r=>r.classList.toggle('today',r.dataset.d.split(',').includes(String(d))));
+})();
+</script>
+</body>
+</html>

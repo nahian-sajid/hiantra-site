@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4f3ef">
+<title>GLS Small Engine Repairs — concept</title>
+<style>
+@font-face{font-family:'Barlow Condensed';src:url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/barlow-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/barlow-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+:root{--bg:#f4f3ef;--card:#fff;--ink:#1d1d1b;--muted:#66645d;--line:#e3e1da;--red:#e5484d;--red-d:#bb3035;--green:#2f6b3a;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 Barlow,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--red);outline-offset:3px}img{display:block;max-width:100%}
+.concept{background:var(--ink);color:#cfcdc6;font-size:12px;text-align:center;padding:8px 16px}.concept b{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{display:flex;align-items:center;gap:20px;height:76px}
+.logo{margin-right:auto;display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:44px;height:44px;background:#fff;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 2px 0 var(--line)}
+.mark i{width:26px;height:4px;background:var(--red);border-radius:2px;margin-bottom:3px}.mark b{font:700 19px/1 'Barlow Condensed';letter-spacing:-.02em}
+.logo>span:last-child{font:700 19px/1 'Barlow Condensed';text-transform:uppercase;letter-spacing:.02em}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 22px;border-radius:12px;border:0;background:var(--red);color:#fff;font:700 18px 'Barlow Condensed';letter-spacing:.03em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 var(--red-d);transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--red-d)}
+.btn.dark{background:var(--ink);box-shadow:0 3px 0 #000}
+
+.hero{position:relative;border-radius:28px;overflow:hidden;min-height:560px;display:flex;align-items:flex-end;color:#fff;margin-top:6px}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.72))}
+.hero .in{position:relative;z-index:1;padding:44px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;width:100%;flex-wrap:wrap}
+.tag{display:inline-block;background:var(--red);padding:6px 12px;border-radius:8px;font:700 15px 'Barlow Condensed';letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px}
+h1{font:700 clamp(56px,8.4vw,124px)/.86 'Barlow Condensed';text-transform:uppercase;margin:0;letter-spacing:-.01em}
+.hero p{font-size:19px;max-width:40ch;margin:16px 0 0;color:#eee}
+.hero .side{display:grid;gap:10px;min-width:250px}
+.pill{background:rgba(255,255,255,.14);backdrop-filter:blur(6px);padding:12px 16px;border-radius:12px;font-weight:600}
+.pill b{font:700 22px 'Barlow Condensed';display:block}
+
+section{padding:74px 0}
+h2{font:700 clamp(40px,5.2vw,68px)/.9 'Barlow Condensed';text-transform:uppercase;margin:0 0 14px}
+.sub{color:var(--muted);font-size:19px;max-width:52ch;margin:0 0 30px}
+
+/* booking builder */
+.book{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+.panel{background:var(--card);border-radius:24px;padding:28px;box-shadow:0 2px 0 var(--line)}
+.q{font:700 15px 'Barlow Condensed';letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.q+.chips{margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--bg);cursor:pointer;font-weight:600;font-size:15px;transition:transform .14s var(--ease),background .15s}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.group{font:600 13px Barlow;color:var(--muted);width:100%;margin:6px 0 0}
+.msg{position:sticky;top:20px;background:var(--ink);color:#fff;border-radius:24px;padding:28px}
+.msg .q{color:#a9a69d}
+.bubble{background:#2b2b28;border-radius:16px 16px 16px 4px;padding:16px 18px;font-size:16px;min-height:120px;white-space:pre-wrap}
+.msg .btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.msg small{display:block;margin-top:14px;color:#a9a69d;font-size:13px}
+
+.equip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.col{background:var(--card);border-radius:22px;padding:26px;box-shadow:0 2px 0 var(--line)}
+.col h3{font:700 28px/1 'Barlow Condensed';text-transform:uppercase;margin:0 0 4px}.col p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.col ul{list-style:none;margin:0;padding:0}.col li{padding:9px 0;border-top:1px solid var(--line);font-weight:600}
+
+.route{background:var(--card);border-radius:26px;padding:34px;box-shadow:0 2px 0 var(--line)}
+.route svg{width:100%;height:auto;margin-top:8px}
+.route .town{font:600 14px Barlow;fill:var(--ink)}.route .big{font:700 22px 'Barlow Condensed';fill:var(--ink);text-transform:uppercase}
+@keyframes drive{from{offset-distance:0%}to{offset-distance:100%}}
+.truck{offset-path:path('M80 120 C 300 40, 520 200, 760 110 S 980 60, 1060 120');animation:drive 7s var(--ease) infinite alternate}
+.paused .truck{animation-play-state:paused}
+
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.contact .col a{text-decoration:none}
+.big-line{font:700 34px/1.05 'Barlow Condensed';display:block;margin:6px 0;overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+footer{padding:30px 0 46px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.pause{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px;padding:0}
+@media (max-width:900px){
+ .wrap{padding:0 16px}.logo>span:last-child{display:none}
+ .hero::after{background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.78) 55%)}
+ .hero{min-height:520px}.hero .in{padding:24px}
+ .book,.equip,.contact{grid-template-columns:1fr}.msg{position:static}
+ .route{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="concept"><b>Concept redesign</b> by Hiantra for GLS Small Engine Repairs. Not the official site.</div>
+<div class="wrap">
+<header>
+  <a class="logo" href="#"><span class="mark"><i></i><b>gls</b></span><span>Small Engine Repairs</span></a>
+  <a class="btn" href="sms:+14035606454">Text 403-560-6454</a>
+</header>
+
+<div class="hero">
+  <img src="img/yard.webp" alt="A compact tractor and mowers lined up in a driveway during a GLS service visit">
+  <div class="in">
+    <div>
+      <span class="tag">Mobile service</span>
+      <h1>We come<br>to you.</h1>
+      <p>Small engine repairs and maintenance at your home or business. Local, honest, over 25 years of experience.</p>
+    </div>
+    <div class="side">
+      <div class="pill"><b>Mon to Fri, 9 to 4</b>Booking winter appointments now</div>
+      <a class="btn" href="#book">Build your booking</a>
+    </div>
+  </div>
+</div>
+</div>
+
+<section id="book"><div class="wrap">
+  <h2>Book in 20 seconds</h2>
+  <p class="sub">Tap what you've got and what it's doing. We'll write the text for you.</p>
+  <div class="book">
+    <div class="panel">
+      <p class="q">What needs work?</p>
+      <div class="chips" id="eq">
+        <span class="group">Snow removal</span>
+        <button class="chip" aria-pressed="false">Snow blower</button><button class="chip" aria-pressed="false">Snow thrower</button><button class="chip" aria-pressed="false">Snow sweeper</button><button class="chip" aria-pressed="false">Backpack blower</button>
+        <span class="group">Landscaping</span>
+        <button class="chip" aria-pressed="false">Lawnmower</button><button class="chip" aria-pressed="false">Garden tractor</button><button class="chip" aria-pressed="false">Aerator</button><button class="chip" aria-pressed="false">Weed trimmer</button><button class="chip" aria-pressed="false">Chain saw</button><button class="chip" aria-pressed="false">Leaf blower</button>
+        <span class="group">Job site</span>
+        <button class="chip" aria-pressed="false">Generator</button><button class="chip" aria-pressed="false">Cut-off saw</button><button class="chip" aria-pressed="false">Water pump</button><button class="chip" aria-pressed="false">Plate tamper</button>
+      </div>
+      <p class="q">What's it doing?</p>
+      <div class="chips" id="sym" data-single>
+        <button class="chip" aria-pressed="false">Won't start</button><button class="chip" aria-pressed="false">Runs rough</button><button class="chip" aria-pressed="false">Needs a tune-up</button><button class="chip" aria-pressed="false">Something else</button>
+      </div>
+      <p class="q">Where are you?</p>
+      <div class="chips" id="loc" data-single>
+        <button class="chip" aria-pressed="true">Calgary area</button><button class="chip" aria-pressed="false">Columbia Valley, BC</button>
+      </div>
+      <p class="q">Who's it for?</p>
+      <div class="chips" id="who" data-single style="margin-bottom:0">
+        <button class="chip" aria-pressed="true">Homeowner</button><button class="chip" aria-pressed="false">Landscaper</button><button class="chip" aria-pressed="false">Contractor</button>
+      </div>
+    </div>
+    <div class="msg">
+      <p class="q">Your message to Jules</p>
+      <div class="bubble" id="bubble" aria-live="polite"></div>
+      <div class="btns"><a class="btn" id="sms" href="#">Send as text</a><a class="btn dark" id="mail" href="#">Email instead</a></div>
+      <small>Cancellations within 24 hours of the appointment have a charge.</small>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>What we work on</h2>
+  <p class="sub">Residential and commercial equipment, for homeowners, landscapers, contractors and construction companies.</p>
+  <div class="equip">
+    <div class="col"><h3>Snow removal</h3><p>Before the next storm, not after.</p><ul><li>Snow blowers</li><li>Snow throwers</li><li>Snow sweepers</li><li>Backpack blowers</li></ul></div>
+    <div class="col"><h3>Landscaping</h3><p>Ready for spring.</p><ul><li>Lawnmowers</li><li>Garden tractors</li><li>Aerators</li><li>Weed trimmers, chain saws, leaf blowers</li></ul></div>
+    <div class="col"><h3>Job site</h3><p>Keep the crew working.</p><ul><li>Generators</li><li>Gas cut-off saws</li><li>Water pumps</li><li>Plate tampers</li></ul></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="route" id="route">
+    <h2>Calgary to the Columbia Valley</h2>
+    <p class="sub" style="margin:0">Serving Calgary and surrounding areas, and now Radium Hot Springs, Invermere, Fairmont Hot Springs and Canal Flats.</p>
+    <svg viewBox="0 -10 1140 230" role="img" aria-label="Service area from Calgary to the Columbia Valley in BC">
+      <path id="rt" d="M80 120 C 300 40, 520 200, 760 110 S 980 60, 1060 120" fill="none" stroke="#e3e1da" stroke-width="10" stroke-linecap="round"/>
+      <path d="M80 120 C 300 40, 520 200, 760 110 S 980 60, 1060 120" fill="none" stroke="#1d1d1b" stroke-width="2" stroke-dasharray="6 10"/>
+      <circle cx="80" cy="120" r="12" fill="#e5484d"/><text class="big" x="50" y="172">Calgary</text>
+      <g class="town-g" data-f=".66" data-dy="-22"><circle r="8" fill="#1d1d1b"/><text class="town" text-anchor="middle">Radium Hot Springs</text></g>
+      <g class="town-g" data-f=".79" data-dy="34"><circle r="8" fill="#1d1d1b"/><text class="town" text-anchor="middle">Invermere</text></g>
+      <g class="town-g" data-f=".9" data-dy="-22"><circle r="8" fill="#1d1d1b"/><text class="town" text-anchor="middle">Fairmont Hot Springs</text></g>
+      <g class="town-g" data-f="1" data-dy="34"><circle r="8" fill="#1d1d1b"/><text class="town" text-anchor="end" dx="10">Canal Flats</text></g>
+      <g class="truck"><rect x="-22" y="-14" width="44" height="28" rx="7" fill="#e5484d"/><rect x="8" y="-10" width="10" height="10" rx="2" fill="#fff"/></g>
+    </svg>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap contact">
+  <div class="col"><p class="q">Call or text</p><a class="big-line" href="tel:4035606454">403-560-6454</a><p class="note">Owner: Jules Sanna. Mon to Fri, 9 am to 4 pm.</p></div>
+  <div class="col"><p class="q">Email</p><a class="big-line" href="mailto:glssmallenginerepair@gmail.com">glssmallenginerepair@gmail.com</a><p class="note">Check out our 5-star Google Business reviews.</p></div>
+</div></section>
+<div class="wrap"><footer><span>GLS Small Engine Repairs · Calgary, Alberta</span><button class="pause" id="pause">Pause animation</button><span>Concept by Hiantra</span></footer></div>
+
+<script>
+(()=>{
+const pick=id=>[...document.querySelectorAll('#'+id+' .chip[aria-pressed=true]')].map(b=>b.textContent);
+document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+ if(g.hasAttribute('data-single'))g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ else b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');write();}));
+function write(){const eq=pick('eq'),s=pick('sym')[0],l=pick('loc')[0],w=pick('who')[0];
+ const what=eq.length?eq.join(', ').toLowerCase():'[pick your equipment]';
+ const t=`Hi Jules, I'm a ${w.toLowerCase()} in ${l==='Calgary area'?'the Calgary area':'the Columbia Valley'}. I'd like to book a mobile service for my ${what}.`+(s?` It ${s==="Won't start"?"won't start":s==='Runs rough'?'runs rough':s==='Needs a tune-up'?'needs a tune-up':'has another issue I can describe'}.`:'')+`\nWhat times do you have this week?`;
+ document.getElementById('bubble').textContent=t;
+ document.getElementById('sms').href='sms:+14035606454?&body='+encodeURIComponent(t);
+ document.getElementById('mail').href='mailto:glssmallenginerepair@gmail.com?subject='+encodeURIComponent('Service booking')+'&body='+encodeURIComponent(t);}
+write();
+const rt=document.getElementById('rt'),L=rt.getTotalLength();document.querySelectorAll('.town-g').forEach(g=>{const q=rt.getPointAtLength(L*g.dataset.f);g.setAttribute('transform',`translate(${q.x},${q.y})`);g.querySelector('text').setAttribute('y',g.dataset.dy)});
+const r=document.getElementById('route'),p=document.getElementById('pause');
+p.addEventListener('click',()=>{const on=r.classList.toggle('paused');p.textContent=on?'Play animation':'Pause animation'});
+new IntersectionObserver(([e])=>r.classList.toggle('paused',!e.isIntersecting||p.textContent==='Play animation')).observe(r);
+})();
+</script>
+</body>
+</html>

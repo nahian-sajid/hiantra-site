@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3ede3">
+<title>Dip N Strip / Bentley's Furniture Refinishing — concept</title>
+<style>
+@font-face{font-family:'DM Serif Display';src:url(fonts/dm-serif-display-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Public Sans';src:url(fonts/public-sans-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--paper:#f3ede3;--card:#fbf8f2;--ink:#23201b;--muted:#6f675c;--line:#e2d9ca;--rust:#b4501f;--rust-d:#933f15;--pine:#d9b98a;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.6 'Public Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+img{display:block;max-width:100%}
+.concept{background:var(--ink);color:#cfc5b6;font-size:12px;text-align:center;padding:8px 16px}.concept b{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{display:flex;align-items:center;gap:22px;height:78px}
+.logo{margin-right:auto;text-decoration:none;line-height:1.1}.logo b{display:block;font:400 23px 'DM Serif Display'}.logo span{font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+nav{display:flex;gap:24px;font-size:15px;font-weight:600}nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--rust);color:#fff;font:700 15px 'Public Sans';text-decoration:none;cursor:pointer;box-shadow:0 3px 0 var(--rust-d);transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+.btn:hover{background:#a84a1c}.btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--rust-d)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn.ghost:active{transform:scale(.97)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;padding:34px 0 70px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rust)}
+h1{font:400 clamp(46px,6.4vw,92px)/.95 'DM Serif Display';letter-spacing:-.02em;margin:14px 0 0}
+h1 i{color:var(--rust)}
+.lead{font-size:19px;color:#4b443b;max-width:44ch;margin:20px 0 28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:28px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.facts b{display:block;color:var(--ink);font-size:16px}
+
+/* signature: the dip tank */
+.tank{background:var(--card);border-radius:24px;padding:22px;box-shadow:0 2px 0 var(--line)}
+.tank h2{font:400 26px/1.1 'DM Serif Display';margin:0}.tank p{margin:6px 0 16px;color:var(--muted);font-size:15px}
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:18px;align-items:stretch}
+.door{position:relative;width:100%;aspect-ratio:3/5;border-radius:14px;overflow:hidden;background:#cbb38d}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.door .stain{filter:sepia(1) saturate(2.4) brightness(.5) contrast(1.15)}
+.door .paint{filter:grayscale(1) brightness(1.25) contrast(.9)}
+.door .paintc{position:absolute;inset:0;background:#7fa391;mix-blend-mode:multiply}
+.layer{position:absolute;inset:0;clip-path:inset(0 0 var(--cut,0%) 0);transition:clip-path .08s linear}
+.liquid{position:absolute;left:0;right:0;bottom:0;height:var(--lvl,0%);background:linear-gradient(to bottom,rgba(150,185,195,.28),rgba(150,185,195,.12));border-top:2px solid rgba(255,255,255,.85);pointer-events:none}
+.rail{position:relative;display:flex;justify-content:center}
+.rail input{position:absolute;top:0;bottom:0;left:10px;writing-mode:vertical-lr;width:44px;height:100%;margin:0;cursor:ns-resize;accent-color:var(--rust)}
+.read{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:14px}
+.read b{font-size:16px}
+.steps{display:flex;gap:6px}.steps span{width:28px;height:6px;border-radius:3px;background:var(--line);transition:background .2s}.steps span.on{background:var(--rust)}
+
+section{padding:70px 0}
+h2.big{font:400 clamp(34px,4.4vw,56px)/1 'DM Serif Display';letter-spacing:-.015em;margin:0 0 14px}
+.sub{color:var(--muted);font-size:18px;max-width:56ch;margin:0 0 36px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc{background:var(--card);border-radius:20px;padding:26px;box-shadow:0 2px 0 var(--line)}
+.svc h3{font:400 24px/1.15 'DM Serif Display';margin:0 0 10px}.svc p{margin:0;color:#4b443b;font-size:15px}
+.svc ul{margin:12px 0 0;padding:0;list-style:none;font-size:15px}.svc li{padding:7px 0;border-top:1px solid var(--line)}
+.num{font:700 13px 'Public Sans';color:var(--rust);letter-spacing:.08em;margin-bottom:14px;display:block}
+
+.work{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:180px;gap:12px}
+.work figure{margin:0;position:relative;border-radius:16px;overflow:hidden;background:#ddd}
+.work img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.work figure:hover img{transform:scale(1.04)}
+.work figcaption{position:absolute;left:10px;bottom:10px;background:rgba(251,248,242,.94);padding:6px 10px;border-radius:9px;font-size:13px;font-weight:600}
+.w1{grid-column:span 3;grid-row:span 2}.w2{grid-column:span 3;grid-row:span 2}.w3{grid-column:span 2;grid-row:span 2}.w4{grid-column:span 2;grid-row:span 2}.w5{grid-column:span 2;grid-row:span 2}
+
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1.5px solid var(--ink)}
+.how div{padding:22px 22px 0 0}.how b{font:400 22px 'DM Serif Display';display:block;margin-bottom:6px}.how p{margin:0;font-size:15px;color:#4b443b}
+
+.contact{background:var(--ink);color:#efe7da;border-radius:28px;padding:48px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px}
+.contact h2{color:#fff}.contact .sub{color:#b9ae9e}
+.lines{display:grid;gap:12px}
+.line{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 18px;border-radius:14px;background:#2f2b25;text-decoration:none}
+.line span{color:#b9ae9e;font-size:14px}.line b{font-size:17px;color:#fff;overflow-wrap:anywhere;text-align:right}
+.line:hover{background:#38332c}
+.contact .btn{box-shadow:0 3px 0 #5e2a0f}
+footer{padding:36px 0 50px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:900px){
+ header .btn{height:42px;padding:0 14px;font-size:14px}
+ nav{display:none}header .btn{height:42px;padding:0 14px;font-size:14px}
+ .hero{grid-template-columns:minmax(0,1fr);gap:34px}
+ .three,.how{grid-template-columns:1fr}.how div{padding-right:0}
+ .work{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}.w1,.w2{grid-column:span 2}.w3,.w4,.w5{grid-column:span 1}.w5{grid-column:span 2}
+ .contact{grid-template-columns:1fr;padding:30px 22px}
+ .facts{gap:18px;flex-wrap:wrap}
+ .wrap{padding:0 18px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="concept"><b>Concept redesign</b> by Hiantra for Dip N Strip / Bentley's Furniture Refinishing. Not the official site.</div>
+<div class="wrap">
+<header>
+  <a class="logo" href="#"><b>Dip N Strip</b><span>Bentley's Furniture Refinishing</span></a>
+  <nav><a href="#services">Services</a><a href="#work">Recent work</a><a href="#contact">Contact</a></nav>
+  <a class="btn" href="tel:4032305281">403-230-5281</a>
+</header>
+
+<div class="hero">
+  <div>
+    <div class="eyebrow">Calgary · Airdrie · Okotoks</div>
+    <h1>Under the old paint, <i>it's still good wood.</i></h1>
+    <p class="lead">We strip old paint and stain down to the natural grain, repair what's broken, and refinish it so the piece you love stays in the family.</p>
+    <div class="ctas"><a class="btn" href="#contact">Get it looked at</a><a class="btn ghost" href="#work">See recent work</a></div>
+    <div class="facts">
+      <div><b>Whole-piece dip tank</b>Stripped without taking it apart</div>
+      <div><b>Hand stripping</b>For the delicate antiques</div>
+    </div>
+  </div>
+
+  <div class="tank" aria-labelledby="tankTitle">
+    <h2 id="tankTitle">Lower it into the tank</h2>
+    <p>Drag the handle down. Years of coats come off, and the wood underneath stays.</p>
+    <div class="stage">
+      <div class="door" id="door">
+        <img src="img/door-only.webp" alt="A panel door stripped to bare wood in the Bentley's shop">
+                <div class="layer" id="paintL"><img class="paint" src="img/door-only.webp" alt=""><div class="paintc"></div></div>
+        <div class="liquid" id="liq"></div>
+      </div>
+      <div class="rail"><input id="dip" type="range" min="0" max="100" value="0" aria-label="How far the door is in the stripping tank"></div>
+    </div>
+    <div class="read"><b id="state">Old paint</b><div class="steps"><span class="on"></span><span></span><span></span></div></div>
+  </div>
+</div>
+</div>
+
+<section id="services"><div class="wrap">
+  <h2 class="big">Three things, done properly.</h2>
+  <p class="sub">Residential and commercial pieces. Call or email us about yours and we'll tell you what it needs.</p>
+  <div class="three">
+    <div class="svc"><span class="num">01 · STRIPPING</span><h3>Down to the grain</h3><p>Full pieces go into our large tank, which strips away years of paint and stain build-up without taking anything apart. Fragile antiques get stripped by hand with a gentle solvent, then dry for 24 to 48 hours before refinishing.</p></div>
+    <div class="svc"><span class="num">02 · REFINISHING</span><h3>A new finish that lasts</h3><p>Stained, painted or repainted after hand stripping. Family heirlooms, dining sets, dressers, doors and shelving.</p></div>
+    <div class="svc"><span class="num">03 · REPAIRS</span><h3>Fix the frame, not just the face</h3>
+      <ul><li>Broken legs and feet</li><li>Broken spring rails</li><li>Cross-threaded fittings replaced</li><li>Damaged headboards</li><li>Missing castors and wooden framework</li></ul></div>
+  </div>
+</div></section>
+
+<section id="work" style="padding-top:20px"><div class="wrap">
+  <h2 class="big">From the shop floor.</h2>
+  <p class="sub">Photos from our own gallery.</p>
+  <div class="work">
+    <figure class="w1"><img src="img/dining-chairs.webp" alt="A set of carved dining chairs stripped and waiting for finish" loading="lazy"><figcaption>Dining chairs, mid-job</figcaption></figure>
+    <figure class="w2"><img src="img/chairs-pair.webp" alt="Two arrow-back chairs, one finished and one stripped to bare wood" loading="lazy"><figcaption>Finished, and stripped</figcaption></figure>
+    <figure class="w3"><img src="img/washstand.webp" alt="A refinished wooden washstand with carved backsplash" loading="lazy"><figcaption>Washstand</figcaption></figure>
+    <figure class="w4"><img src="img/doors.webp" alt="Cabinet doors, two stripped and one stained" loading="lazy"><figcaption>Cabinet doors</figcaption></figure>
+    <figure class="w5"><img src="img/sideboard.webp" alt="A sideboard refinished in black" loading="lazy"><figcaption>Sideboard in black</figcaption></figure>
+  </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+  <h2 class="big">How it works</h2>
+  <div class="how">
+    <div><b>1. Tell us</b><p>Call or email with a photo of the piece and what's wrong.</p></div>
+    <div><b>2. Strip</b><p>Dip tank for full pieces, hand stripping for the fragile ones.</p></div>
+    <div><b>3. Repair</b><p>Rails, legs, fittings and framework fixed while it's bare.</p></div>
+    <div><b>4. Refinish</b><p>Stain or paint, then it goes home.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="contact">
+    <div>
+      <h2 class="big">Bring it by, or send a photo.</h2>
+      <p class="sub">We reply to calls and emails. A clear photo of the piece and the damage helps us answer faster.</p>
+      <a class="btn" href="mailto:dipnstrip1979@hotmail.com?subject=Furniture%20refinishing%20question">Email a photo</a>
+    </div>
+    <div class="lines">
+      <a class="line" href="tel:4032305281"><span>Bentley's</span><b>403-230-5281</b></a>
+      <a class="line" href="tel:4032768116"><span>Dip N Strip</span><b>403-276-8116</b></a>
+      <a class="line" href="mailto:dipnstrip1979@hotmail.com"><span>Email</span><b>dipnstrip1979@hotmail.com</b></a>
+      <a class="line" href="https://www.google.com/maps/search/?api=1&amp;query=225+39+Ave+NE+Calgary+AB" target="_blank" rel="noopener"><span>Shop</span><b>225 39 Ave NE, Calgary</b></a>
+    </div>
+  </div>
+</div></section>
+
+<div class="wrap"><footer><span>Dip N Strip / Bentley's Furniture Refinishing · Calgary, Alberta</span><span>Concept by Hiantra</span></footer></div>
+
+<script>
+(()=>{const r=document.getElementById('dip'),p=document.getElementById('paintL'),l=document.getElementById('liq'),st=document.getElementById('state'),dots=[...document.querySelectorAll('.steps span')];
+function set(v){v=+v;p.style.setProperty('--cut',v+'%');l.style.setProperty('--lvl',(v<100?v:0)+'%');
+ const i=v<=0?0:v<100?1:2;st.textContent=['Old paint','Stripping, '+v+'% done','Bare wood, ready to refinish'][i];dots.forEach((d,k)=>d.classList.toggle('on',k<=i));}
+r.addEventListener('input',e=>set(e.target.value));set(0);})();
+</script>
+</body>
+</html>
