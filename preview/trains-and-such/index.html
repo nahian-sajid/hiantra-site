@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4f1ea">
+<title>Trains &amp; Such — concept</title>
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-wdth-normal.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--bg:#f4f1ea;--card:#fffdf8;--ink:#161514;--muted:#67625a;--line:#e1dbcf;--red:#c4161c;--red-d:#8f0f14;--rail:#8b8478;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.concept{background:var(--ink);color:#c9c3b8;font-size:12px;text-align:center;padding:8px 16px}.concept b{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{display:flex;align-items:center;gap:22px;height:76px}
+.logo{margin-right:auto;text-decoration:none;font:800 24px/1 Archivo;font-stretch:80%;text-transform:uppercase;letter-spacing:.01em}.logo span{color:var(--red)}
+nav{display:flex;gap:22px;font-size:15px;font-weight:600;color:var(--muted)}nav a{text-decoration:none}nav a:hover{color:var(--ink)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--red);color:#fff;font:700 15px Archivo;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 var(--red-d);transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--red-d)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+.hero{padding:44px 0 20px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:end}
+h1{font:800 clamp(54px,8vw,120px)/.84 Archivo;font-stretch:72%;text-transform:uppercase;margin:0;letter-spacing:-.01em}
+h1 span{color:var(--red)}
+.hero p{font-size:19px;color:#45403a;margin:0 0 22px;max-width:40ch}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+
+/* scale ruler */
+.ruler{margin:36px 0 0;background:var(--card);border-radius:28px;padding:30px;box-shadow:0 2px 0 var(--line)}
+.top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.ruler h2{margin:0}
+.scales{display:flex;gap:8px}
+.sc{min-width:64px;height:48px;padding:0 14px;border-radius:12px;border:0;background:var(--bg);cursor:pointer;font:800 20px Archivo;font-stretch:80%;transition:transform .14s var(--ease)}
+.sc:active{transform:scale(.95)}.sc[aria-pressed=true]{background:var(--ink);color:#fff}
+.track{position:relative;height:210px;margin-top:22px;border-radius:16px;background:#ece7dc;overflow:hidden}
+.track::after{content:"";position:absolute;left:0;right:0;bottom:34px;height:6px;background:var(--rail)}
+.ties{position:absolute;left:0;right:0;bottom:24px;height:26px;background:repeating-linear-gradient(90deg,#6e5a44 0 10px,transparent 10px 26px);opacity:.55}
+.loco{position:absolute;left:24px;bottom:40px;height:auto;transform-origin:left bottom;transition:width .5s var(--ease)}
+.tick{position:absolute;left:24px;bottom:8px;height:12px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transition:width .5s var(--ease)}
+.read{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.read div{padding:16px;border-radius:14px;background:var(--bg)}
+.read small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.read b{display:block;font:800 30px/1.1 Archivo;font-stretch:80%;margin-top:4px}
+.read p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+
+section{padding:74px 0}
+h2{font:800 clamp(38px,5vw,64px)/.9 Archivo;font-stretch:74%;text-transform:uppercase;margin:0 0 12px}
+.sub{color:var(--muted);font-size:19px;max-width:54ch;margin:0 0 30px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:var(--card);border-radius:20px;padding:24px;box-shadow:0 2px 0 var(--line)}
+.card h3{font:800 22px/1.05 Archivo;font-stretch:85%;text-transform:uppercase;margin:0 0 8px}.card p{margin:0;color:#45403a;font-size:15px}
+.techs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.tech{background:var(--ink);color:#f1ede5;border-radius:22px;padding:26px}
+.tech small{color:#f08a8d;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.tech b{display:block;font:800 30px/1 Archivo;font-stretch:80%;text-transform:uppercase;margin:6px 0 8px}.tech p{margin:0;color:#c9c3b8;font-size:15px}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{background:var(--card);border-radius:22px;padding:28px;box-shadow:0 2px 0 var(--line)}
+.box a.r{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;font-weight:700;overflow-wrap:anywhere}.box a.r span{color:var(--muted);font-weight:400}
+.hrs div{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}.hrs div.today{color:var(--red);font-weight:800}
+.open{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:10px}.open i{width:9px;height:9px;border-radius:50%;background:#a59d92}.open.on i{background:#22a050}
+footer{padding:30px 0 46px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){
+ .wrap{padding:0 16px}nav{display:none}
+ .hero,.visit,.techs{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:1fr 1fr}.read{grid-template-columns:1fr}
+ .ruler{padding:20px}.track{height:170px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="concept"><b>Concept redesign</b> by Hiantra for Trains &amp; Such. Not the official site.</div>
+<div class="wrap">
+<header>
+  <a class="logo" href="#">Trains <span>&amp;</span> Such</a>
+  <nav><a href="#ruler">Scales</a><a href="#services">Repairs</a><a href="#visit">Visit</a></nav>
+  <a class="btn" href="tel:4032777226">403-277-7226</a>
+</header>
+<div class="hero">
+  <h1>Model railroading, <span>two blocks from the CTrain.</span></h1>
+  <div>
+    <p>New and used trains in every scale, brass, DCC, vintage toys and the people who can fix all of it.</p>
+    <div class="ctas"><a class="btn" href="https://trains-such.myshopify.com/" target="_blank" rel="noopener">Shop online</a><a class="btn ghost" href="#visit">Visit the store</a></div>
+  </div>
+</div>
+
+<div class="ruler" id="ruler">
+  <div class="top"><h2>Pick your scale</h2>
+    <div class="scales" role="group" aria-label="Scale">
+      <button class="sc" data-s="22.5" data-n="G" aria-pressed="false">G</button>
+      <button class="sc" data-s="48" data-n="O" aria-pressed="false">O</button>
+      <button class="sc" data-s="87" data-n="HO" aria-pressed="true">HO</button>
+      <button class="sc" data-s="160" data-n="N" aria-pressed="false">N</button>
+    </div>
+  </div>
+  <div class="track" id="track">
+    <div class="ties"></div>
+    <svg class="loco" id="loco" viewBox="0 0 400 110" aria-hidden="true">
+      <rect x="20" y="20" width="330" height="56" rx="8" fill="#c4161c"/>
+      <rect x="290" y="6" width="70" height="70" rx="8" fill="#161514"/>
+      <rect x="302" y="18" width="20" height="18" rx="3" fill="#e7e1d6"/><rect x="330" y="18" width="20" height="18" rx="3" fill="#e7e1d6"/>
+      <rect x="20" y="46" width="270" height="6" fill="#fff" opacity=".85"/>
+      <rect x="10" y="74" width="370" height="10" rx="3" fill="#161514"/>
+      <g fill="#161514"><circle cx="70" cy="94" r="14"/><circle cx="105" cy="94" r="14"/><circle cx="275" cy="94" r="14"/><circle cx="310" cy="94" r="14"/></g>
+      <g fill="#8b8478"><circle cx="70" cy="94" r="5"/><circle cx="105" cy="94" r="5"/><circle cx="275" cy="94" r="5"/><circle cx="310" cy="94" r="5"/></g>
+    </svg>
+    <div class="tick" id="tick"></div>
+  </div>
+  <div class="read" aria-live="polite">
+    <div><small>Scale</small><b id="r1">HO · 1:87</b><p id="r1p">The most popular scale for home layouts.</p></div>
+    <div><small>A 20 m diesel becomes</small><b id="r2">23 cm</b><p>About the length shown on the track above.</p></div>
+    <div><small>Repairs in this scale</small><b id="r3">Ian Palmer</b><p id="r3p">Locos not running, DCC and sound conversions.</p></div>
+  </div>
+</div>
+</div>
+
+<section id="services"><div class="wrap">
+  <h2>Everything on the layout</h2>
+  <p class="sub">If we don't have it, we can order it, including from the US without the shipping, customs and brokerage hassle.</p>
+  <div class="grid4">
+    <div class="card"><h3>Sales</h3><p>New and used trains and accessories, scale structural supplies, brass locomotives and rolling stock. We ship worldwide.</p></div>
+    <div class="card"><h3>DCC</h3><p>Digital Command Control systems and decoders, installed and programmed.</p></div>
+    <div class="card"><h3>Repairs</h3><p>All scales and makes. Bring your problem in: a simple fix can often be done while you wait.</p></div>
+    <div class="card"><h3>Appraisals</h3><p>Collections and single pieces, including brass and vintage Lionel, American Flyer and Marx.</p></div>
+  </div>
+  <div class="techs">
+    <div class="tech"><small>Locos · DCC · sound</small><b>Ian Palmer</b><p>Locos that won't run properly, and DCC and sound conversions.</p></div>
+    <div class="tech"><small>MTH and Lionel authorized · O and G scale</small><b>Rod Malone</b><p>Plus electrical, electronic and mechanical problems with toys and other devices.</p></div>
+  </div>
+</div></section>
+
+<section id="visit" style="padding-top:0"><div class="wrap visit">
+  <div class="box">
+    <h2 style="font-size:44px">Come on down</h2>
+    <a class="r" href="https://www.google.com/maps/search/?api=1&amp;query=6043+Centre+St+S+Calgary" target="_blank" rel="noopener">6043 Centre Street S <span>Map</span></a>
+    <a class="r" href="tel:4032777226">403-277-7226 <span>Call</span></a>
+    <a class="r" href="tel:18779557245">1-877-955-7245 <span>Toll free in Canada</span></a>
+    <a class="r" href="mailto:trainsandsuch@telus.net">trainsandsuch@telus.net <span>Email</span></a>
+  </div>
+  <div class="box hrs" id="hrs">
+    <div class="open" id="open"><i></i><span>Checking…</span></div>
+    <div data-d="1,2,3,4,5,6"><span>Monday to Saturday</span><span>10 am to 5 pm</span></div>
+    <div data-d="0"><span>Sunday</span><span>11 am to 4 pm</span></div>
+    <div><span>Stat holidays</span><span>11 am to 4 pm</span></div>
+  </div>
+</div></section>
+<div class="wrap"><footer><span>Trains &amp; Such · Calgary, Alberta</span><span>Concept by Hiantra</span></footer></div>
+
+<script>
+(()=>{
+const NOTE={G:'Big trains for the garden.',O:'Classic three-rail and toy-train territory.',HO:'The most popular scale for home layouts.',N:'Fits a full layout in a small room.'};
+const loco=document.getElementById('loco'),tick=document.getElementById('tick'),track=document.getElementById('track');
+function set(b){const s=+b.dataset.s,n=b.dataset.n,mm=20000/s;
+ document.querySelectorAll('.sc').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const max=track.clientWidth-48,px=Math.min(max,max*(mm/889));loco.style.width=px+'px';tick.style.width=px*(370/400)+'px';
+ document.getElementById('r1').textContent=`${n} · 1:${s}`;document.getElementById('r1p').textContent=NOTE[n];
+ document.getElementById('r2').textContent=mm>=100?`${Math.round(mm/10)} cm`:`${Math.round(mm)} mm`;
+ const big=n==='O'||n==='G';document.getElementById('r3').textContent=big?'Rod Malone':'Ian Palmer';
+ document.getElementById('r3p').textContent=big?'MTH and Lionel authorized repair technician.':'Locos not running, DCC and sound conversions.';}
+document.querySelectorAll('.sc').forEach(b=>b.addEventListener('click',()=>set(b)));
+set(document.querySelector('.sc[aria-pressed=true]'));addEventListener('resize',()=>set(document.querySelector('.sc[aria-pressed=true]')));
+const t=new Date(Date.now()-6*3600e3),d=t.getUTCDay(),h=t.getUTCHours()+t.getUTCMinutes()/60;
+const o=d===0?h>=11&&h<16:h>=10&&h<17,e=document.getElementById('open');e.classList.toggle('on',o);e.querySelector('span').textContent=o?'Open now':'Closed now';
+document.querySelectorAll('#hrs [data-d]').forEach(r=>r.classList.toggle('today',r.dataset.d.split(',').includes(String(d))));
+})();
+</script>
+</body>
+</html>

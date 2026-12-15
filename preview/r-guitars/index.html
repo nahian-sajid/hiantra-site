@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3eee6">
+<title>R Guitars — concept</title>
+<style>
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--bg:#f3eee6;--card:#fffcf7;--ink:#1b1714;--muted:#6e665c;--line:#e3dbcf;--red:#c2362b;--red-d:#962519;--wood:#7b4a26;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.concept{background:var(--ink);color:#cbc3b7;font-size:12px;text-align:center;padding:8px 16px}.concept b{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{display:flex;align-items:center;gap:22px;height:78px}
+.logo{margin-right:auto;text-decoration:none;font:800 26px Outfit;letter-spacing:-.04em}.logo span{color:var(--red)}
+nav{display:flex;gap:24px;font-size:15px;font-weight:600;color:var(--muted)}nav a{text-decoration:none}nav a:hover{color:var(--ink)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--red);color:#fff;font:700 15px Inter;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 var(--red-d);transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--red-d)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+.hero{padding:40px 0 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+h1{font:700 clamp(50px,7vw,104px)/.9 Outfit;letter-spacing:-.045em;margin:0}
+h1 span{color:var(--red)}
+.hero p{font-size:19px;color:#4a433b;max-width:44ch;margin:0 0 24px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.pills span{padding:7px 13px;border-radius:999px;background:var(--card);box-shadow:0 1px 0 var(--line);font-weight:600;font-size:14px}
+
+/* neck */
+.bench{margin-top:34px;background:var(--ink);color:#f3eee6;border-radius:28px;padding:30px}
+.bench h2{color:#fff}
+.syms{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 20px}
+.sym{height:42px;padding:0 15px;border-radius:999px;border:1px solid #3b342d;background:#26211c;cursor:pointer;font-weight:600;font-size:14px;transition:transform .14s var(--ease),border-color .15s}
+.sym:active{transform:scale(.96)}.sym[aria-pressed=true]{border-color:#f0a99f;color:#f0a99f}
+.neck{width:100%;height:auto;display:block}
+.neck .z{transition:fill .25s,opacity .25s;fill:transparent}
+.neck .z.hot{fill:rgba(194,54,43,.45)}
+.neck .str{stroke:#d8d0c2;stroke-width:1.4}
+.neck .str.buzz{animation:buzz .08s linear infinite}
+@keyframes buzz{50%{transform:translateY(1.2px)}}
+.ans{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin-top:18px;background:#26211c;border-radius:18px;padding:18px 20px}
+.ans small{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#f0a99f}
+.ans h3{font:600 22px/1.2 Outfit;margin:4px 0}.ans p{margin:0;color:#cbc3b7;font-size:15px}
+
+section{padding:74px 0}
+h2{font:700 clamp(34px,4.4vw,56px)/1 Outfit;letter-spacing:-.035em;margin:0 0 12px}
+.sub{color:var(--muted);font-size:19px;max-width:54ch;margin:0 0 30px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border-radius:22px;padding:26px;box-shadow:0 2px 0 var(--line)}
+.card h3{font:700 22px Outfit;letter-spacing:-.02em;margin:0 0 8px}.card p{margin:0;color:#4a433b;font-size:15px}
+.k{font:800 40px/1 Outfit;letter-spacing:-.04em;color:var(--red);display:block;margin-bottom:12px}
+.inst{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.inst span{padding:10px 16px;border-radius:12px;background:var(--card);box-shadow:0 1px 0 var(--line);font-weight:700}
+.wood{background:var(--wood);color:#fff;border-radius:28px;padding:44px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;background-image:repeating-linear-gradient(92deg,rgba(255,255,255,.04) 0 3px,transparent 3px 11px)}
+.wood h2{color:#fff}.wood p{color:#f1e2d2;margin:0}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.box{background:var(--card);border-radius:22px;padding:28px;box-shadow:0 2px 0 var(--line)}
+.box a.r{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;font-weight:700;overflow-wrap:anywhere}.box a.r span{color:var(--muted);font-weight:400}
+.hrs div{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}.hrs div.today{color:var(--red);font-weight:800}
+.open{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:8px}.open i{width:9px;height:9px;border-radius:50%;background:#a59d92}.open.on i{background:#22a050}
+footer{padding:30px 0 46px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){
+ .wrap{padding:0 16px}nav{display:none}
+ .hero,.visit,.wood{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:1fr}
+ .bench,.wood{padding:22px}.ans{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="concept"><b>Concept redesign</b> by Hiantra for R Guitars. Not the official site.</div>
+<div class="wrap">
+<header>
+  <a class="logo" href="#"><span>R</span> Guitars</a>
+  <nav><a href="#bench">Repairs</a><a href="#lessons">Lessons</a><a href="#visit">Visit</a></nav>
+  <a class="btn" href="tel:4038379958">403-837-9958</a>
+</header>
+<div class="hero">
+  <h1>Set up once. <span>Covered for life.</span></h1>
+  <div>
+    <p>Guitar repair, setup, luthiery and lessons in central Calgary. Every setup and repair comes with a lifetime warranty, so you never pay to have the same work done twice.</p>
+    <div class="pills"><span>Walk-ins welcome</span><span>2 to 5 day turnaround</span><span>Same-day on request</span></div>
+    <a class="btn" href="#bench">What's it doing?</a>
+  </div>
+</div>
+
+<div class="bench" id="bench">
+  <h2>Tell us what you hear.</h2>
+  <div class="syms" role="group" aria-label="Symptom">
+    <button class="sym" data-k="buzz" aria-pressed="false">Fret buzz</button>
+    <button class="sym" data-k="action" aria-pressed="false">Hard to play</button>
+    <button class="sym" data-k="tune" aria-pressed="false">Won't stay in tune</button>
+    <button class="sym" data-k="elec" aria-pressed="false">Crackles or cuts out</button>
+    <button class="sym" data-k="bridge" aria-pressed="false">Bridge lifting</button>
+  </div>
+  <svg class="neck" viewBox="0 0 1100 220" role="img" aria-label="Diagram of a guitar neck and body with the problem area highlighted">
+    <rect x="0" y="70" width="110" height="80" rx="14" fill="#2b2520"/>
+    <g fill="#e9e2d5"><circle cx="30" cy="62" r="7"/><circle cx="60" cy="62" r="7"/><circle cx="90" cy="62" r="7"/><circle cx="30" cy="158" r="7"/><circle cx="60" cy="158" r="7"/><circle cx="90" cy="158" r="7"/></g>
+    <rect class="z" id="z-tune" x="0" y="50" width="110" height="120" rx="14"/>
+    <rect x="110" y="78" width="10" height="64" fill="#efe6d4"/>
+    <rect class="z" id="z-nut" x="104" y="70" width="22" height="80" rx="4"/>
+    <rect x="120" y="80" width="600" height="60" fill="#5b3a22"/>
+    <g fill="#c9c2b6">
+      <rect x="170" y="80" width="3" height="60"/><rect x="230" y="80" width="3" height="60"/><rect x="287" y="80" width="3" height="60"/><rect x="340" y="80" width="3" height="60"/><rect x="390" y="80" width="3" height="60"/><rect x="437" y="80" width="3" height="60"/><rect x="481" y="80" width="3" height="60"/><rect x="522" y="80" width="3" height="60"/><rect x="560" y="80" width="3" height="60"/><rect x="596" y="80" width="3" height="60"/><rect x="630" y="80" width="3" height="60"/><rect x="662" y="80" width="3" height="60"/><rect x="692" y="80" width="3" height="60"/>
+    </g>
+    <rect class="z" id="z-frets" x="120" y="74" width="600" height="72"/>
+    <path d="M720 40 C 820 0, 900 30, 960 60 C 1040 30, 1100 80, 1100 110 C 1100 140, 1040 190, 960 160 C 900 190, 820 220, 720 180 Z" fill="#a0612f"/>
+    <circle cx="790" cy="110" r="30" fill="#2b2520"/>
+    <rect x="930" y="84" width="16" height="52" rx="4" fill="#efe6d4"/>
+    <rect x="922" y="78" width="40" height="64" rx="8" fill="#3a2a1c"/>
+    <rect class="z" id="z-bridge" x="912" y="70" width="60" height="80" rx="10"/>
+    <g fill="#d8d0c2"><circle cx="1010" cy="150" r="9"/><circle cx="1040" cy="132" r="9"/></g>
+    <rect class="z" id="z-elec" x="992" y="116" width="70" height="52" rx="16"/>
+    <g id="strings"><line class="str" x1="110" y1="88" x2="940" y2="96"/><line class="str" x1="110" y1="98" x2="940" y2="102"/><line class="str" x1="110" y1="108" x2="940" y2="108"/><line class="str" x1="110" y1="118" x2="940" y2="114"/><line class="str" x1="110" y1="128" x2="940" y2="120"/><line class="str" x1="110" y1="138" x2="940" y2="126"/></g>
+  </svg>
+  <div class="ans" aria-live="polite"><div id="ans"><small>Pick a symptom</small><h3>We'll show you where we'd look first.</h3><p>Every guitar on our bench gets a full cleaning, tuner lubrication and fretboard oil.</p></div><a class="btn" id="mail" href="mailto:srozitis@yahoo.com?subject=Guitar%20repair">Email about it</a></div>
+</div>
+</div>
+
+<section><div class="wrap">
+  <h2>What a setup here includes.</h2>
+  <p class="sub">A guitar doesn't arrive set up from the factory. Ours are, and they stay that way.</p>
+  <div class="grid3">
+    <div class="card"><span class="k">0.003″</span><h3>Levelled frets</h3><p>Every setup includes frets levelled, mirror polished, and smooth dressed fret ends at no extra charge.</p></div>
+    <div class="card"><span class="k">Lifetime</span><h3>Warranty on the work</h3><p>Setups and repairs are covered for life. Quoted at a shop rate of $224 an hour.</p></div>
+    <div class="card"><span class="k">2–5 days</span><h3>Turnaround</h3><p>Emergency or same-day service is available by request, at no extra charge.</p></div>
+  </div>
+  <p class="sub" style="margin:40px 0 0">Not just guitars:</p>
+  <div class="inst"><span>Acoustic &amp; electric</span><span>Bass</span><span>Banjo</span><span>Ukulele</span><span>Mandolin</span><span>Bouzouki</span><span>Violin</span><span>Dobro</span></div>
+</div></section>
+
+<section id="lessons" style="padding-top:0"><div class="wrap">
+  <div class="wood">
+    <div><h2>Building your own? Start with the wood.</h2><p>Calgary's largest selection of tone woods for building acoustic guitars, all air dried in Calgary for a minimum of 10 years. Luthiery and full wood shop services, plus guitar and bass lessons for every level.</p></div>
+    <a class="btn" href="tel:4038379958" style="justify-self:start">Call about luthiery or lessons</a>
+  </div>
+</div></section>
+
+<section id="visit" style="padding-top:0"><div class="wrap visit">
+  <div class="box">
+    <h2 style="font-size:36px">Walk in, no appointment needed</h2>
+    <a class="r" href="https://www.google.com/maps/search/?api=1&amp;query=116+21+Ave+NE+Calgary" target="_blank" rel="noopener">116 21 Ave NE <span>Map</span></a>
+    <a class="r" href="tel:4038379958">403-837-9958 <span>Call</span></a>
+    <a class="r" href="mailto:srozitis@yahoo.com">srozitis@yahoo.com <span>Email</span></a>
+  </div>
+  <div class="box hrs" id="hrs">
+    <div class="open" id="open"><i></i><span>Checking…</span></div>
+    <div data-d="1,2,3,4,5"><span>Monday to Friday</span><span>10 am to 7 pm</span></div>
+    <div data-d="6"><span>Saturday</span><span>10 am to 4 pm</span></div>
+    <div data-d="0"><span>Sunday</span><span>Closed</span></div>
+  </div>
+</div></section>
+<div class="wrap"><footer><span>R Guitars · Repair, setup &amp; lessons in Calgary</span><span>Concept by Hiantra</span></footer></div>
+
+<script>
+(()=>{
+const A={buzz:['Frets','Usually uneven frets or a setup that needs adjusting','We level, polish and dress the frets as part of every setup.',['frets'],true],
+action:['Setup','Strings too high off the fretboard','A proper setup gets the action where it should be, with frets levelled to 0.003″.',['frets','nut'],false],
+tune:['Nut and tuners','Often the nut, or tuners that need attention','Nut and saddle replacement is one of our common repairs, and every guitar gets its tuners lubricated.',['nut','tune'],false],
+elec:['Electronics','Pots, switches or pickups','Pickup swaps and installs, volume and tone pots, toggle switches and more.',['elec'],false],
+bridge:['Bridge','Acoustic bridge pulling up','Neck and bridge re-glueing on acoustics. Bring it in before it gets worse.',['bridge'],false]};
+const ans=document.getElementById('ans'),mail=document.getElementById('mail'),strs=document.querySelectorAll('.str');
+document.querySelectorAll('.sym').forEach(b=>b.addEventListener('click',()=>{const a=A[b.dataset.k];
+ document.querySelectorAll('.sym').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ ['tune','nut','frets','bridge','elec'].forEach(z=>document.getElementById('z-'+z).classList.toggle('hot',a[3].includes(z)));
+ strs.forEach(s=>s.classList.toggle('buzz',a[4]));
+ ans.innerHTML=`<small>${a[0]}</small><h3>${a[1]}</h3><p>${a[2]}</p>`;
+ mail.href='mailto:srozitis@yahoo.com?subject='+encodeURIComponent('Repair: '+b.textContent)+'&body='+encodeURIComponent('Instrument and model:\nWhat it\'s doing: '+b.textContent+'\n');
+}));
+const n=new Date(Date.now()-6*3600e3),d=n.getUTCDay(),h=n.getUTCHours()+n.getUTCMinutes()/60;
+const c=d>=1&&d<=5?19:d===6?16:0,o=c&&h>=10&&h<c,e=document.getElementById('open');e.classList.toggle('on',o);e.querySelector('span').textContent=o?'Open now':'Closed now';
+document.querySelectorAll('#hrs [data-d]').forEach(r=>r.classList.toggle('today',r.dataset.d.split(',').includes(String(d))));
+})();
+</script>
+</body>
+</html>

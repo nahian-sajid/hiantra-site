@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#efebe3">
+<title>Mighty Bull Taxidermy — concept</title>
+<style>
+@font-face{font-family:'Barlow Condensed';src:url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Barlow Condensed';src:url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/barlow-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/barlow-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+:root{--bg:#efebe3;--card:#faf8f3;--ink:#1f1c17;--muted:#6b655a;--line:#ddd6c8;--rust:#9a4f21;--rust-d:#723812;--olive:#4b5236;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.55 Barlow,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--rust);outline-offset:3px}img{display:block;max-width:100%}
+.concept{background:var(--ink);color:#cdc6b8;font-size:12px;text-align:center;padding:8px 16px}.concept b{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{display:flex;align-items:center;gap:22px;height:76px}
+.logo{margin-right:auto;text-decoration:none;font:700 26px/1 'Barlow Condensed';text-transform:uppercase;letter-spacing:.02em}.logo span{color:var(--rust)}
+nav{display:flex;gap:24px;font:600 16px 'Barlow Condensed';letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}nav a{text-decoration:none}nav a:hover{color:var(--ink)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 22px;border-radius:12px;border:0;background:var(--rust);color:#fff;font:700 18px 'Barlow Condensed';letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 var(--rust-d);transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--rust-d)}
+.btn.dark{background:var(--ink);box-shadow:0 3px 0 #000}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:46px;align-items:center;padding:20px 0 60px}
+.tag{font:700 15px 'Barlow Condensed';letter-spacing:.12em;text-transform:uppercase;color:var(--rust)}
+h1{font:700 clamp(58px,8vw,124px)/.85 'Barlow Condensed';text-transform:uppercase;margin:10px 0 0}
+.hero p{font-size:20px;color:#47413a;max-width:40ch;margin:20px 0 26px}
+.hero img{border-radius:24px;width:100%;aspect-ratio:1.13;object-fit:cover;background:#fff}
+
+section{padding:74px 0}
+h2{font:700 clamp(42px,5.4vw,72px)/.9 'Barlow Condensed';text-transform:uppercase;margin:0 0 14px}
+.sub{color:var(--muted);font-size:20px;max-width:52ch;margin:0 0 30px}
+
+/* mount picker */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--card);box-shadow:0 2px 0 var(--line);cursor:pointer;font:700 17px 'Barlow Condensed';letter-spacing:.05em;text-transform:uppercase;transition:transform .14s var(--ease)}
+.tab:active{transform:scale(.96)}.tab[aria-selected=true]{background:var(--ink);color:#fff;box-shadow:0 2px 0 #000}
+.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.wall figure{margin:0;border-radius:18px;overflow:hidden;background:#fff;height:330px;opacity:0;transform:translateY(10px);animation:in .45s var(--ease) forwards}
+.wall figure:nth-child(2){animation-delay:.06s}.wall figure:nth-child(3){animation-delay:.12s}
+@keyframes in{to{opacity:1;transform:none}}
+.wall img{width:100%;height:100%;object-fit:cover}
+.note{margin-top:16px;color:var(--muted);font-size:16px}
+
+/* drop-off checklist */
+.drop{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:var(--card);border-radius:24px;padding:30px;box-shadow:0 2px 0 var(--line)}
+.panel h3{font:700 30px/1 'Barlow Condensed';text-transform:uppercase;margin:0 0 16px}
+.check{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line);cursor:pointer}
+.check input{appearance:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--ink);flex:none;margin:2px 0 0;display:grid;place-items:center;cursor:pointer;transition:background .15s}
+.check input:checked{background:var(--olive);border-color:var(--olive)}
+.check input:checked::after{content:"";width:8px;height:14px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.check b{display:block}.check span{color:var(--muted);font-size:16px}
+.ready{margin-top:16px;padding:14px 16px;border-radius:14px;background:#ebe6db;font-weight:600;transition:background .2s}
+.ready.ok{background:#dfe6cf;color:#2f3a19}
+.field li{margin-bottom:10px}.field ul{padding-left:20px;margin:0}
+.cwd{background:var(--olive);color:#fff;border-radius:24px;padding:30px;margin-top:18px}
+.cwd b{font:700 34px/1 'Barlow Condensed';text-transform:uppercase;display:block;margin-bottom:6px}.cwd p{margin:0;color:#e3e7d6}
+
+.visit{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.vbox{background:var(--card);border-radius:24px;padding:30px;box-shadow:0 2px 0 var(--line)}
+.vbox a.r{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;font-weight:600;overflow-wrap:anywhere}.vbox a.r span{color:var(--muted);font-weight:400}
+footer{padding:30px 0 46px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){
+ .wrap{padding:0 16px}nav{display:none}
+ .hero,.drop,.visit{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:1fr 1fr}.wall figure{height:220px}
+ .panel,.vbox{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.wall figure{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="concept"><b>Concept redesign</b> by Hiantra for Mighty Bull Taxidermy. Not the official site.</div>
+<div class="wrap">
+<header>
+  <a class="logo" href="#">Mighty <span>Bull</span></a>
+  <nav><a href="#work">Our work</a><a href="#dropoff">Drop-off</a><a href="#visit">Visit</a></nav>
+  <a class="btn" href="tel:4035540672">403-554-0672</a>
+</header>
+<div class="hero">
+  <div>
+    <div class="tag">Taxidermy · Northeast Calgary</div>
+    <h1>Your first stop out of the field.</h1>
+    <p>Game heads, life-size mounts, birds, European mounts, rugs and custom habitat. Every trophy gets personal attention, built to be anatomically accurate and one of a kind.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="tel:4035540672">Call for pricing</a><a class="btn dark" href="#dropoff">Before you drop off</a></div>
+  </div>
+  <img src="img/moose.webp" alt="Moose shoulder mount by Mighty Bull Taxidermy">
+</div>
+</div>
+
+<section id="work" style="padding-top:20px"><div class="wrap">
+  <h2>From the shop</h2>
+  <div class="tabs" role="tablist" aria-label="Mount type">
+    <button class="tab" role="tab" aria-selected="true" data-t="heads">Game heads</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="birds">Birds</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="life">Life size</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="euro">European &amp; skulls</button>
+  </div>
+  <div class="wall" id="wall" role="tabpanel"></div>
+  <p class="note">More photos on our Instagram and Facebook.</p>
+</div></section>
+
+<section id="dropoff" style="padding-top:0"><div class="wrap">
+  <h2>Ready to drop off?</h2>
+  <p class="sub">Proper licensing and paperwork is required at the time you bring anything in. Tick off what you've got.</p>
+  <div class="drop">
+    <div class="panel">
+      <h3>Bring with you</h3>
+      <label class="check"><input type="checkbox"><div><b>WIN number</b><span>Your Wildlife Identification Number.</span></div></label>
+      <label class="check"><input type="checkbox"><div><b>Tag number</b><span>From the tag on your animal.</span></div></label>
+      <label class="check"><input type="checkbox"><div><b>Licensing and paperwork</b><span>Special permits are required for found dead wildlife.</span></div></label>
+      <div class="ready" id="ready" aria-live="polite">3 things left before drop-off.</div>
+    </div>
+    <div>
+      <div class="panel field">
+        <h3>Field care</h3>
+        <ul>
+          <li><b>Game heads:</b> make straight cuts from under the skin, and cut the cape well behind the front legs.</li>
+          <li><b>Life size:</b> same cuts. Keep it cool, freeze it, or bring it in as soon as possible.</li>
+        </ul>
+      </div>
+      <div class="cwd"><b>Free CWD head submission</b><p>For our customers. Ask when you drop off.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="visit" style="padding-top:0"><div class="wrap visit">
+  <div class="vbox">
+    <h2 style="font-size:46px">Call to arrange a drop-off</h2>
+    <a class="r" href="tel:4035540672">403-554-0672 <span>Call</span></a>
+    <a class="r" href="mailto:mightybull@mbtaxidermy.com">mightybull@mbtaxidermy.com <span>Email</span></a>
+    <a class="r" href="https://www.google.com/maps/search/?api=1&amp;query=1715+62+St+NE+Calgary" target="_blank" rel="noopener">1715 62 Street NE, Calgary <span>Map</span></a>
+  </div>
+  <div class="vbox"><h3 style="font:700 30px/1 'Barlow Condensed';text-transform:uppercase;margin:0 0 12px">What we mount</h3><p style="margin:0;color:var(--muted)">Game heads · Life sized · Birds · European mounts and skulls · Rugs and custom rugs · Custom rock and habitat. Please call for current pricing.</p></div>
+</div></section>
+<div class="wrap"><footer><span>Mighty Bull Taxidermy · Calgary, Alberta</span><span>Concept by Hiantra</span></footer></div>
+
+<script>
+(()=>{
+const S={heads:[['moose','Moose shoulder mount'],['muley','Mule deer shoulder mount'],['owl-shop','Great horned owl in the shop']],
+birds:[['owl','Great horned owl on driftwood'],['pheasant','Ring-necked pheasant'],['owl-shop','Great horned owl']],
+life:[['weasel','Long-tailed weasel on a rock base'],['skunk','Skunk on a habitat base'],['pheasant','Pheasant mount']],
+euro:[['euro-deer','European mount with antlers'],['moose-euro','Moose European mount'],['bear-skull','Bear skull on a hide']]};
+const wall=document.getElementById('wall');
+function show(t){wall.innerHTML=S[t].map(([f,a])=>`<figure><img src="img/${f}.webp" alt="${a}"></figure>`).join('');}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));show(b.dataset.t)}));show('heads');
+const boxes=[...document.querySelectorAll('.check input')],r=document.getElementById('ready');
+boxes.forEach(b=>b.addEventListener('change',()=>{const left=boxes.filter(x=>!x.checked).length;r.classList.toggle('ok',!left);r.textContent=left?`${left} thing${left>1?'s':''} left before drop-off.`:'All set. Call 403-554-0672 to arrange your drop-off.'}));
+})();
+</script>
+</body>
+</html>
