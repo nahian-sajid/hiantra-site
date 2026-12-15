@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e3433">
+<title>Appliance Service YYC — concept</title>
+<style>
+@font-face{font-family:DM;src:url(fonts/dm-sans-latin-wght-normal.woff2) format('woff2');font-weight:100 1000;font-display:swap}
+@font-face{font-family:Serif;src:url(fonts/instrument-serif-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Serif;font-style:italic;src:url(fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-display:swap}
+:root{--deep:#0e3433;--deep2:#164644;--lime:#d4f36b;--paper:#f3f1ea;--ink:#0f1a19;--muted:#5d6b69;--line:#dcd9cf;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--paper);color:var(--ink);font:450 16px/1.55 DM,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button,input{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.concept{background:#081f1e;color:#a9bdbb;font-size:12px;text-align:center;padding:8px 16px}.concept b{color:#fff;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.top{background:var(--deep);color:#fff;padding-bottom:110px}
+header{display:flex;align-items:center;gap:18px;height:76px}
+.logo{margin-right:auto;text-decoration:none;font-weight:700;letter-spacing:-.01em;font-size:18px}
+.logo em{font:italic 400 22px Serif;color:var(--lime);margin-left:2px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:24px;border:0;background:var(--lime);color:var(--ink);font-weight:650;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .16s var(--ease),filter .2s}
+.btn:hover{filter:brightness(.95)}.btn:active{transform:scale(.97)}.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.4)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:end;padding-top:48px}
+h1{margin:0;font:400 clamp(52px,7.2vw,104px)/.92 Serif;letter-spacing:-.01em}
+h1 em{color:var(--lime)}
+.lead{font-size:19px;color:#c9d6d4;max-width:34ch;margin:22px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.week{background:var(--deep2);border-radius:24px;padding:22px}
+.week .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.week .head b{font-size:15px}.week .head span{font-size:13px;color:#a9bdbb}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.days div{display:grid;justify-items:center;gap:6px;padding:12px 0;border-radius:14px;background:rgb(255 255 255/.06);font-size:12px;color:#c9d6d4;opacity:0;transform:translateY(10px);animation:up .5s var(--ease) forwards;animation-delay:calc(var(--i) * 60ms + .2s)}
+.days div b{font-size:18px;color:#fff}
+.days div.today{background:var(--lime);color:var(--ink)}.days div.today b{color:var(--ink)}
+@keyframes up{to{opacity:1;transform:none}}
+.live{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgb(212 243 107/.2)}
+.live.closed i{background:#e8a38d;box-shadow:0 0 0 4px rgb(232 163 141/.2)}
+
+/* brand finder */
+.finder{position:relative;margin-top:-80px;background:#fff;border-radius:28px;padding:32px;box-shadow:0 30px 70px -40px rgb(10 40 38/.55)}
+.finder .q{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.finder h2{margin:0;font:400 clamp(30px,3.6vw,46px)/1 Serif}
+.finder h2 em{font-style:italic}
+.search{position:relative}
+.search input{width:min(360px,100%);height:56px;border-radius:28px;border:1.5px solid var(--line);padding:0 20px 0 48px;font-size:17px;background:var(--paper);transition:border-color .2s,background .2s}
+.search input:focus{outline:none;border-color:var(--deep);background:#fff}
+.search svg{position:absolute;left:18px;top:50%;translate:0 -50%;width:18px;stroke:var(--muted);fill:none;stroke-width:2}
+.answer{min-height:44px;margin:18px 0 6px;font-size:20px;font-weight:600;display:flex;align-items:center;gap:10px}
+.answer .tick{width:0;margin-right:-10px;overflow:hidden;height:28px;transition:transform .35s cubic-bezier(.34,1.56,.64,1),width .25s var(--ease),margin .25s var(--ease);border-radius:50%;background:var(--lime);display:grid;place-items:center;transform:scale(0);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.answer.yes .tick{transform:scale(1);width:28px;margin-right:0}
+.answer .tick svg{width:15px;stroke:var(--ink);stroke-width:3;fill:none}
+.brands{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.brands li{padding:10px 16px;border-radius:22px;background:var(--paper);font-weight:600;font-size:15px;transition:opacity .25s var(--ease),transform .25s var(--ease),background .2s,color .2s}
+.brands li.off{opacity:.18;transform:scale(.94)}
+.brands li.hit{background:var(--deep);color:var(--lime)}
+.types{display:flex;flex-wrap:wrap;gap:8px 20px;margin:22px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none;color:var(--muted);font-size:15px}
+.types b{color:var(--ink)}
+
+section{padding:88px 0 0}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+h2.sec{margin:0;font:400 clamp(38px,4.6vw,64px)/.98 Serif}
+h2.sec em{font-style:italic;color:var(--deep2)}
+.fee{display:flex;align-items:baseline;gap:14px;margin-top:26px;padding:22px 24px;border-radius:22px;background:var(--deep);color:#fff}
+.fee b{font:400 64px/1 Serif;color:var(--lime)}
+.fee span{color:#c9d6d4}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{background:#fff;border-radius:20px;padding:22px}
+.item h3{margin:0 0 6px;font-size:18px}.item p{margin:0;color:var(--muted);font-size:15px}
+.item .n{font:italic 400 28px/1 Serif;color:var(--deep2);display:block;margin-bottom:12px}
+.area{columns:3;column-gap:24px;margin:22px 0 0;padding:0;list-style:none}
+.area li{padding:8px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.area li:first-child{font-weight:700}
+.note{margin-top:14px;font-size:14px;color:var(--muted)}
+.end{margin:96px 0 0;background:var(--deep);color:#fff;padding:64px 0}
+.end .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px}
+.end h2{margin:0;font:400 clamp(40px,5vw,72px)/.95 Serif}.end h2 em{color:var(--lime)}
+.end p{margin:12px 0 0;color:#c9d6d4}
+footer{background:#081f1e;color:#7f9896;font-size:13px}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:20px 28px}
+@media (max-width:960px){.hero,.split{grid-template-columns:1fr}.finder .q{grid-template-columns:1fr}.area{columns:2}}
+@media (max-width:560px){.wrap{padding:0 18px}.finder{padding:22px}.list{grid-template-columns:1fr}.days div b{font-size:15px}.week{padding:16px}.days{gap:4px}header .btn.line{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.days div{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="concept"><b>Concept redesign</b> by Hiantra for Appliance Service YYC. Not the official site.</div>
+<div class="top">
+  <div class="wrap">
+    <header>
+      <a class="logo" href="#">Appliance Service <em>yyc</em></a>
+      <a class="btn line" href="#brand">Do you fix my brand?</a>
+      <a class="btn" href="tel:+14032559647">403-255-9647</a>
+    </header>
+    <div class="hero">
+      <div>
+        <h1>Fixed this week, <em>seven days</em> a week.</h1>
+        <p class="lead">Licensed, factory-trained technicians for fridges, ovens, washers, dryers and more. Same-day or next-day service where possible.</p>
+        <div class="cta"><a class="btn" href="tel:+14032559647">Book a repair</a><a class="btn line" href="#brand">Check your brand</a></div>
+      </div>
+      <div class="week" aria-label="Opening hours">
+        <div class="head"><b>Open every day</b><span>9:00am – 5:30pm</span></div>
+        <div class="days" id="days"></div>
+        <div class="live" id="live"><i></i><span>Checking</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="finder" id="brand">
+    <div class="q">
+      <h2>What brand is it? <em>We probably fix it.</em></h2>
+      <label class="search"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Search brands</span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Type a brand, like Bosch" autocomplete="off"></label>
+    </div>
+    <div class="answer" id="ans"><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"/></svg></span><span id="ansText">30 brands, all makes and models.</span></div>
+    <ul class="brands" id="brands"></ul>
+    <ul class="types"><li><b>We repair:</b></li><li>Fridges</li><li>Freezers</li><li>Ovens &amp; stoves</li><li>Washers</li><li>Dryers</li><li>Dishwashers</li><li>Microwaves</li><li>Air conditioners</li></ul>
+  </div>
+
+  <section class="split">
+    <div>
+      <h2 class="sec">Clear price <em>before</em> we start.</h2>
+      <div class="fee"><b>$95</b><span>diagnostic fee to find out exactly what's wrong</span></div>
+      <p class="note">Cash and major credit cards accepted.</p>
+    </div>
+    <div class="list">
+      <div class="item"><span class="n">i.</span><h3>Licensed and insured</h3><p>Fully licensed, insured and certified to fix all brands.</p></div>
+      <div class="item"><span class="n">ii.</span><h3>Factory trained</h3><p>Factory-trained technicians who pass background and security screening.</p></div>
+      <div class="item"><span class="n">iii.</span><h3>Parts on board</h3><p>Our vehicles carry about 99% of common replacement parts.</p></div>
+      <div class="item"><span class="n">iv.</span><h3>Condo repairs</h3><p>We handle appliance repair in condos too.</p></div>
+    </div>
+  </section>
+
+  <section class="split">
+    <div>
+      <h2 class="sec">Calgary and <em>all around it.</em></h2>
+      <p class="note">#2, 5708 1st Street SE, Calgary, AB T2H 2W9</p>
+    </div>
+    <div>
+      <ul class="area" id="area"></ul>
+      <p class="note">Towns outside Calgary have a mileage charge.</p>
+    </div>
+  </section>
+</main>
+
+<div class="end"><div class="wrap"><div><h2>Something broken? <em>Call us.</em></h2><p>403-255-9647 · Monday to Sunday, 9:00am to 5:30pm</p></div><a class="btn" href="tel:+14032559647">Book a repair</a></div></div>
+<footer><div class="wrap"><span>Appliance Service YYC · Calgary, Alberta</span><span>Concept by Hiantra</span></div></footer>
+
+<script>
+(()=>{
+const BR=['AEG','Admiral','Amana','Beaumark','Blomberg','Bosch','Dacor','Electrolux','Fisher & Paykel','Frigidaire','GE','Hotpoint','Inglis','Jenn-Air','Kenmore','KitchenAid','LG','Magic Chef','Maytag','Miele','Moffat','Roper','Samsung','Sub Zero','Tappan','Thermador','Viking','Westinghouse','Whirlpool','Wolf'];
+const ul=document.getElementById('brands');ul.innerHTML=BR.map(b=>`<li>${b.replace('&','&amp;')}</li>`).join('');
+const lis=[...ul.children],q=document.getElementById('q'),ans=document.getElementById('ans'),txt=document.getElementById('ansText');
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+q.addEventListener('input',()=>{
+  const v=norm(q.value);let hits=[];
+  lis.forEach((li,i)=>{const m=!v||norm(BR[i]).includes(v);li.classList.toggle('off',!m);li.classList.toggle('hit',!!v&&m);if(v&&m)hits.push(BR[i])});
+  const exact=hits.length===1||hits.some(h=>norm(h)===v);
+  ans.classList.toggle('yes',!!v&&hits.length>0);
+  if(!v)txt.textContent='30 brands, all makes and models.';
+  else if(hits.length&&exact)txt.textContent=`Yes, we fix ${hits.find(h=>norm(h)===v)||hits[0]}.`;
+  else if(hits.length)txt.textContent=`Yes: ${hits.slice(0,3).join(', ')}${hits.length>3?'…':''}`;
+  else txt.textContent='Not on our list, but call us. We’re certified to fix all brands.';
+});
+const D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Edmonton'})),d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+document.getElementById('days').innerHTML=[1,2,3,4,5,6,0].map((i,k)=>`<div style="--i:${k}" class="${i===d?'today':''}">${D[i]}<b>${i===d?'•':'✓'}</b></div>`).join('');
+const open=h>=9&&h<17.5,live=document.getElementById('live');
+live.lastElementChild.textContent=open?'Open now, until 5:30pm today':'Closed now, open tomorrow at 9:00am';live.classList.toggle('closed',!open);
+const A=['Calgary','Airdrie','Chestermere','Cochrane','Foothills','Okotoks','High River','Rocky View County','Langdon','Strathmore','Bearspaw','Springbank','Turner Valley','Black Diamond','Balzac','Bragg Creek','Redwood Meadows','De Winton'];
+document.getElementById('area').innerHTML=A.map(a=>`<li>${a}</li>`).join('');
+})();
+</script>
+</body>
+</html>

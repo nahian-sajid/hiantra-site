@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f3ec">
+<title>Express Appliance Repair — concept</title>
+<style>
+@font-face{font-family:Brico;src:url(fonts/bricolage-grotesque-latin-wght-normal.woff2) format('woff2');font-weight:200 800;font-display:swap}
+:root{--bg:#f6f3ec;--card:#fff;--ink:#17191e;--muted:#5f625f;--line:#e2ddd2;--red:#e4472b;--red-d:#c23519;--soft:#fbe3dc;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:450 16px/1.5 Brico,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.concept{background:var(--ink);color:#cfd0cc;font-size:12px;text-align:center;padding:8px 16px}.concept b{color:#fff;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{display:flex;align-items:center;gap:20px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.02em}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--red);display:grid;place-items:center}
+.logo i svg{width:16px}
+.logo span{font-weight:450;color:var(--muted)}
+nav a{font-size:15px;text-decoration:none;padding:8px 10px;border-radius:8px}nav a:hover{background:#ebe6dc}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--ink);color:#fff;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .16s var(--ease),background .2s}
+.btn:active{transform:scale(.97)}.btn.red{background:var(--red)}.btn.red:hover{background:var(--red-d)}.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn svg{width:17px}
+
+.hero{display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:start;padding:40px 0 72px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:20px;background:#e3f1e6;color:#1f6b35}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 0 currentColor;animation:ping 2s infinite}
+.status.closed{background:#efe7e2;color:#8a4b2b}.status.closed::before{animation:none}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgb(31 107 53/.45)}70%{box-shadow:0 0 0 8px rgb(31 107 53/0)}100%{box-shadow:0 0 0 0 rgb(31 107 53/0)}}
+h1{font-size:clamp(44px,6vw,78px);line-height:.95;letter-spacing:-.035em;font-weight:750;margin:18px 0 18px}
+h1 em{font-style:normal;color:var(--red)}
+.lead{font-size:19px;line-height:1.5;color:#3b3d3b;max-width:30ch;margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:30px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.facts li{display:flex;align-items:center;gap:7px}.facts li::before{content:"";width:6px;height:6px;border-radius:2px;background:var(--red)}
+
+/* the fixer */
+.fixer{background:var(--card);border-radius:24px;padding:22px;box-shadow:0 1px 0 var(--line),0 24px 60px -30px rgb(30 20 10/.35)}
+.fixer h2{font-size:15px;font-weight:600;margin:0 0 14px;display:flex;justify-content:space-between;color:var(--muted)}
+.fixer h2 b{color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.tile{display:grid;justify-items:center;gap:6px;padding:12px 4px 10px;border:0;border-radius:14px;background:#f3f0ea;cursor:pointer;font-size:12.5px;font-weight:600;transition:background .2s,transform .16s var(--ease)}
+.tile svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tile:hover{background:#ebe6dc}.tile:active{transform:scale(.96)}
+.tile[aria-pressed=true]{background:var(--ink);color:#fff}
+.stage{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;margin-top:18px;padding:18px;border-radius:18px;background:var(--soft)}
+.art{position:relative;height:190px;display:grid;place-items:center}
+.art svg{width:130px;height:auto;overflow:visible;transition:opacity .2s var(--ease),transform .25s var(--ease),filter .2s}
+.art.swap svg{opacity:0;transform:scale(.9);filter:blur(4px)}
+.sym h3{margin:0 0 4px;font-size:22px;letter-spacing:-.02em}
+.sym p{margin:0 0 12px;font-size:14px;color:#6a4a40}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:0;border-radius:20px;padding:8px 12px;background:#fff;font-size:13.5px;font-weight:550;cursor:pointer;transition:background .2s,color .2s,transform .16s var(--ease)}
+.chip:active{transform:scale(.96)}.chip[aria-pressed=true]{background:var(--red);color:#fff}
+.msg{margin-top:16px;display:grid;gap:10px}
+.msg label{font-size:13px;font-weight:600;color:var(--muted)}
+.msg output{display:block;padding:14px 16px;border-radius:14px;background:#f3f0ea;font-size:15.5px;line-height:1.45;min-height:52px}
+.msg .row{display:flex;gap:8px;flex-wrap:wrap}
+.urgent{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:13.5px;color:var(--muted)}
+.urgent input{accent-color:var(--red);width:18px;height:18px;margin:1px 0 0}
+
+/* animated bits inside appliance art */
+.spin{transform-origin:65px 108px;animation:spin 1.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wob{animation:wob .5s ease-in-out infinite alternate}@keyframes wob{to{transform:translateX(2px) rotate(.6deg)}}
+.heat path{animation:rise 1.6s ease-in-out infinite}.heat path:nth-child(2){animation-delay:.3s}.heat path:nth-child(3){animation-delay:.6s}
+@keyframes rise{0%{opacity:0;transform:translateY(6px)}40%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+.drip{animation:drip 1.3s ease-in infinite}.drip:nth-child(2){animation-delay:.45s}.drip:nth-child(3){animation-delay:.9s}
+@keyframes drip{0%{opacity:0;transform:translateY(-4px)}20%{opacity:1}100%{opacity:0;transform:translateY(16px)}}
+.flame{transform-origin:center bottom;animation:flick .35s ease-in-out infinite alternate}@keyframes flick{to{transform:scaleY(.8) scaleX(1.06)}}
+.frost{animation:tw 2s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}
+
+/* sections */
+section.band{padding:72px 0;border-top:1px solid var(--line)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border-radius:20px;padding:24px;box-shadow:0 1px 0 var(--line)}
+.card h3{margin:14px 0 6px;font-size:21px;letter-spacing:-.02em}.card p{margin:0;color:var(--muted)}
+.card .ic{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--red)}
+.card .ic svg{width:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h2.big{font-size:clamp(32px,4vw,52px);line-height:1;letter-spacing:-.03em;margin:0 0 28px;max-width:16ch}
+.area{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center}
+.towns{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.towns li{padding:10px 14px;border-radius:12px;background:#fff;box-shadow:0 1px 0 var(--line);font-weight:550;opacity:0;transform:translateY(8px)}
+.towns.in li{animation:pop .5s var(--ease) forwards;animation-delay:calc(var(--i)*45ms)}
+@keyframes pop{to{opacity:1;transform:none}}
+.towns li:first-child{background:var(--ink);color:#fff}
+.hours{display:grid;gap:0;margin-top:20px;max-width:360px}
+.hours div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.hours div.today{font-weight:700}
+.end{background:var(--ink);color:#fff;border-radius:28px;padding:44px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;margin:72px 0 40px}
+.end h2{margin:0;font-size:clamp(30px,4vw,48px);letter-spacing:-.03em;line-height:1}
+.end p{margin:8px 0 0;color:#b9bab5}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:0 0 40px;font-size:13px;color:var(--muted)}
+.ru{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;margin-top:22px;padding:6px 10px;border-radius:8px;background:#ebe6dc}
+
+@media (max-width:960px){.hero,.area{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}nav{display:none}}
+@media (max-width:560px){.wrap{padding:0 18px}.tiles{grid-template-columns:repeat(3,1fr)}.stage{grid-template-columns:1fr}.art{height:150px}.end{padding:28px}header .btn span{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.towns li{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="concept"><b>Concept redesign</b> by Hiantra for Express Appliance Repair. Not the official site.</div>
+<div class="wrap">
+<header>
+  <a class="logo" href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></i>Express <span>Appliance Repair</span></a>
+  <nav><a href="#fix">What's broken</a><a href="#why">Why us</a><a href="#area">Area &amp; hours</a></nav>
+  <a class="btn red" href="sms:+15873196799"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg><span>Text 587 319 6799</span></a>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <span class="status" id="status">Checking hours</span>
+    <h1>Broken appliance? <em>We come to you.</em></h1>
+    <p class="lead">In-home appliance repair across Calgary and area. Family operated, with free estimates and honest pricing.</p>
+    <div class="cta">
+      <a class="btn red" href="#fix">Tell us what's wrong</a>
+      <a class="btn ghost" href="tel:+15873196799">Call 587 319 6799</a>
+    </div>
+    <ul class="facts"><li>Free estimates</li><li>Evenings and weekends</li><li>Common parts on the van</li></ul>
+    <span class="ru">Мы говорим по-русски · We speak Russian</span>
+  </div>
+
+  <div class="fixer" id="fix">
+    <h2><b>What's acting up?</b><span>Tap one</span></h2>
+    <div class="tiles" id="tiles"></div>
+    <div class="stage">
+      <div class="art" id="art"></div>
+      <div class="sym"><h3 id="symTitle"></h3><p>What is it doing?</p><div class="chips" id="chips"></div></div>
+    </div>
+    <div class="msg">
+      <label for="out">Your message (we'll reply with a time)</label>
+      <output id="out"></output>
+      <div class="row">
+        <a class="btn red" id="sms" href="#">Text it</a>
+        <a class="btn ghost" id="mail" href="#">Email it</a>
+      </div>
+      <label class="urgent"><input type="checkbox" id="urg"> It's urgent, like a washer that's flooding. We offer high priority repairs.</label>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why">
+  <h2 class="big">One visit, done right.</h2>
+  <div class="grid3">
+    <article class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></div><h3>Parts in the van</h3><p>Technicians carry common parts with them. Anything missing gets sourced as soon as possible.</p></article>
+    <article class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></div><h3>Evenings and weekends</h3><p>Open six days a week, with visits in the evening and on Saturdays.</p></article>
+    <article class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17 20 6"/></svg></div><h3>Free estimates</h3><p>Know what it'll take before the work starts. Honest pricing, no surprises.</p></article>
+  </div>
+  <div class="grid3" style="margin-top:16px">
+    <article class="card"><h3 style="margin-top:0">Fridges &amp; freezers</h3><p>Not cooling, leaking, noisy.</p></article>
+    <article class="card"><h3 style="margin-top:0">Washers &amp; dryers</h3><p>Won't spin, won't drain, no heat.</p></article>
+    <article class="card"><h3 style="margin-top:0">Ovens, cooktops, dishwashers</h3><p>Ranges, stoves and cooktops, plus dishwashers that won't clean or drain.</p></article>
+  </div>
+  <p style="margin:24px 0 0;color:var(--muted)">Managing rentals? We work with property managers too.</p>
+</section>
+
+<section class="band area" id="area">
+  <div>
+    <h2 class="big" style="margin-bottom:12px">Calgary and the towns around it.</h2>
+    <div class="hours" id="hours"></div>
+  </div>
+  <ul class="towns" id="towns"></ul>
+</section>
+
+<div class="end">
+  <div><h2>Tell us what's broken.</h2><p>Call or text 587 319 6799 · service@expressappliance.ca</p></div>
+  <a class="btn red" href="#fix">Start here</a>
+</div>
+</main>
+<footer><span>Express Appliance Repair Corp. · Calgary, Alberta</span><span>Concept by Hiantra</span></footer>
+</div>
+
+<script>
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ICON={
+ fridge:'<rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M6 9.5h12M9 5.5v2M9 12v3"/>',
+ washer:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M7 6h3"/>',
+ dryer:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="13" r="4.5"/><path d="M10 13c1-1 3-1 4 0"/><circle cx="16.5" cy="6" r=".6"/>',
+ oven:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8h16"/><rect x="7" y="11" width="10" height="7" rx="1"/><circle cx="8" cy="5.5" r=".6"/><circle cx="12" cy="5.5" r=".6"/>',
+ cooktop:'<rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="8.5" cy="12" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/>',
+ dish:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 7h16M8 11h8M8 14h8M8 17h8"/>'
+};
+const BIG={
+ fridge:`<svg viewBox="0 0 130 200"><rect x="10" y="4" width="110" height="192" rx="12" fill="#fff" stroke="#17191e" stroke-width="3"/><path d="M10 70h110" stroke="#17191e" stroke-width="3"/><rect x="22" y="22" width="5" height="32" rx="2.5" fill="#17191e"/><rect x="22" y="86" width="5" height="46" rx="2.5" fill="#17191e"/><g class="frost" fill="#e4472b"><path d="M80 120v40M60 140h40M66 126l28 28M94 126l-28 28" stroke="#e4472b" stroke-width="4" stroke-linecap="round"/></g></svg>`,
+ washer:`<svg viewBox="0 0 130 200"><g class="wob"><rect x="6" y="20" width="118" height="176" rx="12" fill="#fff" stroke="#17191e" stroke-width="3"/><path d="M6 52h118" stroke="#17191e" stroke-width="3"/><circle cx="26" cy="36" r="5" fill="#e4472b"/><rect x="44" y="32" width="40" height="8" rx="4" fill="#17191e"/><circle cx="65" cy="118" r="44" fill="#fbe3dc" stroke="#17191e" stroke-width="3"/><g class="spin"><path d="M45 108c10-14 30-14 40 0" stroke="#e4472b" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="56" cy="126" r="5" fill="#e4472b"/><circle cx="76" cy="130" r="4" fill="#17191e"/></g></g></svg>`,
+ dryer:`<svg viewBox="0 0 130 200"><rect x="6" y="20" width="118" height="176" rx="12" fill="#fff" stroke="#17191e" stroke-width="3"/><path d="M6 52h118" stroke="#17191e" stroke-width="3"/><circle cx="100" cy="36" r="7" fill="none" stroke="#17191e" stroke-width="3"/><circle cx="65" cy="118" r="44" fill="#fbe3dc" stroke="#17191e" stroke-width="3"/><g class="heat" stroke="#e4472b" stroke-width="5" fill="none" stroke-linecap="round"><path d="M50 132c-6-8 6-14 0-24"/><path d="M65 132c-6-8 6-14 0-24"/><path d="M80 132c-6-8 6-14 0-24"/></g></svg>`,
+ oven:`<svg viewBox="0 0 130 200"><rect x="6" y="20" width="118" height="176" rx="12" fill="#fff" stroke="#17191e" stroke-width="3"/><path d="M6 56h118" stroke="#17191e" stroke-width="3"/><g fill="#17191e"><circle cx="26" cy="38" r="6"/><circle cx="48" cy="38" r="6"/><circle cx="70" cy="38" r="6"/></g><rect x="22" y="80" width="86" height="90" rx="8" fill="#fbe3dc" stroke="#17191e" stroke-width="3"/><path class="flame" d="M65 158c-14 0-18-14-8-26 2 8 6 8 6 2 0-8 6-14 10-18-2 10 8 14 8 26 0 10-6 16-16 16z" fill="#e4472b"/></svg>`,
+ cooktop:`<svg viewBox="0 0 130 200"><rect x="4" y="60" width="122" height="80" rx="12" fill="#fff" stroke="#17191e" stroke-width="3"/><circle cx="38" cy="100" r="22" fill="#fbe3dc" stroke="#17191e" stroke-width="3"/><circle cx="92" cy="100" r="22" fill="none" stroke="#17191e" stroke-width="3"/><circle class="frost" cx="38" cy="100" r="12" fill="none" stroke="#e4472b" stroke-width="5"/><circle cx="92" cy="100" r="12" fill="none" stroke="#17191e" stroke-width="2" stroke-dasharray="4 4"/></svg>`,
+ dish:`<svg viewBox="0 0 130 200"><rect x="6" y="20" width="118" height="176" rx="12" fill="#fff" stroke="#17191e" stroke-width="3"/><path d="M6 46h118" stroke="#17191e" stroke-width="3"/><rect x="44" y="28" width="42" height="8" rx="4" fill="#17191e"/><path d="M26 80h78M26 110h78M26 140h78" stroke="#17191e" stroke-width="3" stroke-linecap="round"/><g fill="#e4472b"><path class="drip" d="M40 176c-4 6 4 9 4 3z"/><path class="drip" d="M65 176c-4 6 4 9 4 3z"/><path class="drip" d="M90 176c-4 6 4 9 4 3z"/></g></svg>`
+};
+const A=[
+ {id:'fridge',name:'Fridge',title:'Fridge or freezer',s:['Not cooling','Leaking water','Making noise','Ice maker stopped','Freezer frosting up']},
+ {id:'washer',name:'Washer',title:'Washer',s:['Won’t spin','Won’t drain','Leaking','Shaking or banging','Won’t start']},
+ {id:'dryer',name:'Dryer',title:'Dryer',s:['No heat','Won’t tumble','Takes forever to dry','Squeaking','Won’t start']},
+ {id:'oven',name:'Oven',title:'Oven, range or stove',s:['Won’t heat','Uneven baking','Burner not working','Door won’t close','Error code']},
+ {id:'cooktop',name:'Cooktop',title:'Cooktop',s:['Element won’t heat','Stays on high','Won’t turn on','Cracked surface']},
+ {id:'dish',name:'Dishwasher',title:'Dishwasher',s:['Dishes not clean','Won’t drain','Leaking','Won’t start','Not drying']}
+];
+let cur=A[0],picked=new Set([cur.s[0]]);
+const tiles=document.getElementById('tiles'),art=document.getElementById('art'),chips=document.getElementById('chips'),out=document.getElementById('out'),urg=document.getElementById('urg');
+A.forEach(a=>{const b=document.createElement('button');b.type='button';b.className='tile';b.innerHTML=`<svg viewBox="0 0 24 24">${ICON[a.id]}</svg>${a.name}`;b.onclick=()=>pick(a);b.dataset.id=a.id;tiles.appendChild(b)});
+function pick(a,first){
+  cur=a;picked=new Set([a.s[0]]);
+  tiles.querySelectorAll('.tile').forEach(t=>t.setAttribute('aria-pressed',t.dataset.id===a.id));
+  document.getElementById('symTitle').textContent=a.title;
+  const set=()=>{art.innerHTML=BIG[a.id];requestAnimationFrame(()=>art.classList.remove('swap'))};
+  if(first||reduce)set();else{art.classList.add('swap');setTimeout(set,150)}
+  chips.innerHTML='';a.s.forEach(s=>{const c=document.createElement('button');c.type='button';c.className='chip';c.textContent=s;c.setAttribute('aria-pressed',picked.has(s));c.onclick=()=>{picked.has(s)?picked.delete(s):picked.add(s);c.setAttribute('aria-pressed',picked.has(s));write()};chips.appendChild(c)});
+  write();
+}
+function write(){
+  const list=[...picked].map(s=>s.toLowerCase());
+  const what=list.length?list.length>1?list.slice(0,-1).join(', ')+' and '+list.at(-1):list[0]:'acting up';
+  const t=`Hi, my ${cur.title.toLowerCase().split(' or ')[0].split(',')[0]} is giving me trouble: ${what}.${urg.checked?' It’s urgent.':''} When could you come out?`;
+  out.textContent=t;
+  document.getElementById('sms').href='sms:+15873196799?&body='+encodeURIComponent(t);
+  document.getElementById('mail').href='mailto:service@expressappliance.ca?subject='+encodeURIComponent((urg.checked?'URGENT: ':'')+cur.title+' repair')+'&body='+encodeURIComponent(t);
+}
+urg.onchange=write;pick(A[0],true);
+
+// hours + status (Calgary time)
+const H=[['Sunday',null],['Monday',[7,20]],['Tuesday',[7,20]],['Wednesday',[7,20]],['Thursday',[7,20]],['Friday',[7,20]],['Saturday',[8,12]]];
+const now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Edmonton'}));const d=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+const fmt=x=>x===12?'12pm':x>12?(x-12)+'pm':x+'am';
+document.getElementById('hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<div class="${i===d?'today':''}"><span>${H[i][0]}</span><span>${H[i][1]?fmt(H[i][1][0])+' – '+fmt(H[i][1][1]):'Closed'}</span></div>`).join('');
+const t=H[d][1],open=t&&h>=t[0]&&h<t[1],st=document.getElementById('status');
+st.textContent=open?`Open now · until ${fmt(t[1])} today`:'Closed now · text us and we’ll reply first thing';st.classList.toggle('closed',!open);
+
+const towns=['Calgary','Airdrie','Cochrane','Chestermere','Okotoks','Strathmore','Langdon','Bragg Creek','Balzac','De Winton'];
+const ul=document.getElementById('towns');ul.innerHTML=towns.map((x,i)=>`<li style="--i:${i}">${x}</li>`).join('');
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){ul.classList.add('in');o.disconnect()}},{threshold:.3}).observe(ul);
+})();
+</script>
+</body>
+</html>
