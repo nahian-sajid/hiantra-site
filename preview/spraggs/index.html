@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4f1e8">
+<title>Spragg's Meat Shop — concept</title>
+<style>
+@font-face{font-family:'DM Serif Display';src:url(fonts/dm-serif-display-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Public Sans';src:url(fonts/public-sans-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--bg:#f4f1e8;--card:#fffdf7;--ink:#1f241c;--muted:#68695d;--line:#e2ddcd;--green:#2f6a3b;--green-d:#1f4a28;--pink:#e07a8a;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 'Public Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--green);outline-offset:3px}img{display:block;max-width:100%}
+.concept{background:var(--ink);color:#cdd0c4;font-size:12px;text-align:center;padding:8px 16px}.concept b{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{display:flex;align-items:center;gap:22px;height:78px}
+.logo{margin-right:auto;text-decoration:none;font:400 26px 'DM Serif Display'}.logo span{color:var(--pink)}
+nav{display:flex;gap:24px;font-size:15px;font-weight:600;color:var(--muted)}nav a{text-decoration:none}nav a:hover{color:var(--ink)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--green);color:#fff;font:700 15px 'Public Sans';text-decoration:none;cursor:pointer;box-shadow:0 3px 0 var(--green-d);transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--green-d)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+.hero{position:relative;border-radius:28px;overflow:hidden;min-height:540px;display:flex;align-items:flex-end;margin-top:4px}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(10,20,10,.72))}
+.hero .in{position:relative;z-index:1;color:#fff;padding:44px;max-width:760px}
+.tag{display:inline-block;background:var(--pink);color:#2b1015;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:8px}
+h1{font:400 clamp(46px,6.6vw,96px)/.95 'DM Serif Display';margin:14px 0 12px}
+.hero p{font-size:19px;color:#eef0e6;margin:0 0 22px;max-width:46ch}
+
+section{padding:74px 0}
+h2{font:400 clamp(36px,4.6vw,58px)/1 'DM Serif Display';margin:0 0 14px}
+.sub{color:var(--muted);font-size:19px;max-width:54ch;margin:0 0 30px}
+
+/* where today */
+.where{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.loc{background:var(--card);border-radius:22px;padding:24px;box-shadow:0 2px 0 var(--line);position:relative}
+.loc h3{font:400 24px/1.1 'DM Serif Display';margin:0 0 8px}
+.loc p{margin:0 0 4px;color:#4a4c41;font-size:15px}
+.st{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;padding:5px 11px;border-radius:999px;background:#ece8dc;margin-bottom:12px}
+.st i{width:8px;height:8px;border-radius:50%;background:#a19c8c}.st.on{background:#dcebd9;color:var(--green-d)}.st.on i{background:#22a050}
+.days{display:flex;gap:4px;margin-top:14px}.days span{flex:1;text-align:center;font-size:12px;font-weight:700;padding:6px 0;border-radius:8px;background:#ece8dc;color:#8a8677}
+.days span.o{background:var(--green);color:#fff}.days span.t{outline:2px solid var(--pink);outline-offset:1px}
+
+/* freezer order */
+.order{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bx{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:0 2px 0 var(--line)}
+.bx b{display:block;font-size:15px}.bx small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:34px;height:34px;border-radius:10px;border:0;background:#ece8dc;cursor:pointer;font-weight:800;font-size:18px}
+.qty button:active{transform:scale(.92)}
+.qty output{min-width:18px;text-align:center;font-weight:800}
+.cart{position:sticky;top:20px;background:var(--green);color:#fff;border-radius:24px;padding:26px}
+.cart h3{font:400 28px 'DM Serif Display';margin:0 0 10px}
+.cart ul{list-style:none;margin:0 0 14px;padding:0;font-size:15px}.cart li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.cart .tot{display:flex;justify-content:space-between;font:400 30px 'DM Serif Display';margin:6px 0 16px}
+.cart .btn{background:#fff;color:var(--green);box-shadow:0 3px 0 #c7d8c4}
+.cart small{display:block;margin-top:12px;color:#d4e4d0}
+
+.farm{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.farm img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px}
+.story{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center;margin-top:40px}
+.story img{border-radius:22px;width:100%;aspect-ratio:3/4;object-fit:cover}
+footer{padding:30px 0 46px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){
+ .wrap{padding:0 16px}nav{display:none}
+ .where,.order,.story{grid-template-columns:minmax(0,1fr)}.boxes{grid-template-columns:1fr}.farm{grid-template-columns:1fr 1fr}
+ .hero .in{padding:24px}.cart{position:static}
+ .hero::after{background:linear-gradient(180deg,rgba(10,20,10,.25),rgba(10,20,10,.8) 45%)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="concept"><b>Concept redesign</b> by Hiantra for Spragg's Meat Shop. Not the official site.</div>
+<div class="wrap">
+<header>
+  <a class="logo" href="#">Spragg's <span>Meat Shop</span></a>
+  <nav><a href="#where">Find us</a><a href="#order">Freezer boxes</a><a href="#farm">The farm</a></nav>
+  <a class="btn" href="mailto:meatshop@spraggsmeatshop.com">Email us</a>
+</header>
+<div class="hero">
+  <img src="img/pasture.webp" alt="Hay bales and pasture on the Spragg farm in Rosemary, Alberta">
+  <div class="in">
+    <span class="tag">Albertans feeding Albertans</span>
+    <h1>Free-range pork from our farm to your table.</h1>
+    <p>Family raised in Rosemary since 2002, sold at both Calgary Farmers' Markets. Pork, lamb, chicken and beef from local farmers.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#where">Where to find us today</a><a class="btn ghost" style="color:#fff;box-shadow:inset 0 0 0 1.5px #fff" href="#order">Build a freezer order</a></div>
+  </div>
+</div>
+</div>
+
+<section id="where"><div class="wrap">
+  <h2>Where to find us today</h2>
+  <p class="sub">Two Calgary market stalls and the shop on the farm.</p>
+  <div class="where" id="locs">
+    <div class="loc" data-h='{"0":[9,17],"4":[9,17],"5":[9,17],"6":[9,17]}'>
+      <span class="st"><i></i><b>…</b></span><h3>Calgary Farmers' Market South</h3>
+      <p>510 77 Ave SE, off Blackfoot Trail and Heritage Drive</p><p>Thursday to Sunday, 9 am to 5 pm</p><p>Pork, chicken and lamb</p><div class="days"></div>
+    </div>
+    <div class="loc" data-h='{"3":[9,19],"4":[9,19],"5":[9,19],"6":[9,19],"0":[9,17]}'>
+      <span class="st"><i></i><b>…</b></span><h3>Calgary Farmers' Market West</h3>
+      <p>25 Greenbriar Dr NW</p><p>Wednesday to Saturday, 9 am to 7 pm. Sunday 9 to 5.</p><p>Open year round</p><div class="days"></div>
+    </div>
+    <div class="loc" data-h='{"1":[9,17],"2":[9,17],"3":[9,17],"4":[9,17]}'>
+      <span class="st"><i></i><b>…</b></span><h3>The shop in Rosemary</h3>
+      <p>438 Centre St, Rosemary, AB · 403-378-3800</p><p>Monday to Thursday, 9 am to 5 pm. Fridays, phone ahead.</p><p>Where we do our processing every week</p><div class="days"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="order" style="padding-top:0"><div class="wrap">
+  <h2>Fill the freezer</h2>
+  <p class="sub">Add boxes to see your total, then order online or send us the list. Prices are from our online shop.</p>
+  <div class="order">
+    <div class="boxes" id="boxes"></div>
+    <div class="cart" aria-live="polite">
+      <h3>Your order</h3><ul id="list"><li><span>Nothing yet</span><span></span></li></ul>
+      <div class="tot"><span>Total</span><span id="tot">$0</span></div>
+      <a class="btn" id="mail" href="mailto:meatshop@spraggsmeatshop.com">Send this order</a>
+      <small>Or shop online at spraggsmeatshop.com</small>
+    </div>
+  </div>
+</div></section>
+
+<section id="farm" style="padding-top:0"><div class="wrap">
+  <h2>Life on the farm</h2>
+  <p class="sub">Our piglets are raised indoors until about 50 lbs, then live a low-stress life on our free-range pastures, with a plant-based, antibiotic-free diet in spring and summer.</p>
+  <div class="farm">
+    <img src="img/pigs.webp" alt="Pigs on a dirt mound in the pasture" loading="lazy">
+    <img src="img/lambs.webp" alt="A ewe with two lambs in straw" loading="lazy">
+    <img src="img/pig-girl.webp" alt="A visitor with a pig in the yard" loading="lazy">
+    <img src="img/farm.webp" alt="Aerial view of the farm in Rosemary" loading="lazy">
+  </div>
+  <div class="story">
+    <img src="img/family.webp" alt="Greg, Bonnie and Ruth Spragg outside the Rosemary meat shop" loading="lazy">
+    <div><h2>Greg, Bonnie and Ruth</h2><p class="sub" style="margin:0">As a family, we work hard to produce the best pork and lamb for Albertans, from the moment the animals are born to the day the chops are cut, the bacon is smoked and the sausages are made.</p></div>
+  </div>
+</div></section>
+<div class="wrap"><footer><span>Spragg's Meat Shop · Calgary and Rosemary, Alberta · meatshop@spraggsmeatshop.com</span><span>Concept by Hiantra</span></footer></div>
+
+<script>
+(()=>{
+const n=new Date(Date.now()-6*3600e3),d=n.getUTCDay(),h=n.getUTCHours()+n.getUTCMinutes()/60,DN=['Su','Mo','Tu','We','Th','Fr','Sa'];
+document.querySelectorAll('.loc').forEach(l=>{const H=JSON.parse(l.dataset.h),t=H[d],o=t&&h>=t[0]&&h<t[1],s=l.querySelector('.st');
+ s.classList.toggle('on',o);s.querySelector('b').textContent=o?'Open now':t?(h<t[0]?`Opens at ${t[0]} am`:'Closed for today'):'Closed today';
+ l.querySelector('.days').innerHTML=[1,2,3,4,5,6,0].map(k=>`<span class="${H[k]?'o':''} ${k===d?'t':''}">${DN[k]}</span>`).join('');});
+const B=[['Bacon Box',85],['Bone-in Pork Chop Box',100],['Boneless Pork Chop Box',100],['Grilling Sausage Box',85],['Sausage Variety Box',85],['Lean Ground Pork Box',55],['Whole Chickens',65],['Boneless Chicken Breast Box',120],['Side of Pork',375],['Bone-in Ham (Christmas preorder)',50]];
+const q=B.map(()=>0),wrap=document.getElementById('boxes');
+wrap.innerHTML=B.map(([n,p],i)=>`<div class="bx"><div><b>${n}</b><small>$${p}</small></div><div class="qty"><button data-i="${i}" data-d="-1" aria-label="Remove one ${n}">−</button><output id="q${i}">0</output><button data-i="${i}" data-d="1" aria-label="Add one ${n}">+</button></div></div>`).join('');
+wrap.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;q[i]=Math.max(0,q[i]+ +b.dataset.d);document.getElementById('q'+i).textContent=q[i];draw()});
+function draw(){const sel=B.map((b,i)=>[b[0],b[1],q[i]]).filter(x=>x[2]);const t=sel.reduce((a,x)=>a+x[1]*x[2],0);
+ document.getElementById('list').innerHTML=sel.length?sel.map(x=>`<li><span>${x[2]} × ${x[0]}</span><span>$${x[1]*x[2]}</span></li>`).join(''):'<li><span>Nothing yet</span><span></span></li>';
+ document.getElementById('tot').textContent='$'+t;
+ document.getElementById('mail').href='mailto:meatshop@spraggsmeatshop.com?subject='+encodeURIComponent('Freezer order')+'&body='+encodeURIComponent('Hi, I\'d like to order:\n'+sel.map(x=>`${x[2]} x ${x[0]}`).join('\n')+'\n\nPickup location:\n');}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f3ef">
+<title>Calgary Alterations — concept</title>
+<style>
+@font-face{font-family:'DM Serif Display';src:url(fonts/dm-serif-display-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}
+:root{--bg:#f7f3ef;--card:#fffdfb;--ink:#201a19;--muted:#736965;--line:#e8dfd8;--red:#d6423f;--red-d:#a72f2c;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.concept{background:var(--ink);color:#d4cac6;font-size:12px;text-align:center;padding:8px 16px}.concept b{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{display:flex;align-items:center;gap:22px;height:78px}
+.logo{margin-right:auto;text-decoration:none;font:400 24px 'DM Serif Display'}.logo span{color:var(--red)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--red);color:#fff;font:700 15px Figtree;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 var(--red-d);transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--red-d)}
+.btn.dark{background:var(--ink);box-shadow:0 3px 0 #000}
+
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:46px;align-items:center;padding:30px 0 70px}
+.eyebrow{font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+h1{font:400 clamp(46px,6.2vw,90px)/.98 'DM Serif Display';margin:12px 0 0;letter-spacing:-.01em}
+.hero p{font-size:19px;color:#4f4542;max-width:40ch;margin:20px 0 26px}
+
+/* pin tool */
+.pin{background:var(--card);border-radius:28px;padding:24px;box-shadow:0 2px 0 var(--line)}
+.kinds{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.k{height:40px;padding:0 15px;border-radius:999px;border:0;background:var(--bg);cursor:pointer;font-weight:700;font-size:14px;transition:transform .14s var(--ease)}
+.k:active{transform:scale(.96)}.k[aria-pressed=true]{background:var(--ink);color:#fff}
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+.form{background:#efe7e0;border-radius:20px;height:340px;display:grid;place-items:center}
+.form svg{height:300px;width:auto}
+.form .g{fill:#cfc3ba;stroke:#8f7f74;stroke-width:2}
+.spot{cursor:pointer}
+.spot circle.dot{fill:#fff;stroke:var(--red);stroke-width:3;transition:r .2s var(--ease),fill .2s}
+.spot.on circle.dot{fill:var(--red)}
+.spot circle.ring{fill:none;stroke:var(--red);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.spot.on circle.ring{animation:ping 1.6s var(--ease) infinite}
+@keyframes ping{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.4)}}
+.paused .ring{animation-play-state:paused!important}
+.picked h3{font:400 24px 'DM Serif Display';margin:0 0 8px}
+.picked ul{list-style:none;margin:0 0 14px;padding:0;min-height:110px}
+.picked li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-weight:600}
+.picked li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red);flex:none}
+.picked .none{color:var(--muted);font-weight:400}
+.picked .none::before{display:none}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+
+section{padding:74px 0}
+h2{font:400 clamp(36px,4.6vw,58px)/1 'DM Serif Display';margin:0 0 14px}
+.sub{color:var(--muted);font-size:19px;max-width:54ch;margin:0 0 30px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border-radius:22px;padding:26px;box-shadow:0 2px 0 var(--line)}
+.card h3{font:400 24px 'DM Serif Display';margin:0 0 6px}.card p{margin:0;color:#4f4542;font-size:15px}
+.visit{background:var(--ink);color:#f1e9e5;border-radius:28px;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.visit h2{color:#fff}
+.visit a.r{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-top:1px solid #3a302e;text-decoration:none;font-weight:700;overflow-wrap:anywhere}.visit a.r span{color:#b4a7a2;font-weight:400}
+footer{padding:30px 0 46px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pause{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px;padding:0}
+@media (max-width:900px){
+ .wrap{padding:0 16px}
+ .hero,.visit,.stage{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:1fr}
+ .visit{padding:26px 20px}.form{height:300px}.form svg{height:260px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="concept"><b>Concept redesign</b> by Hiantra for Calgary Alterations. Not the official site.</div>
+<div class="wrap">
+<header>
+  <a class="logo" href="#">Calgary <span>Alterations</span></a>
+  <a class="btn" href="tel:4034371734">403-437-1734</a>
+</header>
+<div class="hero">
+  <div>
+    <div class="eyebrow">Silverado · Southwest Calgary</div>
+    <h1>The right fit changes everything.</h1>
+    <p>Precision tailoring and careful alterations. The right fit transforms not just your garment, but your confidence and comfort.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#pin">Show us what needs work</a><a class="btn dark" href="#visit">Visit us</a></div>
+  </div>
+  <div class="pin" id="pin">
+    <div class="kinds" role="group" aria-label="Garment">
+      <button class="k" data-g="pants" aria-pressed="true">Pants</button><button class="k" data-g="dress" aria-pressed="false">Dress</button><button class="k" data-g="jacket" aria-pressed="false">Jacket</button><button class="k" data-g="shirt" aria-pressed="false">Shirt</button>
+    </div>
+    <div class="stage">
+      <div class="form"><svg id="svg" viewBox="0 0 200 300" role="img" aria-label="Garment with spots to tap"></svg></div>
+      <div class="picked" aria-live="polite"><h3>Tap the spots</h3><ul id="list"></ul>
+        <div class="acts"><a class="btn" id="sms" href="#">Text this to us</a></div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<section style="padding-top:10px"><div class="wrap">
+  <h2>Alterations, tailored to you.</h2>
+  <p class="sub">Every piece that comes through our doors gets the same careful craftsmanship.</p>
+  <div class="three">
+    <div class="card"><h3>Expert craftsmanship</h3><p>Precision tailoring and meticulous alterations by an experienced team.</p></div>
+    <div class="card"><h3>Personalized service</h3><p>Fittings and appointments arranged around you.</p></div>
+    <div class="card"><h3>Satisfaction guaranteed</h3><p>Our promise on every piece we work on.</p></div>
+  </div>
+</div></section>
+
+<section id="visit" style="padding-top:0"><div class="wrap">
+  <div class="visit">
+    <div><h2>Visit us today</h2><p style="color:#c8bcb7;margin:0">For inquiries and appointments, call, text or email.</p></div>
+    <div>
+      <a class="r" href="https://www.google.com/maps/search/?api=1&amp;query=164+Silverado+Way+SW+Calgary" target="_blank" rel="noopener">164 Silverado Way SW <span>Map</span></a>
+      <a class="r" href="tel:4034371734">403-437-1734 <span>Call</span></a>
+      <a class="r" href="mailto:samarinag@hotmail.com">samarinag@hotmail.com <span>Email</span></a>
+    </div>
+  </div>
+</div></section>
+<div class="wrap"><footer><span>Calgary Alterations · Calgary, Alberta</span><button class="pause" id="pause">Pause animation</button><span>Concept by Hiantra</span></footer></div>
+
+<script>
+(()=>{
+const G={
+pants:{d:'M60 20 H140 L150 280 H110 L100 120 L90 280 H50 Z',s:[[100,28,'Waist taken in or let out'],[70,250,'Hem shortened'],[130,160,'Legs tapered'],[100,60,'Zipper replaced']]},
+dress:{d:'M75 20 H125 L130 90 L165 280 H35 L70 90 Z',s:[[100,30,'Straps or neckline adjusted'],[100,95,'Taken in at the waist'],[100,272,'Hem shortened'],[150,200,'Seam repaired']]},
+jacket:{d:'M70 20 H130 L175 60 L165 220 H140 L138 270 H62 L60 220 H35 L25 60 Z',s:[[38,200,'Sleeves shortened'],[100,140,'Taken in at the sides'],[150,45,'Shoulders adjusted'],[100,260,'Lining repaired']]},
+shirt:{d:'M72 20 H128 L170 55 L158 110 H140 L138 270 H62 L60 110 H42 L30 55 Z',s:[[100,26,'Collar adjusted'],[44,100,'Sleeves shortened'],[100,170,'Taken in at the sides'],[100,262,'Length shortened']]}};
+const svg=document.getElementById('svg'),list=document.getElementById('list'),sms=document.getElementById('sms');let g='pants',on=new Set();
+function draw(){const x=G[g];svg.innerHTML=`<path class="g" d="${x.d}"/>`+x.s.map((s,i)=>`<g class="spot ${on.has(i)?'on':''}" data-i="${i}" tabindex="0" role="button" aria-pressed="${on.has(i)}" aria-label="${s[2]}"><circle class="ring" cx="${s[0]}" cy="${s[1]}" r="10"/><circle class="dot" cx="${s[0]}" cy="${s[1]}" r="10"/></g>`).join('');
+ const items=[...on].map(i=>x.s[i][2]);list.innerHTML=items.length?items.map(t=>`<li>${t}</li>`).join(''):'<li class="none">Nothing picked yet. Tap a dot on the '+g+'.</li>';
+ sms.href='sms:+14034371734?&body='+encodeURIComponent(`Hi, I have ${g==='pants'?'pants':'a '+g} that need: ${items.join(', ')||'some alterations'}. When can I bring them in?`);}
+svg.addEventListener('click',e=>{const s=e.target.closest('.spot');if(!s)return;const i=+s.dataset.i;on.has(i)?on.delete(i):on.add(i);draw()});
+svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.closest('.spot')?.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+document.querySelectorAll('.k').forEach(b=>b.addEventListener('click',()=>{g=b.dataset.g;on=new Set();document.querySelectorAll('.k').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
+draw();
+const p=document.getElementById('pause'),pin=document.getElementById('pin');p.onclick=()=>{const v=pin.classList.toggle('paused');p.textContent=v?'Play animation':'Pause animation'};
+})();
+</script>
+</body>
+</html>

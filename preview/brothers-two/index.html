@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3f4ef">
+<title>Brothers Two Small Engines — concept</title>
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-wdth-normal.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--bg:#f3f4ef;--card:#fff;--ink:#151814;--muted:#636860;--line:#e0e2da;--green:#2e8b2e;--green-d:#1d631d;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button,input{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--green);outline-offset:3px}img{display:block;max-width:100%}
+.concept{background:var(--ink);color:#c9ccc3;font-size:12px;text-align:center;padding:8px 16px}.concept b{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{display:flex;align-items:center;gap:22px;height:76px}
+.logo{margin-right:auto;text-decoration:none;font:800 23px/1 Archivo;font-stretch:78%;text-transform:uppercase}.logo span{color:var(--green)}
+.logo small{display:block;font:600 11px Archivo;letter-spacing:.12em;color:var(--muted);margin-top:4px}
+nav{display:flex;gap:22px;font-size:15px;font-weight:600;color:var(--muted)}nav a{text-decoration:none}nav a:hover{color:var(--ink)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--green);color:#fff;font:700 15px Archivo;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 var(--green-d);transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 var(--green-d)}
+.btn.dark{background:var(--ink);box-shadow:0 3px 0 #000}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding:30px 0 40px}
+h1{font:800 clamp(54px,7.6vw,116px)/.86 Archivo;font-stretch:72%;text-transform:uppercase;margin:0}
+h1 span{color:var(--green)}
+.hero p{font-size:19px;color:#41463f;max-width:44ch;margin:20px 0 24px}
+.since{display:inline-block;font:800 13px Archivo;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+
+/* finder */
+.finder{background:var(--ink);color:#eef0e8;border-radius:26px;padding:28px}
+.finder h2{color:#fff;font-size:30px;margin:0 0 14px}
+.search{position:relative}
+.search input{width:100%;height:58px;border-radius:14px;border:2px solid #343a32;background:#1f241e;padding:0 18px;font-size:19px;color:#fff}
+.search input:focus{outline:none;border-color:var(--green)}
+.res{min-height:96px;margin-top:16px}
+.res .yes{display:flex;gap:14px;align-items:flex-start}
+.res .mark{flex:none;width:38px;height:38px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.res .mark::after{content:"";width:9px;height:16px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px)}
+.res .mark.no{background:#55594f}.res .mark.no::after{width:14px;height:3px;border:0;background:#fff;transform:none}
+.res b{display:block;font:800 22px/1.1 Archivo;font-stretch:85%}.res p{margin:4px 0 0;color:#b9bdb2;font-size:15px}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.sugg button{height:34px;padding:0 12px;border-radius:999px;border:1px solid #343a32;background:transparent;color:#cfd3c8;cursor:pointer;font-size:13px;font-weight:600}
+.sugg button:hover{border-color:var(--green);color:#fff}
+
+section{padding:70px 0}
+h2{font:800 clamp(36px,4.8vw,62px)/.9 Archivo;font-stretch:76%;text-transform:uppercase;margin:0 0 12px}
+.sub{color:var(--muted);font-size:19px;max-width:54ch;margin:0 0 28px}
+.engines{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.eng{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 2px 0 var(--line);text-align:center}
+.eng img{height:190px;width:auto;margin:0 auto 12px;object-fit:contain;mix-blend-mode:multiply}
+.eng b{font:800 20px Archivo;font-stretch:85%;text-transform:uppercase}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 2px 0 var(--line)}
+.card img{width:100%;height:220px;object-fit:cover}
+.card div{padding:22px}.card h3{font:800 24px/1 Archivo;font-stretch:80%;text-transform:uppercase;margin:0 0 8px}.card p{margin:0;color:#41463f;font-size:15px}
+.perks{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.perks span{padding:10px 16px;border-radius:12px;background:var(--card);box-shadow:0 1px 0 var(--line);font-weight:700}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.vbox{background:var(--card);border-radius:22px;padding:28px;box-shadow:0 2px 0 var(--line)}
+.vbox a.r{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;font-weight:700;overflow-wrap:anywhere}.vbox a.r span{color:var(--muted);font-weight:400}
+.hrs div{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}.hrs div.today{color:var(--green);font-weight:800}
+.hol{margin-top:14px;padding:14px 16px;border-radius:14px;background:#eef3e8;font-size:15px}
+.hol b{display:block;margin-bottom:4px}
+.open{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:8px}.open i{width:9px;height:9px;border-radius:50%;background:#a59d92}.open.on i{background:#22a050}
+footer{padding:30px 0 46px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){
+ .wrap{padding:0 16px}nav{display:none}
+ .hero,.visit{grid-template-columns:minmax(0,1fr)}.engines,.three{grid-template-columns:1fr}
+ .finder{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="concept"><b>Concept redesign</b> by Hiantra for Brothers Two Small Engines. Not the official site.</div>
+<div class="wrap">
+<header>
+  <a class="logo" href="#">Brothers <span>Two</span><small>Small engines · Calgary</small></a>
+  <nav><a href="#finder">Do you fix it?</a><a href="#engines">Engines</a><a href="#visit">Visit</a></nav>
+  <a class="btn" href="tel:4032792244">403-279-2244</a>
+</header>
+<div class="hero">
+  <div>
+    <span class="since">Family-owned since 1989</span>
+    <h1>Where great service <span>still exists.</span></h1>
+    <p>Sales, parts and service for small engines and outdoor power equipment, by factory-trained technicians. Free set-up on new equipment, and delivery available.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#finder">Do you fix my machine?</a><a class="btn dark" href="#visit">Visit the showroom</a></div>
+  </div>
+  <div class="finder" id="finder">
+    <h2>Type what you've got.</h2>
+    <div class="search"><input id="q" type="search" placeholder="e.g. snowblower, chainsaw, generator" aria-label="Your equipment" autocomplete="off"></div>
+    <div class="res" id="res" aria-live="polite"></div>
+    <div class="sugg" id="sugg"></div>
+  </div>
+</div>
+</div>
+
+<section id="engines" style="padding-top:30px"><div class="wrap">
+  <h2>Commercial grade engines in stock</h2>
+  <p class="sub">Repowering a machine? We carry replacement engines from the big names.</p>
+  <div class="engines">
+    <div class="eng"><img src="img/kohler.webp" alt="Kohler Command Pro engine" loading="lazy"><b>Kohler</b></div>
+    <div class="eng"><img src="img/honda.webp" alt="Honda GX690 engine" loading="lazy"><b>Honda</b></div>
+    <div class="eng"><img src="img/vanguard.webp" alt="Vanguard V-twin engine" loading="lazy"><b>Vanguard</b></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>Contractor, commercial, residential</h2>
+  <div class="three">
+    <div class="card"><img src="img/generator.webp" alt="Wacker Neuson generator powering a welder" loading="lazy"><div><h3>Contractor</h3><p>Generators, plate tampers, jumping jacks, cut-off saws, compressors and water pumps.</p></div></div>
+    <div class="card"><img src="img/zeroturn.webp" alt="Zero turn mower on a lawn" loading="lazy"><div><h3>Commercial</h3><p>Zero turns, compact tractors and equipment that runs all season. Leasing and finance options available.</p></div></div>
+    <div class="card"><img src="img/aerator.webp" alt="Lawn aerator in a backyard" loading="lazy"><div><h3>Residential</h3><p>Mowers, trimmers, blowers, tillers and snowblowers, set up and ready to work.</p></div></div>
+  </div>
+  <div class="perks"><span>Factory-trained technicians</span><span>Free set-up</span><span>Delivery available</span><span>Leasing &amp; finance</span></div>
+</div></section>
+
+<section id="visit" style="padding-top:0"><div class="wrap visit">
+  <div class="vbox">
+    <h2 style="font-size:44px">Showroom &amp; service</h2>
+    <a class="r" href="https://www.google.com/maps/search/?api=1&amp;query=4320+75+Ave+SE+Calgary" target="_blank" rel="noopener">26-4320 75 Ave SE <span>Map</span></a>
+    <a class="r" href="tel:4032792244">403-279-2244 <span>Call</span></a>
+    <a class="r" href="tel:18002796602">1-800-279-6602 <span>Toll free</span></a>
+    <a class="r" href="mailto:info@brotherstwosmallengines.ca">info@brotherstwosmallengines.ca <span>Email</span></a>
+  </div>
+  <div class="vbox hrs" id="hrs">
+    <div class="open" id="open"><i></i><span>Checking…</span></div>
+    <div data-d="1,2,3,4,5"><span>Monday to Friday</span><span>8 am to 5 pm</span></div>
+    <div data-d="6"><span>Saturday</span><span>9 am to 1 pm</span></div>
+    <div data-d="0"><span>Sunday</span><span>Closed</span></div>
+    <div class="hol"><b>December holiday hours</b>Open Dec 23, 8 to 3. Closed Dec 24 to 28. Open Dec 29 and 30. Closed Dec 31 to Jan 3. Back to regular hours Jan 4.</div>
+  </div>
+</div></section>
+<div class="wrap"><footer><span>Brothers Two Small Engines Inc. · Calgary, Alberta</span><span>Concept by Hiantra</span></footer></div>
+
+<script>
+(()=>{
+const L=['aerator','auger','backpack blower','handheld blower','chainsaw','chipper/shredder','cultivator','cut-off saw','compressor','generator','hammer drill','hedge trimmer','jumping jack','lawn mower','plate tamper','pressure washer','power rake','rototiller','snowblower','sweeper','compact tractor','trimmer','brush cutter','water pump','walk-behind mower','zero turn mower','small engine'];
+const A={'snow blower':'snowblower','snowthrower':'snowblower','snow thrower':'snowblower','chain saw':'chainsaw','mower':'lawn mower','lawnmower':'lawn mower','weed eater':'trimmer','weed whacker':'trimmer','whipper snipper':'trimmer','tiller':'rototiller','tractor':'compact tractor','zero turn':'zero turn mower','blower':'backpack blower','leaf blower':'backpack blower','pump':'water pump','tamper':'plate tamper','saw':'cut-off saw','engine':'small engine'};
+const q=document.getElementById('q'),res=document.getElementById('res'),sugg=document.getElementById('sugg');
+function find(v){v=v.trim().toLowerCase().replace(/s$/,'');if(!v)return null;if(A[v])return A[v];return L.find(x=>x===v)||L.find(x=>x.startsWith(v))||L.find(x=>x.includes(v))||Object.keys(A).find(k=>k.startsWith(v))&&A[Object.keys(A).find(k=>k.startsWith(v))];}
+function show(){const v=q.value,m=find(v);
+ res.innerHTML=!v.trim()?'<p style="margin:0;color:#b9bdb2">We sell and repair a wide range of commercial and residential equipment. Try one.</p>':m?`<div class="yes"><span class="mark"></span><div><b>Yes, we service ${m}s.</b><p>Bring it to the shop on 75 Ave SE, or call 403-279-2244 to ask about delivery.</p></div></div>`:`<div class="yes"><span class="mark no"></span><div><b>Not on our list, but ask us.</b><p>Call 403-279-2244 or email info@brotherstwosmallengines.ca and we'll let you know.</p></div></div>`;}
+['snowblower','chainsaw','generator','zero turn mower','pressure washer','rototiller'].forEach(s=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>{q.value=s;show()};sugg.appendChild(b)});
+q.addEventListener('input',show);show();
+const n=new Date(Date.now()-6*3600e3),d=n.getUTCDay(),h=n.getUTCHours()+n.getUTCMinutes()/60;const o=d>=1&&d<=5?h>=8&&h<17:d===6?h>=9&&h<13:false,e=document.getElementById('open');
+e.classList.toggle('on',o);e.querySelector('span').textContent=o?'Open now':'Closed now';
+document.querySelectorAll('#hrs [data-d]').forEach(r=>r.classList.toggle('today',r.dataset.d.split(',').includes(String(d))));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f5f1ea">
+<title>Stone House Decor — concept</title>
+<style>
+@font-face{font-family:'Young Serif';src:url(fonts/young-serif-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}
+:root{--bg:#f5f1ea;--card:#fdfbf7;--ink:#1d1b18;--muted:#706a60;--line:#e4ddd1;--berry:#9b2a2a;--sage:#6f7d63;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--berry);outline-offset:3px}img{display:block;max-width:100%}
+.concept{background:var(--ink);color:#cfc8bb;font-size:12px;text-align:center;padding:8px 16px}.concept b{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{display:flex;align-items:center;gap:22px;height:84px}
+.logo{margin-right:auto;text-decoration:none;text-align:center;line-height:1}
+.logo small{display:block;font-size:10px;letter-spacing:.3em;color:var(--muted);margin-bottom:4px}
+.logo b{font:400 24px 'Young Serif';letter-spacing:.14em;text-transform:uppercase}
+.logo span{display:block;font-size:11px;letter-spacing:.4em;margin-top:4px}
+nav{display:flex;gap:24px;font-size:15px;font-weight:600;color:var(--muted)}nav a{text-decoration:none}nav a:hover{color:var(--ink)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:700 15px Figtree;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 #000;transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 #000}
+.btn.berry{background:var(--berry);box-shadow:0 3px 0 #6c1b1b}
+
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:center;padding:24px 0 70px}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
+h1{font:400 clamp(44px,5.8vw,84px)/1 'Young Serif';letter-spacing:-.02em;margin:12px 0 0}
+.hero p{font-size:19px;color:#4c463d;max-width:40ch;margin:20px 0 26px}
+.collage{display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:1fr 1fr;gap:12px;height:520px}
+.collage img{width:100%;height:100%;object-fit:cover;border-radius:18px}
+.collage .tall{grid-row:span 2}
+
+section{padding:74px 0}
+h2{font:400 clamp(34px,4.4vw,56px)/1.02 'Young Serif';letter-spacing:-.015em;margin:0 0 14px}
+.sub{color:var(--muted);font-size:19px;max-width:54ch;margin:0 0 30px}
+
+/* gift box builder */
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.panel{background:var(--card);border-radius:24px;padding:26px;box-shadow:0 2px 0 var(--line)}
+.q{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{height:42px;padding:0 15px;border-radius:999px;border:0;background:var(--bg);cursor:pointer;font-weight:700;font-size:14px;transition:transform .14s var(--ease),background .15s}
+.chip:active{transform:scale(.96)}.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.box{position:relative;background:#e9e1d3;border-radius:24px;padding:26px;min-height:420px;display:flex;flex-direction:column}
+.lid{font:400 26px 'Young Serif';text-align:center;padding:16px;border-radius:14px;background:var(--ink);color:#fff;letter-spacing:.06em;transition:background .3s}
+.crate{flex:1;margin-top:14px;border-radius:16px;background:repeating-linear-gradient(90deg,#c8a97c 0 46px,#bf9f71 46px 48px);padding:18px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:10px}
+.crate .it{background:var(--card);border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px;box-shadow:0 2px 0 rgba(0,0,0,.12);animation:drop .35s var(--ease)}
+@keyframes drop{from{transform:translateY(-14px);opacity:0}}
+.crate .empty{color:#6b5639;font-size:15px}
+.box .row{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px;flex-wrap:wrap}
+.box small{color:#5e5446}
+
+.carry{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.carry figure{margin:0}.carry img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px}
+.carry figcaption{font-weight:700;margin-top:8px}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.vbox{background:var(--card);border-radius:22px;padding:28px;box-shadow:0 2px 0 var(--line)}
+.vbox a.r{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;font-weight:700;overflow-wrap:anywhere}.vbox a.r span{color:var(--muted);font-weight:400}
+.hrs div{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}.hrs div.today{color:var(--berry);font-weight:800}
+.open{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:8px}.open i{width:9px;height:9px;border-radius:50%;background:#a59d92}.open.on i{background:#22a050}
+footer{padding:30px 0 46px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){
+ .wrap{padding:0 16px}nav{display:none}
+ .hero,.builder,.visit{grid-template-columns:minmax(0,1fr)}.carry{grid-template-columns:1fr 1fr}
+ .collage{height:420px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="concept"><b>Concept redesign</b> by Hiantra for Stone House Decor. Not the official site.</div>
+<div class="wrap">
+<header>
+  <a class="logo" href="#"><small>EST. 2021</small><b>Stone House</b><span>DECOR</span></a>
+  <nav><a href="#boxes">Gift boxes</a><a href="#shop">In the shop</a><a href="#visit">Visit</a></nav>
+  <a class="btn" href="tel:5872922387">587-292-2387</a>
+</header>
+<div class="hero">
+  <div>
+    <div class="eyebrow">Cozy · Cottage · Farmhouse</div>
+    <h1>Christmas at the cottage.</h1>
+    <p>Our 2026 Christmas collection is inspired by a cottage in the Cotswolds: greenery, rustic baskets, woodland animals and timeless decorations, in our shop in Willow Park Village.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn berry" href="#visit">Visit the shop</a><a class="btn" href="https://www.instagram.com/stonehousedecorcanada/" target="_blank" rel="noopener">See new arrivals</a></div>
+  </div>
+  <div class="collage">
+    <img class="tall" src="img/woodland.webp" alt="Small tree with felt woodland animals and berry wreaths">
+    <img src="img/wreath.webp" alt="Cedar wreath with red berries over a bread bag">
+    <img src="img/bowls.webp" alt="Stacked grey and blue mixing bowls on a farmhouse table">
+  </div>
+</div>
+</div>
+
+<section id="boxes" style="padding-top:10px"><div class="wrap">
+  <h2>Build a gift box</h2>
+  <p class="sub">We put together themed gift boxes for birthdays, spring, Mother's and Father's Day and Christmas. Pick a theme and what goes in, then send it to us.</p>
+  <div class="builder">
+    <div class="panel">
+      <p class="q">Theme</p>
+      <div class="chips" id="theme" data-single>
+        <button class="chip" aria-pressed="true" data-c="#1d1b18">Christmas</button><button class="chip" aria-pressed="false" data-c="#9b2a2a">Birthday</button><button class="chip" aria-pressed="false" data-c="#6f7d63">Spring</button><button class="chip" aria-pressed="false" data-c="#8a5a7a">Mother's Day</button><button class="chip" aria-pressed="false" data-c="#3f5a74">Father's Day</button>
+      </div>
+      <p class="q">What goes in</p>
+      <div class="chips" id="items" style="margin-bottom:0">
+        <button class="chip" aria-pressed="true">Candle</button><button class="chip" aria-pressed="false">Soap</button><button class="chip" aria-pressed="true">Candies</button><button class="chip" aria-pressed="false">Card</button><button class="chip" aria-pressed="false">Greenery</button><button class="chip" aria-pressed="false">Kitchen piece</button><button class="chip" aria-pressed="false">Woodland animal</button>
+      </div>
+    </div>
+    <div class="box" aria-live="polite">
+      <div class="lid" id="lid">Christmas</div>
+      <div class="crate" id="crate"></div>
+      <div class="row"><small>Shop products are in store only.</small><a class="btn berry" id="send" href="#">Email this box</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="shop" style="padding-top:0"><div class="wrap">
+  <h2>On our shelves</h2>
+  <p class="sub">Natural earthy tones, organic linens and ethically sourced pieces with a modern farmhouse feel. New items go up on Instagram every day.</p>
+  <div class="carry">
+    <figure><img src="img/salts.webp" alt="Bath salts in glass bottles" loading="lazy"><figcaption>Bath &amp; body</figcaption></figure>
+    <figure><img src="img/candles.webp" alt="Candles and a pinecone in a red bowl" loading="lazy"><figcaption>Candles</figcaption></figure>
+    <figure><img src="img/bowl.webp" alt="Wooden bowl of pomegranates" loading="lazy"><figcaption>Kitchen &amp; table</figcaption></figure>
+    <figure><img src="img/door.webp" alt="Basket of greenery by a black door" loading="lazy"><figcaption>Greenery &amp; baskets</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="visit" style="padding-top:0"><div class="wrap visit">
+  <div class="vbox">
+    <h2 style="font-size:36px">Willow Park Village</h2>
+    <a class="r" href="https://www.google.com/maps/search/?api=1&amp;query=10816+Macleod+Trail+SE+Calgary" target="_blank" rel="noopener">#216, 10816 Macleod Trail SE <span>Map</span></a>
+    <a class="r" href="tel:5872922387">587-292-2387 <span>Call</span></a>
+    <a class="r" href="mailto:bttilden@telus.net">bttilden@telus.net <span>Email</span></a>
+    <a class="r" href="https://www.instagram.com/stonehousedecorcanada/" target="_blank" rel="noopener">@stonehousedecorcanada <span>Instagram</span></a>
+  </div>
+  <div class="vbox hrs" id="hrs">
+    <div class="open" id="open"><i></i><span>Checking…</span></div>
+    <div data-d="1,2,3,4,5"><span>Monday to Friday</span><span>10 am to 6 pm</span></div>
+    <div data-d="6"><span>Saturday</span><span>10 am to 5 pm</span></div>
+    <div data-d="0"><span>Sunday, March to December</span><span>12 to 4 pm</span></div>
+    <p style="margin:12px 0 0;color:var(--muted);font-size:15px">Special holiday hours are posted on Google and Instagram.</p>
+  </div>
+</div></section>
+<div class="wrap"><footer><span>Stone House Decor · Calgary, Alberta</span><span>Concept by Hiantra</span></footer></div>
+
+<script>
+(()=>{
+const lid=document.getElementById('lid'),crate=document.getElementById('crate'),send=document.getElementById('send');
+document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+ if(g.hasAttribute('data-single'))g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));else b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');draw()}));
+function draw(){const t=document.querySelector('#theme [aria-pressed=true]'),items=[...document.querySelectorAll('#items [aria-pressed=true]')].map(b=>b.textContent);
+ lid.textContent=t.textContent;lid.style.background=t.dataset.c;
+ crate.innerHTML=items.length?items.map(i=>`<span class="it">${i}</span>`).join(''):'<span class="empty">Pick what goes in.</span>';
+ send.href='mailto:bttilden@telus.net?subject='+encodeURIComponent(t.textContent+' gift box')+'&body='+encodeURIComponent(`Hi Tracey, I'd like a ${t.textContent} gift box with: ${items.join(', ')||'(your suggestions)'}.\nBudget:\nNeeded by:\n`);}
+draw();
+const n=new Date(Date.now()-6*3600e3),d=n.getUTCDay(),h=n.getUTCHours()+n.getUTCMinutes()/60,m=n.getUTCMonth();
+const o=d>=1&&d<=5?h>=10&&h<18:d===6?h>=10&&h<17:(m>=2&&h>=12&&h<16),e=document.getElementById('open');e.classList.toggle('on',o);e.querySelector('span').textContent=o?'Open now':'Closed now';
+document.querySelectorAll('#hrs [data-d]').forEach(r=>r.classList.toggle('today',r.dataset.d.split(',').includes(String(d))));
+})();
+</script>
+</body>
+</html>

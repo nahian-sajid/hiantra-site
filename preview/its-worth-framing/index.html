@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3f2ee">
+<title>It's Worth Framing &amp; Midtowne Gallery — concept</title>
+<style>
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--bg:#f3f2ee;--card:#fff;--ink:#191919;--muted:#6b6a64;--line:#e2e0d9;--gold:#e2b100;--gold-d:#a88300;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button,input{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--gold-d);outline-offset:3px}img{display:block;max-width:100%}
+.concept{background:var(--ink);color:#cbc9c2;font-size:12px;text-align:center;padding:8px 16px}.concept b{color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{display:flex;align-items:center;gap:22px;height:78px}
+.logo{margin-right:auto;text-decoration:none;font:700 22px/1 Outfit;letter-spacing:-.02em}.logo i{font-style:normal;display:inline-block;width:10px;height:10px;background:var(--gold);border-radius:2px;margin-right:8px}
+.logo small{display:block;font:500 12px Inter;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+nav{display:flex;gap:24px;font-size:15px;font-weight:600;color:var(--muted)}nav a{text-decoration:none}nav a:hover{color:var(--ink)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--ink);color:#fff;font:700 15px Inter;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 #000;transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+.btn:active{transform:translateY(3px);box-shadow:0 0 0 #000}
+.btn.gold{background:var(--gold);color:#1c1700;box-shadow:0 3px 0 var(--gold-d)}
+
+.hero{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px;align-items:center;padding:24px 0 70px}
+.eyebrow{font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d)}
+h1{font:600 clamp(46px,6vw,88px)/.95 Outfit;letter-spacing:-.04em;margin:12px 0 0}
+.hero p{font-size:19px;color:#45443f;max-width:40ch;margin:20px 0 26px}
+
+/* framer */
+.framer{background:var(--card);border-radius:28px;padding:24px;box-shadow:0 2px 0 var(--line)}
+.wall{height:400px;border-radius:18px;background:#dcd8cf;display:grid;place-items:center;position:relative;overflow:hidden;transition:background .3s}
+.frame{--fw:22px;--mat:46px;--fc:#1b1b1b;--mc:#fbfaf6;padding:var(--fw);background:var(--fc);box-shadow:0 12px 24px rgba(0,0,0,.18),inset 0 0 0 2px rgba(255,255,255,.12);transition:padding .3s var(--ease),background .3s}
+.frame .mat{padding:var(--mat);background:var(--mc);transition:padding .3s var(--ease),background .3s}
+.art{width:230px;height:170px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.art.placeholder{background:linear-gradient(180deg,#9fb8c9 0 42%,transparent 42%),linear-gradient(160deg,transparent 52%,#5c6b52 52%),linear-gradient(200deg,#7f8f6a 0 60%,#4b5940 60%)}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.ctl p{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:38px;height:38px;border-radius:10px;border:2px solid transparent;cursor:pointer;transition:transform .14s var(--ease)}
+.sw button:active{transform:scale(.92)}.sw button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 2px #fff}
+.seg{display:flex;gap:6px}.seg button{flex:1;height:38px;border-radius:10px;border:0;background:var(--bg);cursor:pointer;font-weight:700;font-size:14px}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.up{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.up label{font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.up input{position:absolute;opacity:0;width:1px;height:1px}
+.up small{color:var(--muted)}
+
+section{padding:74px 0}
+h2{font:600 clamp(36px,4.6vw,58px)/1 Outfit;letter-spacing:-.035em;margin:0 0 14px}
+.sub{color:var(--muted);font-size:19px;max-width:54ch;margin:0 0 30px}
+.shop{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px}
+.shop img{width:100%;height:300px;object-fit:cover;border-radius:18px}
+.we{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.card{background:var(--card);border-radius:20px;padding:24px;box-shadow:0 2px 0 var(--line)}
+.card h3{font:600 22px Outfit;letter-spacing:-.02em;margin:0 0 6px}.card p{margin:0;color:#45443f;font-size:15px}
+.frame-it{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.frame-it span{padding:9px 14px;border-radius:999px;background:var(--card);box-shadow:0 1px 0 var(--line);font-weight:600;font-size:15px}
+.comm{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.comm img{width:100%;height:340px;object-fit:cover;border-radius:18px}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.vbox{background:var(--card);border-radius:22px;padding:28px;box-shadow:0 2px 0 var(--line)}
+.vbox a.r{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;font-weight:700;overflow-wrap:anywhere}.vbox a.r span{color:var(--muted);font-weight:400}
+.hrs div{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line)}.hrs div.today{font-weight:800;color:var(--gold-d)}
+.open{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:8px}.open i{width:9px;height:9px;border-radius:50%;background:#a59d92}.open.on i{background:#22a050}
+footer{padding:30px 0 46px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){
+ .wrap{padding:0 16px}nav{display:none}
+ .hero,.visit{grid-template-columns:minmax(0,1fr)}.shop,.comm,.we{grid-template-columns:1fr}.shop img,.comm img{height:240px}
+ .wall{height:320px}.art{width:170px;height:126px}.frame{--fw:16px;--mat:30px}.ctl{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="concept"><b>Concept redesign</b> by Hiantra for It's Worth Framing &amp; Midtowne Gallery. Not the official site.</div>
+<div class="wrap">
+<header>
+  <a class="logo" href="#"><i></i>It's Worth Framing<small>&amp; Midtowne Gallery</small></a>
+  <nav><a href="#try">Try a frame</a><a href="#shop">The shop</a><a href="#visit">Visit</a></nav>
+  <a class="btn gold" href="tel:4032527063">403-252-7063</a>
+</header>
+<div class="hero">
+  <div>
+    <div class="eyebrow">Custom framing in Calgary since 1983</div>
+    <h1>Some things are worth framing.</h1>
+    <p>One of the largest frame selections in the city, and designers who'll help you pick the one that makes the piece. Jerseys, keepsakes, certificates, posters and fine art.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#try">Try a frame</a><a class="btn gold" href="#visit">Visit the shop</a></div>
+  </div>
+  <div class="framer" id="try">
+    <div class="wall" id="wall"><div class="frame" id="frame"><div class="mat"><div class="art placeholder" id="art" role="img" aria-label="Your picture"></div></div></div></div>
+    <div class="ctl">
+      <div><p>Frame</p><div class="sw" id="fc" role="group" aria-label="Frame colour">
+        <button style="background:#1b1b1b" data-v="#1b1b1b" aria-pressed="true" aria-label="Black"></button>
+        <button style="background:#b88a3e" data-v="#b88a3e" aria-pressed="false" aria-label="Gold"></button>
+        <button style="background:#7a4a2a" data-v="#7a4a2a" aria-pressed="false" aria-label="Walnut"></button>
+        <button style="background:#d9c7a7" data-v="#d9c7a7" aria-pressed="false" aria-label="Natural oak"></button>
+        <button style="background:#f6f5f0" data-v="#f6f5f0" aria-pressed="false" aria-label="White"></button></div></div>
+      <div><p>Mat</p><div class="sw" id="mc" role="group" aria-label="Mat colour">
+        <button style="background:#fbfaf6" data-v="#fbfaf6" aria-pressed="true" aria-label="Off white"></button>
+        <button style="background:#1b1b1b" data-v="#1b1b1b" aria-pressed="false" aria-label="Black"></button>
+        <button style="background:#9aa7a0" data-v="#9aa7a0" aria-pressed="false" aria-label="Sage"></button>
+        <button style="background:#2f3f5a" data-v="#2f3f5a" aria-pressed="false" aria-label="Navy"></button></div></div>
+      <div><p>Frame width</p><div class="seg" id="fw"><button data-v="10px" aria-pressed="false">Thin</button><button data-v="22px" aria-pressed="true">Medium</button><button data-v="36px" aria-pressed="false">Bold</button></div></div>
+      <div><p>Mat width</p><div class="seg" id="mw"><button data-v="0px" aria-pressed="false">None</button><button data-v="46px" aria-pressed="true">Classic</button><button data-v="76px" aria-pressed="false">Gallery</button></div></div>
+    </div>
+    <div class="up"><span><label for="file">Try it on your own photo</label><input id="file" type="file" accept="image/*"> <small>· stays on your device</small></span><a class="btn" id="mail" href="#">Email this combo</a></div>
+  </div>
+</div>
+</div>
+
+<section id="shop" style="padding-top:10px"><div class="wrap">
+  <h2>Hundreds of corners to choose from.</h2>
+  <p class="sub">Our experienced designers can create a stunning look for your home or business.</p>
+  <div class="shop">
+    <img src="img/inside.webp" alt="The framing shop with walls of frame corner samples" loading="lazy">
+    <img src="img/samples.webp" alt="Close-up of frame corner samples" loading="lazy">
+    <img src="img/outside.webp" alt="It's Worth Framing storefront sign" loading="lazy">
+  </div>
+  <div class="we">
+    <div class="card"><h3>Custom framing</h3><p>Custom cut mats and unique frames, designed with you.</p></div>
+    <div class="card"><h3>On-site custom framing</h3><p>Ask us about on-site framing for your home or business.</p></div>
+    <div class="card"><h3>Art consultations</h3><p>Midtowne Gallery showcases artwork from Western Canadian artists.</p></div>
+  </div>
+  <div class="frame-it"><span>Commemorative jerseys</span><span>Collectable plates in shadowboxes</span><span>Keepsakes</span><span>Posters</span><span>Certificates and awards</span><span>Collectables</span></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <h2>Commercial spaces, too.</h2>
+  <p class="sub">Framed art for offices, hallways and common rooms.</p>
+  <div class="comm">
+    <img src="img/hallway.webp" alt="Framed aurora prints along a hallway" loading="lazy">
+    <img src="img/moraine-room.webp" alt="Framed poster on a blue wall" loading="lazy">
+    <img src="img/trees-room.webp" alt="Framed painting above two armchairs" loading="lazy">
+  </div>
+</div></section>
+
+<section id="visit" style="padding-top:0"><div class="wrap visit">
+  <div class="vbox">
+    <h2 style="font-size:36px">Come see the wall</h2>
+    <a class="r" href="https://www.google.com/maps/search/?api=1&amp;query=9250+Macleod+Trail+SE+Calgary" target="_blank" rel="noopener">9250 Macleod Trail SE <span>Map</span></a>
+    <a class="r" href="tel:4032527063">403-252-7063 <span>Call</span></a>
+    <a class="r" href="mailto:iwf@telus.net">iwf@telus.net <span>Email</span></a>
+  </div>
+  <div class="vbox hrs" id="hrs">
+    <div class="open" id="open"><i></i><span>Checking…</span></div>
+    <div data-d="1"><span>Monday</span><span>10 am to 4 pm</span></div>
+    <div data-d="2,3,4"><span>Tuesday to Thursday</span><span>10 am to 6 pm</span></div>
+    <div data-d="5,6"><span>Friday and Saturday</span><span>10 am to 4 pm</span></div>
+    <div data-d="0"><span>Sunday</span><span>Closed</span></div>
+  </div>
+</div></section>
+<div class="wrap"><footer><span>It's Worth Framing · Midtowne Gallery · Calgary, Alberta</span><span>Concept by Hiantra</span></footer></div>
+
+<script>
+(()=>{
+const f=document.getElementById('frame'),art=document.getElementById('art'),mail=document.getElementById('mail');const S={fc:'#1b1b1b',mc:'#fbfaf6',fw:'22px',mw:'46px'};
+const name={};document.querySelectorAll('.sw button').forEach(b=>name[b.dataset.v+b.parentElement.id]=b.getAttribute('aria-label'));
+['fc','mc','fw','mw'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));S[id]=b.dataset.v;apply()}));
+function apply(){f.style.setProperty('--fc',S.fc);f.style.setProperty('--mc',S.mc);f.style.setProperty('--fw',S.fw);f.style.setProperty('--mat',S.mw);
+ const t=`Frame: ${name[S.fc+'fc']}, ${document.querySelector('#fw [aria-pressed=true]').textContent.toLowerCase()} width\nMat: ${S.mw==='0px'?'none':name[S.mc+'mc']+', '+document.querySelector('#mw [aria-pressed=true]').textContent.toLowerCase()}\nWhat I'm framing:\nSize:\n`;
+ mail.href='mailto:iwf@telus.net?subject='+encodeURIComponent('Framing idea')+'&body='+encodeURIComponent(t);}
+document.getElementById('file').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const r=im.width/im.height,w=Math.min(260,200*r);art.style.width=w+'px';art.style.height=(w/r)+'px';art.classList.remove('placeholder');art.style.backgroundImage=`url(${u})`};im.src=u});
+apply();
+const n=new Date(Date.now()-6*3600e3),d=n.getUTCDay(),h=n.getUTCHours()+n.getUTCMinutes()/60;const c=[0,16,18,18,18,16,16][d],o=c&&h>=10&&h<c,e=document.getElementById('open');
+e.classList.toggle('on',!!o);e.querySelector('span').textContent=o?'Open now':'Closed now';
+document.querySelectorAll('#hrs [data-d]').forEach(r=>r.classList.toggle('today',r.dataset.d.split(',').includes(String(d))));
+})();
+</script>
+</body>
+</html>
