@@ -279,14 +279,30 @@ footer.site .fine{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
 <div class="who"><img src="nahian.jpg" alt="Nahian Sajid, founder of Hiantra" width="96" height="96"><div><b>Nahian Sajid</b><span>Founder. Computer engineering graduate and software engineer.</span></div></div></div>
 <div class="cta-band" id="contact"><div><h2>Let's take work off your plate.</h2><p>Tell us what takes up your time. We'll tell you honestly whether software or AI can help, and what it would cost. The first call is free.</p></div>
 <div class="cf"><form id="cform" action="https://hiantra.tailc9e8a1.ts.net:8443/api/contact" method="post" novalidate>
-<div class="row2"><label>Name<input name="name" autocomplete="name" required maxlength="100"></label><label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label></div>
-<div class="row2"><label><span class="lt">Phone <em>optional</em></span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label><label><span class="lt">Business <em>optional</em></span><input name="company" autocomplete="organization" maxlength="120"></label></div>
-<label>What do you need help with?<textarea name="message" rows="4" required maxlength="3000"></textarea></label>
-<label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label><input type="hidden" name="t" value="">
-<div class="cta"><button class="btn go" type="submit">Send message <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn" type="button" id="showPhone" aria-expanded="false" aria-controls="phoneNum">Call instead</button></div>
-<p id="phoneNum" class="phone-reveal" hidden>Call or text <a href="tel:+14038353618">(403) 835-3618</a></p>
-<p id="cstatus" class="cstatus" role="status" aria-live="polite"></p>
-<p class="fine">We only use what you send to reply to you. See our <a href="privacy.html">privacy policy</a>. Prefer email? <a href="mailto:nahiantra@gmail.com">nahiantra@gmail.com</a></p>
+<style>
+#cform [hidden]{display:none!important}
+#cform .steps{font-size:13px;color:inherit;opacity:.78;display:flex;gap:12px;align-items:center}
+#cform progress{height:6px;flex:1;accent-color:#36b979}
+#cform .ask{display:block;font-size:20px;font-weight:600;margin:18px 0 12px}
+#cform .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px;margin-bottom:18px}
+#cform .choices button{background:rgba(70,158,116,.08);border:1px solid #6c9680;border-radius:12px;padding:14px;text-align:left;font:inherit;color:inherit;cursor:pointer}
+#cform .choices button:hover,#cform .choices button[aria-pressed=true]{background:#15573d;color:white}
+#cform .fine{font-size:13px;line-height:1.6}
+#cform label{display:block}
+#cform input,#cform textarea{width:100%;box-sizing:border-box}
+#cform .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+</style>
+<div class="steps"><span id="counter" aria-live="polite"></span><progress max="5" value="1" aria-label="Progress"></progress></div>
+<div data-q><div class="ask">What do you need help with?</div><div class="choices">
+<button type="button">Answering calls</button><button type="button">Automating tasks</button><button type="button">Building a website</button><button type="button">Custom software</button><button type="button">Something else</button></div></div>
+<div data-q hidden><label><span class="ask">What would you like us to change?</span><textarea name="details" rows="3" maxlength="2400" placeholder="One sentence is enough." required></textarea></label></div>
+<div data-q hidden><label><span class="ask">What’s your name?</span><input name="name" autocomplete="name" maxlength="100" required></label></div>
+<div data-q hidden><label><span class="ask">Where should we email you?</span><input name="email" type="email" autocomplete="email" maxlength="200" required></label></div>
+<div data-q hidden><label><span class="ask">Would you prefer a callback?</span>Phone number (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="40"></label></div>
+<input name="website" hidden tabindex="-1" autocomplete="off">
+<div class="cta"><button class="btn" type="button" id="prev" hidden>Back</button><button class="btn go" type="submit" hidden>Continue</button><a class="btn" href="tel:+14038353618">Call instead</a></div>
+<p id="cstatus" role="status"></p>
+<p class="fine">We use your details to respond to this enquiry. <a href="https://nahian-sajid.github.io/hiantra-site/privacy.html">Privacy policy</a> · <a href="mailto:nahiantra@gmail.com">nahiantra@gmail.com</a></p>
 </form></div></div></div>
 </div></section>
 </main><footer class="site"><div class="wrap">
@@ -306,16 +322,40 @@ function draw(){let d='M0 32';for(let x=0;x<=600;x+=6){const env=Math.sin(x/600*
 function loop(){t+=.045;draw();if(!document.hidden)requestAnimationFrame(loop);else setTimeout(()=>requestAnimationFrame(loop),500)}
 draw();if(!still)requestAnimationFrame(loop);
 }</script><script>{
-const f=document.getElementById('cform');if(f){const st=document.getElementById('cstatus');f.t.value=Date.now();
-const b=document.getElementById('showPhone'),pn=document.getElementById('phoneNum');b.addEventListener('click',()=>{pn.hidden=false;b.setAttribute('aria-expanded','true');pn.querySelector('a').focus()});
-const say=(m,c)=>{st.textContent=m;st.className='cstatus '+(c||'')};
-f.addEventListener('submit',async(e)=>{e.preventDefault();
-let bad=null;for(const n of ['name','email','message']){const el=f[n];const ok=n==='email'?/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()):el.value.trim().length>(n==='message'?4:0);el.setAttribute('aria-invalid',ok?'false':'true');if(!ok&&!bad)bad=el}
-if(bad){say('Please fill in your name, a valid email and a short message.','err');bad.focus();return}
-const btn=f.querySelector('[type=submit]');btn.disabled=true;say('Sending...');
-try{const r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f))});
-const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'');
-f.reset();f.t.value=Date.now();say("Thanks, your message was sent. We'll reply by email, usually within one business day.",'ok')}
-catch(err){say((err.message||"Couldn't send right now.")+' You can also email nahiantra@gmail.com.','err')}
-finally{btn.disabled=false}})}
+(()=>{
+const f=document.getElementById('cform'),pages=[...f.querySelectorAll('[data-q]')],next=f.querySelector('[type=submit]'),prev=f.querySelector('#prev'),msg=f.querySelector('#cstatus');
+let index=0,service='',start=Date.now(),busy=false;
+function show(n,focus=true){
+ index=n;msg.textContent='';
+ pages.forEach((p,i)=>p.hidden=i!==n);
+ f.querySelector('#counter').textContent='Step '+(n+1)+' of '+pages.length;
+ f.querySelector('progress').value=n+1;
+ next.hidden=prev.hidden=n===0;next.textContent=n===pages.length-1?'Send message':'Continue';
+ if(focus)pages[n].querySelector('input,textarea,button').focus();
+}
+show(0,false);
+f.querySelectorAll('.choices button').forEach(b=>b.onclick=()=>{service=b.textContent;f.querySelectorAll('.choices button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));show(1)});
+prev.onclick=()=>show(index-1);
+f.onsubmit=async e=>{
+ e.preventDefault();if(!index||busy)return;
+ const field=pages[index].querySelector('input,textarea'),val=field.value.trim();
+ if(!field.reportValidity())return;
+ if((field.required&&!val)||(index===1&&val.length<5)){msg.textContent='Please add a little more detail.';field.focus();return}
+ if(field.name==='phone'&&val&&!/^[0-9+(). -]{7,40}$/.test(val)){msg.textContent='Check the number or leave it blank.';return}
+ if(index<pages.length-1){show(index+1);return}
+ if(Date.now()-start<2600){msg.textContent='Please check your details and try again.';return}
+ const data=new URLSearchParams(new FormData(f));data.set('t',String(start));data.set('service',service);data.set('message',service+'\n'+data.get('details'));data.delete('details');
+ busy=next.disabled=prev.disabled=true;msg.textContent='Sending…';
+ try{
+ const headers={'Content-Type':'application/x-www-form-urlencoded'};
+ if(f.dataset.intake)headers['X-Hiantra']='intake';
+ const r=await fetch(f.action,{method:'POST',headers,body:data});const out=await r.json();
+ if(!r.ok||!out.ok)throw Error(out.error||'Delivery was not confirmed.');
+ f.reset();show(0,false);start=Date.now();f.querySelectorAll('.choices button').forEach(x=>x.removeAttribute('aria-pressed'));
+ msg.textContent='Thanks, your message was received.';
+ }catch(err){msg.textContent='Could not confirm delivery. Please check your details or email us.'}
+ finally{busy=next.disabled=prev.disabled=false}
+};
+})();
 }</script></body></html>
+
