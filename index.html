@@ -61,7 +61,7 @@ footer.site .fine{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><div class="bar">
 <a class="brand" href="index.html"><img src="hiantra-mark.png" alt="" width="36" height="19">Hiantra</a>
-<nav class="main" aria-label="Main"><a href="index.html#services">Services</a><a href="index.html#pricing">Pricing</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+<nav class="main" aria-label="Main"><a href="index.html#services">Services</a><a href="#plan">Free plan</a><a href="index.html#pricing">Pricing</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
 <a class="btn go" href="index.html#contact">Book a free call</a>
 </div></div></header>
 <main id="main"><style>
@@ -277,6 +277,64 @@ footer.site .fine{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
 <div class="about"><div><h2 id="aboutH">A small studio that picks up the phone</h2>
 <p class="lead">Hiantra is a software studio in Calgary run by Nahian Sajid. You work directly with the person building your software, from the first call to every change after.</p></div>
 <div class="who"><img src="nahian.jpg" alt="Nahian Sajid, founder of Hiantra" width="96" height="96"><div><b>Nahian Sajid</b><span>Founder. Computer engineering graduate and software engineer.</span></div></div></div>
+<style>
+#plan{margin:48px auto;padding:clamp(18px,4vw,40px);border-radius:24px;background:#eff8f2;color:#113829}
+#plan summary{cursor:pointer;font-size:clamp(21px,3vw,32px);font-weight:650;line-height:1.25}
+#plan form{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+#plan input,#plan select{display:block;box-sizing:border-box;width:100%;min-width:0;background:white;color:#15392b;padding:12px;font:inherit;border:1px solid #90b3a3;border-radius:10px;margin-top:6px}
+#plan form button{align-self:end}#plan p{margin:16px 0}#planResult{overflow-wrap:anywhere}
+#planResult li{padding:12px;margin:8px 0;border-left:3px solid #259361;background:white;list-style:none;border-radius:4px}
+#planResult button{margin:5px 5px 5px 0}
+@media print{body:has(#planResult:not([hidden])) *{visibility:hidden}#planResult,#planResult *{visibility:visible!important}#planResult{position:absolute;top:0;left:0;width:100%;color:black}#planResult button{display:none}}
+</style>
+<details id="plan"><summary>Build your free automation plan</summary>
+<p>Six questions. See a workflow and estimate the time you could save. Keep customer and patient information out of your answers.</p>
+<form id="planForm">
+<label>Your industry<select name="industry"><option>Dental</option><option>Gym</option><option>Barbershop</option><option>Automotive</option><option>Contractor</option><option>Real estate</option><option>Registry</option><option>Salon</option><option>Other</option></select></label>
+<label>Team size<input type="number" required min="1" max="100000" name="team"></label>
+<label>Which job takes the most time?<select name="job"><option>Booking and cancellations</option><option>Returning customers</option><option>Quotes and follow-ups</option><option>Reviews and complaints</option><option>Stock and supplies</option></select></label>
+<label>How often per week?<input type="number" min="1" max="100000" name="volume" required></label>
+<label>Minutes per task today<input type="number" name="minutes" required min="1" max="1440"></label>
+<label>What tools do you use?<input required name="tools" maxlength="90" placeholder="Calendar, spreadsheet or paper"></label>
+<button class="btn go">See my plan</button></form>
+<div id="planResult" hidden aria-live="polite"><h3>Hiantra · Your automation plan</h3><p id="planIntro"></p><ol></ol><p id="planValue"></p><p id="planDemo"></p>
+<p>Next step: test one workflow with sample records before connecting live accounts. Nahian Sajid · nahiantra@gmail.com</p>
+<button class="btn" type="button" id="planPrint">Print / Save PDF</button><button class="btn go" type="button" id="planAsk">Request a consultation</button></div>
+</details>
+<script>
+(()=>{
+const f=document.getElementById('planForm'),out=document.getElementById('planResult'),fields=f.elements;
+const choices=['cleaning','trial class','haircut','service visit','estimate visit','property viewing','registration appointment','salon visit','appointment'];
+const jobs=[
+ ['Check the calendar for an opening','Confirm the selected time','Offer cancelled slots to the waitlist','A time just opened for your VISIT. Would you like it?'],
+ ['Find customers due for another visit','Review permission to contact','Offer a time and record their reply','Ready for your next VISIT? What day works best?'],
+ ['Prepare an itemized estimate','Review scope and price with staff','Follow up after three days if still open','Any questions about your estimate? I can walk you through it.'],
+ ['Check completed visits','Request honest feedback the next day','Flag concerns for a person to answer','How was your VISIT? We welcome your feedback.'],
+ ['Count supplies after each job','Compare with your minimum stock','Prepare a reorder for approval','Stock is low. Please check remaining units before ordering.']
+];
+f.oninput=()=>out.hidden=true;
+f.onsubmit=e=>{
+ e.preventDefault();
+ const {industry,team,volume,minutes,tools,job}=Object.fromEntries(new FormData(f));
+ const visit=choices[fields.industry.selectedIndex],steps=jobs[fields.job.selectedIndex],hours=volume*minutes/60;
+ const intro=industry+' · '+job+' for a team of '+team+'. Start with '+tools+' and test one '+visit+' workflow.';
+ const value=volume+' tasks × '+minutes+' min = '+hours.toFixed(1)+' hours weekly. If you save 25% of that time at CAD $30/hour for 52 weeks, that is about '+(hours*13).toFixed(1)+' hours or CAD $'+Math.round(hours*390).toLocaleString('en-CA')+' of staff time per year before costs. Illustrative only.';
+ const demo='Sample message · '+steps[3].replace('VISIT',visit);
+ document.getElementById('planIntro').textContent=intro;
+ out.querySelector('ol').replaceChildren(...steps.slice(0,3).map((s,i)=>{const li=document.createElement('li');li.textContent=(i+1)+'  '+s;return li}));
+ document.getElementById('planValue').textContent=value;document.getElementById('planDemo').textContent=demo;
+ out.hidden=false;out.scrollIntoView({block:'nearest'});
+ document.getElementById('planPrint').onclick=()=>window.print();
+ document.getElementById('planAsk').onclick=()=>{
+  const form=document.getElementById('cform'),details=form.elements.details;
+  if(details.value&&!confirm('Replace your existing enquiry text with this plan?'))return;
+  form.querySelectorAll('.choices button')[1].click();
+  details.value=['I would like a consultation.',intro,...steps.slice(0,3),value].join('\n');
+  details.focus();form.scrollIntoView({block:'center'});
+ };
+};
+})();
+</script>
 <div class="cta-band" id="contact"><div><h2>Let's take work off your plate.</h2><p>Tell us what takes up your time. We'll tell you honestly whether software or AI can help, and what it would cost. The first call is free.</p></div>
 <div class="cf"><form id="cform" action="https://hiantra.tailc9e8a1.ts.net:8443/api/contact" method="post" novalidate>
 <style>
