@@ -1,0 +1,44 @@
+/* Hiantra Receptionist: customer + client pages.
+   Light, quiet, typographic. One accent: the business's own brand color (--brand). */
+:root {
+  --brand:#1f6b4a; --brand-ink:#fff;
+  --bg:#f6f6f4; --surface:#fff; --sunk:#efefec; --ink:#16181a; --ink-2:#4a4f55; --ink-3:#80868d;
+  --line:#e3e3df; --line-2:#d3d3ce; --danger:#b42318; --warn-bg:#fdf3e1; --warn-ink:#8a5a0a;
+  --r:10px; --r-lg:14px; --font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme:light;
+}
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+html, body { margin:0; }
+body { background:var(--bg); color:var(--ink); font:15px/1.5 var(--font); -webkit-font-smoothing:antialiased; }
+a { color:var(--ink); text-underline-offset:2px; }
+h1, h2, h3 { letter-spacing:-.01em; }
+input, textarea, select { width:100%; font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--line-2); border-radius:var(--r); padding:10px 12px; outline:none; }
+input:focus, textarea:focus, select:focus { border-color:var(--ink); box-shadow:0 0 0 3px rgba(22,24,26,.08); }
+textarea { resize:vertical; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; font:600 14px/1 var(--font); padding:11px 16px; border-radius:var(--r); border:1px solid transparent; cursor:pointer; text-decoration:none; white-space:nowrap; }
+.btn-primary { background:var(--brand); color:var(--brand-ink); }
+.btn-primary:hover { filter:brightness(.94); }
+.btn-quiet { background:var(--surface); color:var(--ink); border-color:var(--line-2); }
+.btn-quiet:hover { background:var(--sunk); }
+.btn:disabled { opacity:.5; cursor:default; }
+.icon-btn { width:44px; height:44px; flex:0 0 44px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; border:1px solid var(--line-2); background:var(--surface); color:var(--ink); cursor:pointer; }
+.icon-btn svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.icon-btn.on { background:var(--brand); border-color:var(--brand); color:var(--brand-ink); }
+.icon-btn.send { background:var(--ink); border-color:var(--ink); color:#fff; }
+.muted { color:var(--ink-3); font-size:13px; }
+.label { display:block; font-size:13px; font-weight:500; color:var(--ink-2); margin:0 0 6px; }
+.monogram { width:36px; height:36px; border-radius:9px; background:var(--brand); color:var(--brand-ink); display:inline-flex; align-items:center; justify-content:center; font-weight:650; font-size:15px; flex:0 0 36px; }
+/* conversation */
+.thread { display:flex; flex-direction:column; gap:10px; }
+.msg { max-width:78%; padding:10px 14px; border-radius:16px; line-height:1.45; white-space:pre-wrap; word-wrap:break-word; }
+.msg.agent { align-self:flex-start; background:var(--surface); border:1px solid var(--line); border-bottom-left-radius:6px; }
+.msg.caller { align-self:flex-end; background:var(--ink); color:#fff; border-bottom-right-radius:6px; }
+.msg.live { opacity:.55; }
+.msg-flag { align-self:flex-start; margin:-2px 0 2px 6px; background:none; border:0; padding:2px 4px; font:12px var(--font); color:var(--ink-3); cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
+.msg-flag:hover { color:var(--ink-2); } .msg-flag[disabled] { text-decoration:none; cursor:default; }
+.composer { display:flex; gap:8px; align-items:center; }
+.composer input { border-radius:999px; padding:12px 16px; }
+.status-line { font-size:13px; color:var(--ink-3); min-height:18px; }
+.status-line b { color:var(--brand); font-weight:600; }
+.fine { font-size:12px; color:var(--ink-3); }
