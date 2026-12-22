@@ -64,6 +64,145 @@ footer.site .fine{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
 <nav class="main" aria-label="Main"><a href="index.html#services">Services</a><a href="#plan">Free plan</a><a href="index.html#pricing">Pricing</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
 <a class="btn go" href="index.html#contact">Book a free call</a>
 </div></div></header>
+<script>
+(() => {
+function hiantraReveal(canvas, dark, duration, onFrame) {
+  const p = canvas.getContext('2d');
+  const ink = dark ? '#fafbf9' : '#080a09';
+  const accent = dark ? '#52df92' : '#005d29';
+  canvas.width = Math.min(1920, Math.max(640, Math.round(canvas.clientWidth * (window.devicePixelRatio || 1))));
+  canvas.height = Math.round(canvas.width * 9 / 16);
+  p.scale(canvas.width / 1920, canvas.height / 1080);
+  const clamp=x=>Math.min(1,Math.max(0,x)),smooth=x=>(x=clamp(x),x*x*x*(10+x*(-15+6*x))),pi=Math.PI;
+
+  const paths=[
+  'M0 0H50V67H206V0H256V173H206V104H50V173H0Z',
+  'M318 0H367V173H318Z',
+  'M410 173L539 0H562L691 173H638L550 50L462 173Z',
+  'M715 173V0H746L889 113V0H935V160Q935 173 922 173H898L761 61V173Z',
+  'M972 0H1188V35H1105V173H1056V35H972Z',
+  'M1225 173V0H1385C1434 0 1463 20 1463 58Q1463 110 1393 115L1463 173H1402L1336 115H1274V173ZM1274 35V83H1383Q1415 83 1415 58Q1415 35 1383 35Z',
+  'M1480 173L1609 0H1632L1762 173H1709L1621 50L1533 173Z'].map(s=>new Path2D(s))
+  const tri=new Path2D('M0 -42L44 22H-44Z')
+  function draw(t){
+  p.clearRect(0,0,1920,1080);
+    p.save();
+    p.translate(960,540)
+  const ease=(a,b)=>smooth((t-a)/(b-a)),split=ease(1.27,2.15),fold=ease(.48,1.21),scale=1.65-.45*fold-.50*split+.12*Math.sin(pi*fold)
+  p.scale(scale,scale)
+  const X=[128,342,550,825,1080,1344,1621],D=[.2,.105,0,.04,.095,.155,0]
+  for(let i of [0,1,3,4,5]){
+  let k=ease(1.48+D[i],2.19+D[i]),x=X[i]-881
+  if(!k)continue
+  p.save();
+    p.globalAlpha=k;
+    p.translate(x*(.62+.38*k),(i%2?1:-1)*120*(1-k));
+    p.scale(.45+.55*k,k);
+    p.translate(-X[i],-86.5);
+    p.fillStyle=ink;
+    p.fill(paths[i],'evenodd');
+    p.restore()
+  }
+  for(let j=0;
+    j<2;
+    j++){
+  let sign=j?1:-1,i=j?6:2,x=X[i]-881
+  p.save();
+    p.translate(x*split,-54*(1-fold));
+    p.rotate((1-fold)*-pi*.82)
+  let k=ease(.53,.99)
+  p.save();
+    p.globalAlpha=k*(1-.5*(1-split));
+    p.scale(.32+.68*k,.32+.68*k);
+    p.translate(-X[i],-86.5);
+    p.fillStyle=ink;
+    p.fill(paths[i]);
+    p.restore();
+    p.restore()
+  }
+  for(let j=0;
+    j<2;
+    j++){
+  let sign=j?1:-1,x=X[j?6:2]-881,k=ease(-.08,.51),r=132*k*(1-fold)+14*Math.sin(pi*fold),a=pi*(1.67*k+.83*fold)
+  p.save();
+    p.translate(x*split+sign*r*Math.cos(a),sign*r*Math.sin(a)+65*fold)
+  p.rotate(a-pi*2.5+(j?pi:0)*(1-fold));
+    let m=(.24+1.28*k-.52*fold);
+    p.scale(m,m)
+  p.globalAlpha=.15+.85*k;
+    p.fillStyle=accent;
+    p.shadowColor='rgba(0,171,82,'+(.32*Math.sin(pi*fold))+')';
+    p.shadowBlur=32;
+    p.fill(tri);
+    p.restore()
+  }
+  p.restore()
+  if(t>2.24&&t<3.14){
+    const u=-50+2020*(t-2.24)/.90;
+    let sh=p.createLinearGradient(u-200,650,u+200,450);
+    sh.addColorStop(0,'#ffffff00');
+    sh.addColorStop(.5,'#ddffec52');
+    sh.addColorStop(1,'#ffffff00');
+    p.globalCompositeOperation='source-atop';
+    p.fillStyle=sh;
+    p.fillRect(0,0,1920,1080);
+    p.globalCompositeOperation='source-over'}
+  }
+
+
+  const start = performance.now();
+  function frame(now) {
+    if (!canvas.isConnected) return;
+    const progress = clamp((now - start) / duration);
+    draw(Math.min(3.2, progress * (onFrame ? 4.4 : 3.2)));
+    if (onFrame) onFrame(smooth((progress - .72) / .28));
+    if (progress < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+  const target = document.querySelector('header.top .brand');
+  if (!target || location.hash || scrollY || !window.Path2D ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+  try {
+    if (sessionStorage.getItem('hiantra.site.intro')) return;
+    sessionStorage.setItem('hiantra.site.intro', '1');
+  } catch { return; }
+
+  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  const cover = document.createElement('div');
+  cover.setAttribute('aria-hidden', 'true');
+  cover.style.cssText = 'position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;cursor:pointer;overflow:hidden;';
+  cover.style.background = dark ? '#0b0d0c' : '#f2f3ee';
+  const canvas = document.createElement('canvas');
+  canvas.style.cssText = 'display:block;width:min(98vw,115vh,1000px);aspect-ratio:16/9;height:auto';
+  const hint = document.createElement('span');
+  hint.textContent = 'Skip intro';
+  hint.style.cssText = 'position:absolute;bottom:8%;font:500 14px system-ui;color:' + (dark ? '#ccc' : '#424942');
+  cover.append(canvas, hint);
+  const events = ['keydown','wheel','scroll','pagehide','resize'];
+  function finish() {
+    cover.remove();
+    clearTimeout(timer);
+    for (const type of events) window.removeEventListener(type, finish);
+  }
+  const timer = setTimeout(finish, 2900);
+  cover.onclick = finish;
+  for (const type of events) window.addEventListener(type, finish, { passive:true });
+  document.body.append(cover);
+  hiantraReveal(canvas, dark, 2500, k => {
+    if (k === 1) return finish();
+    if (!k) return;
+    const box = target.getBoundingClientRect();
+    const dx = box.left + box.width / 2 - cover.clientWidth / 2;
+    const dy = box.top + box.height / 2 - cover.clientHeight / 2;
+    const scale = box.width / (.643 * canvas.clientWidth);
+    canvas.style.transform = 'translate(' + dx*k + 'px,' + dy*k + 'px) scale(' + (1+(scale-1)*k) + ')';
+    hint.style.opacity = Math.max(0, 1-5*k);
+    cover.style.opacity = Math.min(1, (1-k)*2.8);
+  });
+})();
+</script>
 <main id="main"><style>
 .hero{padding-block:clamp(28px,5vw,64px) clamp(40px,6vw,88px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
