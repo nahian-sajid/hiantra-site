@@ -58,6 +58,11 @@ footer.site .fine{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
 </style>
 <style>
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){main section.band{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}}@keyframes rise{from{opacity:0;transform:translateY(28px)}}html.still main section.band{animation:none}
+/* Colour for the lower service cards, so they don't read as one white block */
+.bento .d:nth-child(3){background:#dcf1e3}.bento .d:nth-child(3) p,.bento .d:nth-child(3) li{color:#2c4537}
+.bento .d:nth-child(4){background:#fbedcd}.bento .d:nth-child(4) p,.bento .d:nth-child(4) li{color:#4a3a1c}.bento .d:nth-child(4) .tag{color:#7a4b00}.bento .d:nth-child(4) .chk div{background:#fff}
+.bento .c{background:var(--brand);color:#fff}.bento .c p,.bento .c li{color:#cfe3d6}.bento .c .tag{color:var(--lime)}.bento .c li svg{stroke:var(--lime)}
+.bento .c .code{background:rgba(255,255,255,.09);color:#e3efe7}.bento .c .code em{color:var(--lime)}
 /* Cards gently float, with a few soft bubbles behind them */
 .bento,.tl{position:relative;isolation:isolate}
 .bento::before,.bento::after,.tl::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
