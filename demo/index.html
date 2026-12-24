@@ -85,7 +85,23 @@
 @media(prefers-reduced-motion:no-preference){.ding{animation:dingIn .4s cubic-bezier(.23,1,.32,1)}}
 @keyframes dingIn{from{transform:translate(-50%,24px);opacity:0}}
 @media(max-width:900px){.easy{grid-template-columns:1fr;gap:14px}}
-</style></head>
+</style><style>
+/* How it works: floating cards with soft bubbles */
+.steps{position:relative;isolation:isolate}
+.steps .step{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:0 10px 24px -18px #10332766}
+.steps::before,.steps::after,.steps .step:nth-child(2)::after{content:"";position:absolute;z-index:-1;border-radius:50%;background:#dff3e6;pointer-events:none}
+.steps::before{width:88px;height:88px;left:-22px;top:-26px}
+.steps::after{width:54px;height:54px;right:6%;bottom:-24px;background:#e9f6d2}
+.steps .step:nth-child(2)::after{width:22px;height:22px;right:-14px;top:-12px;background:#cfeedd}
+@media(prefers-reduced-motion:no-preference){
+.steps .step{animation:hover 5s ease-in-out infinite;transition:box-shadow .25s ease,border-color .25s ease}
+.steps .step:nth-child(2){animation-delay:-1.7s}.steps .step:nth-child(3){animation-delay:-3.4s}
+.steps .step:hover{animation-play-state:paused;border-color:var(--line-2);box-shadow:0 18px 34px -18px #10332780}
+.steps::before{animation:drift 9s ease-in-out infinite}.steps::after{animation:drift 7s ease-in-out -3s infinite}.steps .step:nth-child(2)::after{animation:drift 6s ease-in-out -1s infinite}}
+@keyframes hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,-12px)}}
+</style>
+</head>
 <body>
 <header class="top"><div class="wrap"><a class="home" href="../" aria-label="Hiantra home"><img src="../hiantra-mark.png" alt=""><b>Hiantra Receptionist</b></a><a class="btn btn-primary" href="../#contact">Book a free call</a></div></header>
 
