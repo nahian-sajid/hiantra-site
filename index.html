@@ -57,25 +57,16 @@ footer.site .fine{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
 @media (max-width:720px){footer.site .cols{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>
-/* Floating dock: main menu, follows you down the page */
-.dock{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;justify-content:center;padding:0 8px;pointer-events:none}
-.dock>div{pointer-events:auto;display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 0 0 1px var(--line2),0 16px 36px -14px rgba(13,19,16,.3)}
-@supports (backdrop-filter:blur(10px)){.dock>div{background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}}
-.dock a{position:relative;display:flex;align-items:center;gap:7px;height:46px;padding:0 14px;border-radius:999px;color:var(--ink3);font-size:14.5px;font-weight:600;text-decoration:none;white-space:nowrap}
-.dock a:hover,.dock a[aria-current]{color:var(--ink)}.dock a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.dock a[aria-current]::after{content:"";position:absolute;bottom:4px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--brand)}
-.dock svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.dock hr{width:1px;height:24px;border:0;margin:0 4px;background:var(--line2)}
-.dock a.book{background:var(--night);color:#fff}.dock a.book svg{color:var(--lime)}
-@media (prefers-reduced-motion:no-preference){.dock a{transition:transform .18s cubic-bezier(.34,1.56,.64,1),color .15s}.dock a:hover{transform:translateY(-2px)}html{scroll-behavior:smooth}}
-@media (max-width:720px){.dock a{flex-direction:column;justify-content:center;gap:3px;height:54px;padding:0 8px;font-size:11px}.dock hr,.dock a.wide{display:none}.dock>div{gap:0;padding:4px}}
-header.top{position:static}header.top .bar,header.top .bar[class]{background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0}header.top .btn{margin-left:auto}body{padding-bottom:90px}[id]{scroll-margin-top:24px}
+nav.main a[aria-current]{color:var(--ink);background:var(--bg)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+[id]{scroll-margin-top:90px}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><div class="bar">
 <a class="brand" href="index.html"><img src="hiantra-mark.png" alt="" width="36" height="19">Hiantra</a>
+<nav class="main" aria-label="Main"><a href="demo/">Receptionist</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#about">About</a></nav>
 <a class="btn go" href="index.html#contact">Book a free call</a>
 </div></div></header>
 <script>
@@ -396,64 +387,7 @@ function hiantraReveal(canvas, dark, duration, onFrame) {
 <div class="about"><div><h2 id="aboutH">A small studio that picks up the phone</h2>
 <p class="lead">Hiantra is a software studio in Calgary run by Nahian Sajid. You work directly with the person building your software, from the first call to every change after.</p></div>
 <div class="who"><img src="nahian.jpg" alt="Nahian Sajid, founder of Hiantra" width="96" height="96"><div><b>Nahian Sajid</b><span>Founder. Computer engineering graduate and software engineer.</span></div></div></div>
-<style>
-#plan{margin:48px auto;padding:clamp(18px,4vw,40px);border-radius:24px;background:#eff8f2;color:#113829}
-#plan summary{cursor:pointer;font-size:clamp(21px,3vw,32px);font-weight:650;line-height:1.25}
-#plan form{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
-#plan input,#plan select{display:block;box-sizing:border-box;width:100%;min-width:0;background:white;color:#15392b;padding:12px;font:inherit;border:1px solid #90b3a3;border-radius:10px;margin-top:6px}
-#plan form button{align-self:end}#plan p{margin:16px 0}#planResult{overflow-wrap:anywhere}
-#planResult li{padding:12px;margin:8px 0;border-left:3px solid #259361;background:white;list-style:none;border-radius:4px}
-#planResult button{margin:5px 5px 5px 0}
-@media print{body:has(#planResult:not([hidden])) *{visibility:hidden}#planResult,#planResult *{visibility:visible!important}#planResult{position:absolute;top:0;left:0;width:100%;color:black}#planResult button{display:none}}
-</style>
-<details id="plan"><summary>Build your free automation plan</summary>
-<p>Six questions. See a workflow and estimate the time you could save. Keep customer and patient information out of your answers.</p>
-<form id="planForm">
-<label>Your industry<select name="industry"><option>Dental</option><option>Gym</option><option>Barbershop</option><option>Automotive</option><option>Contractor</option><option>Real estate</option><option>Registry</option><option>Salon</option><option>Other</option></select></label>
-<label>Team size<input type="number" required min="1" max="100000" name="team"></label>
-<label>Which job takes the most time?<select name="job"><option>Booking and cancellations</option><option>Returning customers</option><option>Quotes and follow-ups</option><option>Reviews and complaints</option><option>Stock and supplies</option></select></label>
-<label>How often per week?<input type="number" min="1" max="100000" name="volume" required></label>
-<label>Minutes per task today<input type="number" name="minutes" required min="1" max="1440"></label>
-<label>What tools do you use?<input required name="tools" maxlength="90" placeholder="Calendar, spreadsheet or paper"></label>
-<button class="btn go">See my plan</button></form>
-<div id="planResult" hidden aria-live="polite"><h3>Hiantra · Your automation plan</h3><p id="planIntro"></p><ol></ol><p id="planValue"></p><p id="planDemo"></p>
-<p>Next step: test one workflow with sample records before connecting live accounts. Nahian Sajid · nahiantra@gmail.com</p>
-<button class="btn" type="button" id="planPrint">Print / Save PDF</button><button class="btn go" type="button" id="planAsk">Request a consultation</button></div>
-</details>
-<script>
-(()=>{
-const f=document.getElementById('planForm'),out=document.getElementById('planResult'),fields=f.elements;
-const choices=['cleaning','trial class','haircut','service visit','estimate visit','property viewing','registration appointment','salon visit','appointment'];
-const jobs=[
- ['Check the calendar for an opening','Confirm the selected time','Offer cancelled slots to the waitlist','A time just opened for your VISIT. Would you like it?'],
- ['Find customers due for another visit','Review permission to contact','Offer a time and record their reply','Ready for your next VISIT? What day works best?'],
- ['Prepare an itemized estimate','Review scope and price with staff','Follow up after three days if still open','Any questions about your estimate? I can walk you through it.'],
- ['Check completed visits','Request honest feedback the next day','Flag concerns for a person to answer','How was your VISIT? We welcome your feedback.'],
- ['Count supplies after each job','Compare with your minimum stock','Prepare a reorder for approval','Stock is low. Please check remaining units before ordering.']
-];
-f.oninput=()=>out.hidden=true;
-f.onsubmit=e=>{
- e.preventDefault();
- const {industry,team,volume,minutes,tools,job}=Object.fromEntries(new FormData(f));
- const visit=choices[fields.industry.selectedIndex],steps=jobs[fields.job.selectedIndex],hours=volume*minutes/60;
- const intro=industry+' · '+job+' for a team of '+team+'. Start with '+tools+' and test one '+visit+' workflow.';
- const value=volume+' tasks × '+minutes+' min = '+hours.toFixed(1)+' hours weekly. If you save 25% of that time at CAD $30/hour for 52 weeks, that is about '+(hours*13).toFixed(1)+' hours or CAD $'+Math.round(hours*390).toLocaleString('en-CA')+' of staff time per year before costs. Illustrative only.';
- const demo='Sample message · '+steps[3].replace('VISIT',visit);
- document.getElementById('planIntro').textContent=intro;
- out.querySelector('ol').replaceChildren(...steps.slice(0,3).map((s,i)=>{const li=document.createElement('li');li.textContent=(i+1)+'  '+s;return li}));
- document.getElementById('planValue').textContent=value;document.getElementById('planDemo').textContent=demo;
- out.hidden=false;out.scrollIntoView({block:'nearest'});
- document.getElementById('planPrint').onclick=()=>window.print();
- document.getElementById('planAsk').onclick=()=>{
-  const form=document.getElementById('cform'),details=form.elements.details;
-  if(details.value&&!confirm('Replace your existing enquiry text with this plan?'))return;
-  form.querySelectorAll('.choices button')[1].click();
-  details.value=['I would like a consultation.',intro,...steps.slice(0,3),value].join('\n');
-  details.focus();form.scrollIntoView({block:'center'});
- };
-};
-})();
-</script>
+
 <div class="cta-band" id="contact"><div><h2>Let's take work off your plate.</h2><p>Tell us what takes up your time. We'll tell you honestly whether software or AI can help, and what it would cost. The first call is free.</p></div>
 <div class="cf"><form id="cform" action="https://hiantra.tailc9e8a1.ts.net:8443/api/contact" method="post" novalidate>
 <style>
@@ -534,13 +468,5 @@ f.onsubmit=async e=>{
  finally{busy=next.disabled=prev.disabled=false}
 };
 })();
-}</script><nav class="dock" aria-label="Main"><div>
-<a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
-<a href="demo/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>Receptionist</span></a>
-<a href="#services"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Services</span></a>
-<a href="#how" class="wide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>How it works</span></a>
-<a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>About</span></a>
-<hr><a class="book" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span>Book a call</span></a>
-</div></nav>
-<script>{const L=[...document.querySelectorAll('.dock a[href^="#"]')];if(L.length){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)L.forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});L.forEach(a=>{const el=document.getElementById(a.hash.slice(1));el&&io.observe(el)})}}</script></body></html>
+}</script><script>{const L=[...document.querySelectorAll('nav.main a[href^="#"]')];if(L.length){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)L.forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});L.forEach(a=>{const el=document.getElementById(a.hash.slice(1));el&&io.observe(el)})}}</script></body></html>
 

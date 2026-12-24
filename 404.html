@@ -57,25 +57,16 @@ footer.site .fine{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
 @media (max-width:720px){footer.site .cols{grid-template-columns:minmax(0,1fr)}}
 .nf{padding-block:clamp(80px,12vw,160px)}.nf h1{font-size:clamp(36px,5vw,54px);margin-bottom:14px}</style>
 <style>
-/* Floating dock: main menu, follows you down the page */
-.dock{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;justify-content:center;padding:0 8px;pointer-events:none}
-.dock>div{pointer-events:auto;display:flex;align-items:center;gap:2px;padding:6px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 0 0 1px var(--line2),0 16px 36px -14px rgba(13,19,16,.3)}
-@supports (backdrop-filter:blur(10px)){.dock>div{background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}}
-.dock a{position:relative;display:flex;align-items:center;gap:7px;height:46px;padding:0 14px;border-radius:999px;color:var(--ink3);font-size:14.5px;font-weight:600;text-decoration:none;white-space:nowrap}
-.dock a:hover,.dock a[aria-current]{color:var(--ink)}.dock a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.dock a[aria-current]::after{content:"";position:absolute;bottom:4px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--brand)}
-.dock svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.dock hr{width:1px;height:24px;border:0;margin:0 4px;background:var(--line2)}
-.dock a.book{background:var(--night);color:#fff}.dock a.book svg{color:var(--lime)}
-@media (prefers-reduced-motion:no-preference){.dock a{transition:transform .18s cubic-bezier(.34,1.56,.64,1),color .15s}.dock a:hover{transform:translateY(-2px)}html{scroll-behavior:smooth}}
-@media (max-width:720px){.dock a{flex-direction:column;justify-content:center;gap:3px;height:54px;padding:0 8px;font-size:11px}.dock hr,.dock a.wide{display:none}.dock>div{gap:0;padding:4px}}
-header.top{position:static}header.top .bar,header.top .bar[class]{background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0}header.top .btn{margin-left:auto}body{padding-bottom:90px}[id]{scroll-margin-top:24px}
+nav.main a[aria-current]{color:var(--ink);background:var(--bg)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+[id]{scroll-margin-top:90px}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><div class="bar">
 <a class="brand" href="index.html"><img src="hiantra-mark.png" alt="" width="36" height="19">Hiantra</a>
+<nav class="main" aria-label="Main"><a href="demo/">Receptionist</a><a href="index.html#services">Services</a><a href="index.html#how">How it works</a><a href="index.html#about">About</a></nav>
 <a class="btn go" href="index.html#contact">Book a free call</a>
 </div></div></header>
 <main id="main" class="nf"><div class="wrap"><h1>That page isn't here.</h1><p class="lead">It may have moved. Try the home page instead.</p><p><a class="btn go" href="index.html">Go to the home page</a></p></div></main><footer class="site"><div class="wrap">
@@ -87,12 +78,4 @@ header.top{position:static}header.top .bar,header.top .bar[class]{background:non
 </div>
 <p class="fine">© 2026 Hiantra, a sole proprietorship owned by Nahian Sajid, Calgary, Alberta. This site uses no cookies, no analytics and no third-party trackers.</p>
 </div></footer>
-<nav class="dock" aria-label="Main"><div>
-<a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
-<a href="demo/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 0 0 7 7L16 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>Receptionist</span></a>
-<a href="index.html#services"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Services</span></a>
-<a href="index.html#how" class="wide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>How it works</span></a>
-<a href="index.html#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>About</span></a>
-<hr><a class="book" href="index.html#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span>Book a call</span></a>
-</div></nav>
 </body></html>
