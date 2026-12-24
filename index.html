@@ -57,6 +57,7 @@ footer.site .fine{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
 @media (max-width:720px){footer.site .cols{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style>
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){main section.band{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}}@keyframes rise{from{opacity:0;transform:translateY(28px)}}html.still main section.band{animation:none}
 nav.main a[aria-current]{color:var(--ink);background:var(--bg)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 [id]{scroll-margin-top:90px}
@@ -66,7 +67,7 @@ nav.main a[aria-current]{color:var(--ink);background:var(--bg)}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><div class="bar">
 <a class="brand" href="index.html"><img src="hiantra-mark.png" alt="" width="36" height="19">Hiantra</a>
-<nav class="main" aria-label="Main"><a href="demo/">Receptionist</a><a href="#services">Services</a><a href="#how">How it works</a><a href="#about">About</a></nav>
+<nav class="main" aria-label="Main"><a href="demo/">Receptionist</a><a href="#services">Services</a><a href="#how">How it works</a></nav>
 <a class="btn go" href="index.html#contact">Book a free call</a>
 </div></div></header>
 <script>
@@ -357,11 +358,6 @@ function hiantraReveal(canvas, dark, duration, onFrame) {
 <dl><div class="r"><dt>You approve what matters</dt><dd>AI drafts the email, invoice or quote. Nothing important goes to a customer until you say so.</dd></div><div class="r"><dt>It never makes things up</dt><dd>Our agents answer from your information. If they don&#x27;t know, they take a message instead of guessing a price or a promise.</dd></div><div class="r"><dt>Your data stays yours</dt><dd>We collect only what the job needs, keep passwords and keys out of code and give you a copy of your data whenever you ask.</dd></div><div class="r"><dt>No lock-in</dt><dd>Fixed quotes, month-to-month service and code you own once it is paid for.</dd></div></dl></div></div></section>
 
 <style>
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.about .lead{margin-top:16px}
-.who{display:flex;gap:16px;align-items:center;background:var(--card);border-radius:24px;padding:22px;box-shadow:var(--sh)}
-.who img{flex:none;width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--lime)}
-.who b{display:block;font-size:17px}.who span{color:var(--ink2);font-size:15px}
 .cta-band{background:var(--lime);border-radius:36px;padding:clamp(32px,6vw,72px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end;margin-top:clamp(56px,7vw,112px)}
 .cta-band h2{font-size:clamp(36px,5.4vw,68px);letter-spacing:-.04em}
 .cta-band p{color:#243022;margin:16px 0 0;max-width:46ch}
@@ -382,12 +378,8 @@ function hiantraReveal(canvas, dark, duration, onFrame) {
 .phone-reveal{margin:0;font-size:17px}.phone-reveal a{font-weight:700}
 .cstatus{margin:0;font-size:14.5px;min-height:1px}.cstatus.ok{color:var(--brand);font-weight:600}.cstatus.err{color:#b3261e}
 @media (max-width:560px){.cf .row2{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:900px){.about,.cta-band{grid-template-columns:minmax(0,1fr)}}
-</style><section class="band" id="about" aria-labelledby="aboutH" style="padding-top:0"><div class="wrap">
-<div class="about"><div><h2 id="aboutH">A small studio that picks up the phone</h2>
-<p class="lead">Hiantra is a software studio in Calgary run by Nahian Sajid. You work directly with the person building your software, from the first call to every change after.</p></div>
-<div class="who"><img src="nahian.jpg" alt="Nahian Sajid, founder of Hiantra" width="96" height="96"><div><b>Nahian Sajid</b><span>Founder. Computer engineering graduate and software engineer.</span></div></div></div>
-
+@media (max-width:900px){.cta-band{grid-template-columns:minmax(0,1fr)}}
+</style><section class="band" aria-label="Contact" style="padding-top:0"><div class="wrap">
 <div class="cta-band" id="contact"><div><h2>Let's take work off your plate.</h2><p>Tell us what takes up your time. We'll tell you honestly whether software or AI can help, and what it would cost. The first call is free.</p></div>
 <div class="cf"><form id="cform" action="https://hiantra.tailc9e8a1.ts.net:8443/api/contact" method="post" novalidate>
 <style>
