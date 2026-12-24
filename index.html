@@ -393,8 +393,16 @@ function hiantraReveal(canvas, dark, duration, onFrame) {
 .cstatus{margin:0;font-size:14.5px;min-height:1px}.cstatus.ok{color:var(--brand);font-weight:600}.cstatus.err{color:#b3261e}
 @media (max-width:560px){.cf .row2{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){.cta-band{grid-template-columns:minmax(0,1fr)}}
+#contact{margin-top:0}
+.next{list-style:none;counter-reset:n;margin:30px 0 0;padding:0;display:grid;gap:16px;max-width:44ch}
+.next li{counter-increment:n;display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:14px}
+.next li::before{content:counter(n);grid-row:span 2;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;font:700 14px var(--display)}
+.next b{font-weight:600;line-height:1.3;padding-top:6px}.next span{color:#243022;font-size:15px}
+.cta-band .direct{margin:28px 0 0;font-size:15px;color:#243022}.cta-band .direct a{color:var(--ink);font-weight:600}
 </style><section class="band" aria-label="Contact" style="padding-top:0"><div class="wrap">
-<div class="cta-band" id="contact"><div><h2>Let's take work off your plate.</h2><p>Tell us what takes up your time. We'll tell you honestly whether software or AI can help, and what it would cost. The first call is free.</p></div>
+<div class="cta-band" id="contact"><div><h2>Let's take work off your plate.</h2><p>Tell us what takes up your time. We'll tell you honestly whether software or AI can help, and what it would cost. The first call is free.</p>
+<ol class="next"><li><b>Free 30-minute call</b><span>What takes up your time and what a good result looks like.</span></li><li><b>Written plan and fixed quote</b><span>In plain language, before any work starts.</span></li><li><b>Built in steps you can try</b><span>You try each part on your real information.</span></li></ol>
+<p class="direct">Rather talk now? <a href="tel:+14038353618">(403) 835-3618</a> · <a href="mailto:nahiantra@gmail.com">nahiantra@gmail.com</a></p></div>
 <div class="cf"><form id="cform" action="https://hiantra.tailc9e8a1.ts.net:8443/api/contact" method="post" novalidate>
 <style>
 #cform [hidden]{display:none!important}
