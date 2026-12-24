@@ -58,6 +58,20 @@ footer.site .fine{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
 </style>
 <style>
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){main section.band{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}}@keyframes rise{from{opacity:0;transform:translateY(28px)}}html.still main section.band{animation:none}
+/* Cards gently float, with a few soft bubbles behind them */
+.bento,.tl{position:relative;isolation:isolate}
+.bento::before,.bento::after,.tl::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.bento::before{width:110px;height:110px;left:-34px;top:-30px;background:var(--lime2)}
+.bento::after{width:60px;height:60px;right:-18px;bottom:22%;background:#d9eed8}
+.tl::after{width:76px;height:76px;right:-24px;top:-28px;background:var(--lime2)}
+@media (prefers-reduced-motion:no-preference){
+.bento article,.tl .card,.deliver,.trust .r{animation:float5 5.5s ease-in-out infinite;transition:box-shadow .25s ease}
+.bento article:nth-child(2n),.tl li:nth-child(2n) .card,.trust .r:nth-child(2n){animation-delay:-1.8s}
+.bento article:nth-child(3n),.tl li:nth-child(3n) .card,.trust .r:nth-child(3n){animation-delay:-3.6s}
+.bento article:hover,.tl .card:hover,.deliver:hover,.trust .r:hover{animation-play-state:paused}
+.bento::before{animation:drift5 9s ease-in-out infinite}.bento::after{animation:drift5 7s ease-in-out -3s infinite}.tl::after{animation:drift5 8s ease-in-out -2s infinite}}
+@keyframes float5{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes drift5{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,-12px)}}
 nav.main a[aria-current]{color:var(--ink);background:var(--bg)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 [id]{scroll-margin-top:90px}

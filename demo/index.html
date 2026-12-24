@@ -98,6 +98,17 @@
 .steps .step:nth-child(2){animation-delay:-1.7s}.steps .step:nth-child(3){animation-delay:-3.4s}
 .steps .step:hover{animation-play-state:paused;border-color:var(--line-2);box-shadow:0 18px 34px -18px #10332780}
 .steps::before{animation:drift 9s ease-in-out infinite}.steps::after{animation:drift 7s ease-in-out -3s infinite}.steps .step:nth-child(2)::after{animation:drift 6s ease-in-out -1s infinite}}
+/* After the call: same floating cards and bubbles */
+.easy{position:relative;isolation:isolate}
+.easy::before,.easy::after,.easy>div:nth-child(3)::after{content:"";position:absolute;z-index:-1;border-radius:50%;background:#dff3e6;pointer-events:none}
+.easy>div{position:relative}
+.easy::before{width:70px;height:70px;right:-20px;top:-24px;background:#e9f6d2}
+.easy::after{width:96px;height:96px;left:18%;bottom:-30px}
+.easy>div:nth-child(3)::after{width:20px;height:20px;left:-14px;bottom:24px;background:#cfeedd}
+@media(prefers-reduced-motion:no-preference){
+.easy>div{animation:hover 5.5s ease-in-out infinite}.easy>div:nth-child(2){animation-delay:-1.8s}.easy>div:nth-child(3){animation-delay:-3.6s}
+.easy>div:hover{animation-play-state:paused}
+.easy::before{animation:drift 8s ease-in-out -2s infinite}.easy::after{animation:drift 10s ease-in-out infinite}.easy>div:nth-child(3)::after{animation:drift 6s ease-in-out -4s infinite}}
 @keyframes hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,-12px)}}
 </style>
