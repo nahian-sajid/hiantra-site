@@ -12,6 +12,7 @@
   .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
   header.top { padding:calc(18px + env(safe-area-inset-top)) 0 18px; }
   header.top .wrap { display:flex; align-items:center; gap:12px; }
+  header.top a.home{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
   header.top img { height:30px; width:auto; display:block; }
   header.top b { font-size:15px; letter-spacing:-.01em; } header.top .btn { margin-left:auto; padding:9px 14px; font-size:13px; }
   .hero { padding:40px 0 28px; }
@@ -86,7 +87,7 @@
 @media(max-width:900px){.easy{grid-template-columns:1fr;gap:14px}}
 </style></head>
 <body>
-<header class="top"><div class="wrap"><img src="../hiantra-mark.png" alt="Hiantra"><b>Hiantra Receptionist</b><a class="btn btn-primary" href="../#contact">Book a free call</a></div></header>
+<header class="top"><div class="wrap"><a class="home" href="../" aria-label="Hiantra home"><img src="../hiantra-mark.png" alt=""><b>Hiantra Receptionist</b></a><a class="btn btn-primary" href="../#contact">Book a free call</a></div></header>
 
 <main class="wrap">
   <style>
